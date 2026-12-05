@@ -1519,3 +1519,50 @@ target = "tag.lua"
 pattern = '''self\.name == 'Double Tag' '''
 position = "after"
 payload = '''and not Sagatro.prevent_double_tag(_context.tag) '''
+
+# Undefined playing cards show no rank and suit in popup text
+[[patches]]
+[patches.regex]
+target = "functions/common_events.lua"
+pattern = '''if _c\.replace_base_card '''
+position = "after"
+payload = '''or (card and card.ability.sgt_undefined) '''
+
+[[patches]]
+[patches.regex]
+target = '=[SMODS _ "src/game_object.lua"]'
+pattern = '''and not self\.replace_base_card '''
+position = "after"
+payload = '''and not (card and card.ability.sgt_undefined) '''
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/game_object.lua"]'
+pattern = '''SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)'''
+position = "before"
+payload = '''
+if not self.replace_base_card and card and card.ability.sgt_undefined then
+    localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = '''local obj = card.config.center'''
+position = "after"
+payload = '''
+if obj and not obj.replace_base_card and card.ability.sgt_undefined then
+    badges[#badges + 1] = create_badge(localize('k_indeterminate'), G.C.SECONDARY_SET.Default, G.C.WHITE, 1.2)
+end
+'''
+match_indent = true
+
+# Undefined cards behave like face-down cards when parsing poker hand
+[[patches]]
+[patches.regex]
+target = "cardarea.lua"
+pattern = '''if v\.facing == 'back' '''
+position = "after"
+payload = '''or v.ability.sgt_undefined '''

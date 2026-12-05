@@ -66,6 +66,7 @@ function loc_colour(_c, _default)
             G.ARGS.LOC_COLOURS[k] = v.boss_colour
         end
     end
+    G.ARGS.LOC_COLOURS.default = G.C.SECONDARY_SET.Default
     G.ARGS.LOC_COLOURS.dark_gold = HEX("8c6d09")
     G.ARGS.LOC_COLOURS.huycorn = G.C.SGT_DIVINATIO
     G.ARGS.LOC_COLOURS.huythekiller = G.C.GREEN
@@ -1402,6 +1403,17 @@ function Card:set_sprites(_center, _front)
         self.children.center.states.collide.can = false
         self.children.center:set_role({major = self, role_type = 'Glued', draw_major = self})
     end
+    if _front and self.ability.sgt_undefined then
+        local _atlas_key = "cards_"..(G.SETTINGS.colourblind_option and 2 or 1).."_anim"
+        local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), {x = 0, y = 0}, SMODS.Atlases[_atlas_key].sprite_args
+        if self.children.front then self.children.front:remove() end
+		self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
+		self.children.front.states.hover = self.states.hover
+		self.children.front.states.click = self.states.click
+		self.children.front.states.drag = self.states.drag
+		self.children.front.states.collide.can = false
+		self.children.front:set_role({major = self, role_type = 'Glued', draw_major = self})
+    end
 end
 
 local can_calc_ref = Card.can_calculate
@@ -1500,8 +1512,8 @@ function copy_card(other, new_card, card_scale, playing_card, strip_edition)
     if SMODS.has_enhancement(card, "m_sgt_gravistone") then
         card.ability.gravistone_triggered = nil
     end
-    if card.ability.april_fools_hidden then
-        card:set_sprites(card.config.center)
+    if card.ability.april_fools_hidden or card.ability.sgt_undefined then
+        card:set_sprites(card.config.center, card.ability.sgt_undefined and card.config.card)
     end
     return card
 end
@@ -1978,6 +1990,18 @@ function SMODS.four_fingers(hand_type)
         end
     end
     return four_fingers(hand_type)
+end
+
+local has_no_rank = SMODS.has_no_rank
+function SMODS.has_no_rank(card)
+    if card.ability.sgt_undefined then return true end
+    return has_no_rank(card)
+end
+
+local has_no_suit = SMODS.has_no_suit
+function SMODS.has_no_suit(card)
+    if card.ability.sgt_undefined then return true end
+    return has_no_suit(card)
 end
 
 function table.extract_total_value(t)
@@ -3688,6 +3712,11 @@ function Sagatro:calculate(context)
             end
         end
     end
+    if context.press_play then
+        for _, v in ipairs(G.hand.highlighted) do
+            Sagatro.resolve_undefined(v, nil, true)
+        end
+    end
 end
 
 -- Implement fish joker behavior into Card.calculate_joker
@@ -4819,6 +4848,42 @@ function Sagatro.bypass_available_slot(card)
     local submarine_check = not G.GAME.story_mode and card.config.center_key == "j_sgt_submarine"
     and #G.jokers.cards + (1 + card.ability.extra_slots_used) <= G.jokers.config.card_limit + card.ability.card_limit + card.ability.extra.joker_slot
     return excluded_sets and submarine_check
+end
+
+---@param card Card|table
+---@param silent boolean?
+--- Sets a playing card's state to undefined and assigns a unique ID to it if there isn't one.
+function Sagatro.set_undefined(card, silent)
+    G.GAME.sgt_undefined_next_id = G.GAME.sgt_undefined_next_id or 1
+    if (card.ability.set == "Default" or card.ability.set == "Enhanced") and not card.ability.sgt_undefined then
+        card.ability.sgt_undefined = true
+        if not silent then play_sound('timpani') end
+        if not card.ability.sgt_undefined_id then
+            card.ability.sgt_undefined_id = G.GAME.sgt_undefined_next_id
+            G.GAME.sgt_undefined_next_id = G.GAME.sgt_undefined_next_id + 1
+        end
+        card:set_sprites(card.config.center, card.config.card)
+    end
+end
+
+---@param card Card|table
+---@param arbitrary boolean?
+---@param silent boolean?
+--- Resolves the rank and suit of a card if it's in an undefined state. An arbitrary card may also be resolved with a truthy second argument.
+function Sagatro.resolve_undefined(card, arbitrary, silent)
+    if arbitrary then Sagatro.set_undefined(card, true) end
+    if card.ability.sgt_undefined then
+        local _rank = pseudorandom_element(SMODS.Ranks, pseudoseed('undefined_random_rank'..card.ability.sgt_undefined_id))
+        local _suit = pseudorandom_element(SMODS.Suits, pseudoseed('undefined_random_suit'..card.ability.sgt_undefined_id))
+        assert(SMODS.change_base(card, _suit.key, _rank.key))
+        card.ability.sgt_undefined = nil
+        if not silent then play_sound('timpani') end
+        card:juice_up()
+        card:set_sprites(card.config.center, card.config.card)
+        G.E_MANAGER:add_event(Event({trigger = "before", delay = 0.0, func = function()
+            SMODS.recalc_debuff(card)
+        return true end}))
+    end
 end
 
 local get_chip_bonus_ref = Card.get_chip_bonus

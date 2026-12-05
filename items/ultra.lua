@@ -3928,8 +3928,11 @@ local abyss_stone = {
     end,
     generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
         local always_show = self.config and self.config.always_show or {}
-        if specific_vars and specific_vars.nominal_chips and not self.replace_base_card then
+        if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
             localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+        end
+        if not self.replace_base_card and card and card.ability.sgt_undefined then
+            localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
         end
         SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
         if specific_vars and specific_vars.bonus_chips then

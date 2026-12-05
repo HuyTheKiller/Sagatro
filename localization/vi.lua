@@ -547,6 +547,13 @@ return {
                     "một cái ngẫu nhiên đang sở hữu",
                 },
             },
+            sgt_undefined = {
+                name = "Vô Định",
+                text = {
+                    "Bậc và chất không rõ",
+                    "{C:blue}Chơi{} lá bài này để tiết lộ",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Chưa Khám Phá",
                 text = {
@@ -3494,6 +3501,11 @@ return {
                 },
             },
         },
+        Default = {
+            c_base = {
+                text = {},
+            },
+        },
         Enhanced = {
             m_sgt_omniscient = {
                 name = "Lá Toàn Tri",
@@ -5264,6 +5276,7 @@ return {
             k_smods_version = "P.bản SMODS",
             k_blind = "Blind",
             k_difficulty = "Độ khó",
+            k_indeterminate = "Vô Định",
             sgt_state_blind_select = "Chọn blind",
             sgt_state_selecting_hand = "Chọn tay bài",
             sgt_state_shop = "Shop",

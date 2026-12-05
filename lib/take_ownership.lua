@@ -384,3 +384,119 @@ SMODS.Stake:take_ownership("white",
     },
     true
 )
+
+SMODS.Center:take_ownership("c_base",
+    {
+        prefix_config = {atlas = false},
+        atlas = "centers",
+        pos = { x = 1, y = 0 },
+        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            local always_show = self.config and self.config.always_show or {}
+            if specific_vars and specific_vars.nominal_chips and not (card and card.ability.sgt_undefined) then
+                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+            end
+            if not self.replace_base_card and card and card.ability.sgt_undefined then
+                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+            end
+            SMODS.Center.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            if specific_vars and specific_vars.bonus_chips then
+                local remaining_bonus_chips = specific_vars.bonus_chips - (self.config.bonus or 0)
+                if remaining_bonus_chips ~= 0 then
+                    localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(remaining_bonus_chips) } }
+                end
+            end
+            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+        end,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("bonus",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.bonus) } }
+        end,
+        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            local always_show = self.config and self.config.always_show or {}
+            if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
+                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+            end
+            if not self.replace_base_card and card and card.ability.sgt_undefined then
+                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+            end
+            SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            if specific_vars and specific_vars.bonus_chips then
+                localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(specific_vars.bonus_chips) } }
+            end
+            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+        end,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("mult",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.mult) } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("wild",
+    {
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("glass",
+{
+        loc_vars = function(self, info_queue, card)
+            return { vars = { card.ability.Xmult, SMODS.get_probability_vars(card, 1, card.ability.extra, 'glass') } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("steel",
+{
+        loc_vars = function(self, info_queue, card)
+            return { vars = { card.ability.h_x_mult } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("stone",
+{
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.bonus + (card.ability.perma_bonus or 0)) } }
+        end,
+        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            local always_show = self.config and self.config.always_show or {}
+            if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
+                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+            end
+            if not self.replace_base_card and card and card.ability.sgt_undefined then
+                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+            end
+            SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+        end,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("gold",
+{
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed_dollars(card.ability.h_dollars) } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)

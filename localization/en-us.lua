@@ -548,6 +548,13 @@ return {
                     "existing one at random",
                 },
             },
+            sgt_undefined = {
+                name = "Indeterminate",
+                text = {
+                    "Unknown rank and suit",
+                    "{C:blue}Play{} this card to reveal",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Not Discovered",
                 text = {
@@ -3499,6 +3506,11 @@ return {
                 },
             },
         },
+        Default = {
+            c_base = {
+                text = {},
+            },
+        },
         Enhanced = {
             m_sgt_omniscient = {
                 name = "Omniscient Card",
@@ -5269,6 +5281,7 @@ return {
             k_smods_version = "SMODS ver.",
             k_blind = "Blind",
             k_difficulty = "Difficulty",
+            k_indeterminate = "Indeterminate",
             sgt_state_blind_select = "Blind select",
             sgt_state_selecting_hand = "Selecting hand",
             sgt_state_shop = "Shop",

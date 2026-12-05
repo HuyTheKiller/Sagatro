@@ -257,6 +257,37 @@ SMODS.Atlas{
     py = 95,
 }
 
+-- Balatro's vanilla assets for card fronts (rank and suit), repurposed as animated for randomness
+SMODS.Atlas{
+    key = "cards_1_anim",
+    prefix_config = { key = false },
+    path = "8BitDeck.png",
+    atlas_table = "ANIMATION_ATLAS",
+    fps = 10,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 12, y = 3 },
+        frame_order = "random",
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "cards_2_anim",
+    prefix_config = { key = false },
+    path = "8BitDeck_opt2.png",
+    atlas_table = "ANIMATION_ATLAS",
+    fps = 10,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 12, y = 3 },
+        frame_order = "random",
+    },
+    px = 71,
+    py = 95,
+}
+
 SMODS.Sound{
     key = "run_away",
     path = "run_away.ogg",
