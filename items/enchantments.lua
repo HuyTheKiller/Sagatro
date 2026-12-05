@@ -16,6 +16,20 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+local un_enchantment = {
+    key = "sgt_Enchantment",
+    atlas = "enchantments",
+    pos = {x = 2, y = 1},
+}
+
+local undiscovered_sprite_table = {
+    un_enchantment,
+}
+
+for _, v in ipairs(undiscovered_sprite_table) do
+    SMODS.UndiscoveredSprite(v)
+end
+
 local fortification = {
     key = "fortification",
     artist_credits = {"huycorn"},
