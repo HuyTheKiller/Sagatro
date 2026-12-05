@@ -1015,6 +1015,12 @@ return {
                     "to learn what it does",
                 },
             },
+            sgt_storyline_exclusive = {
+                name = "n",
+                text = {
+                    "{C:sgt_sagadition}#1#{} exclusive item"
+                },
+            },
         },
         Voucher = {
             v_sgt_oculus_divina = {

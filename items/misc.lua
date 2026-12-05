@@ -587,7 +587,6 @@ local mirror = {
     config = {
         x_mult = 1.5,
     },
-    no_collection = true, -- Current no plan on letting it appear outside Pocket Mirror
     eternal_compat = true, -- for eternal check
     replace_base_card = true,
     override_base_rank = true,
@@ -607,7 +606,13 @@ local mirror = {
         return false
     end,
     loc_vars = function(self, info_queue, card)
-        return {vars = {card.ability.x_mult}}
+        local ret = {vars = {card.ability.x_mult}}
+        if card.area and card.area.config.collection then
+            ret.main_end = {}
+            localize{type = "other", key = "sgt_storyline_exclusive", nodes = ret.main_end, vars = {localize("ph_pmirror")}}
+            ret.main_end = ret.main_end[1]
+        end
+        return ret
     end,
 }
 

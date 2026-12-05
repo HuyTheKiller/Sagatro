@@ -1014,6 +1014,12 @@ return {
                     "để biết nó làm gì",
                 },
             },
+            sgt_storyline_exclusive = {
+                name = "n",
+                text = {
+                    "Vật phẩm độc quyền {C:sgt_sagadition}#1#{}"
+                },
+            },
         },
         Voucher = {
             v_sgt_oculus_divina = {
