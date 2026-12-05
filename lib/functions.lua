@@ -3055,9 +3055,9 @@ function Sagatro:calculate(context)
                     G.GAME.awaiting_mirror = true
                 end
             end
-            if not Sagatro.alphalice and pseudorandom("alphalice_sneak_peek") < 1/20 then
-                Sagatro.alphalice = Sagatro.create_center{key = "sgt_alphalice"}
-            end
+            -- if not Sagatro.alphalice and pseudorandom("alphalice_sneak_peek") < 1/20 then
+            --     Sagatro.alphalice = Sagatro.create_center{key = "sgt_alphalice"}
+            -- end
         end
         if context.ending_shop then
             if G.GAME.awaiting_mirror then
