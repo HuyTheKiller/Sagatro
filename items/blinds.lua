@@ -12,6 +12,7 @@ local red_queen = {
         showdown = true,
     },
     boss_colour = HEX("AA0000"),
+    attributes = {"large_blind", "debuff"},
     recalc_debuff = function(self, card, from_blind)
         if card.area ~= G.jokers and not G.GAME.blind.disabled then
             return true
@@ -50,6 +51,7 @@ local turquoise_jellyfish = {
         showdown = true,
     },
     boss_colour = HEX("31CFB2"),
+    attributes = {"debuff"},
     press_play = function(self)
         G.E_MANAGER:add_event(Event({func = function()
             local selected_cards = Sagatro.random_select("turquoise_jellyfish", G.play, 2)
@@ -109,6 +111,7 @@ local aqua_eyeshard = {
         showdown = true,
     },
     boss_colour = HEX("24B2CE"),
+    attributes = {"hand_type"},
     set_blind = function(self, reset, silent)
         if not reset then
             G.GAME.blind.hands = {}
@@ -153,6 +156,7 @@ local black_oil = {
         showdown = true,
     },
     boss_colour = HEX("2F6771"),
+    attributes = {"retrigger"},
     defeat = function(self)
         if G.GAME.story_mode then
             Sagatro.progress_storyline("black_oil", "finish", "20k_miles_under_the_sea")
@@ -182,6 +186,7 @@ local shadow_seamine = {
         showdown = true,
     },
     boss_colour = HEX("086F84"),
+    attributes = {"chance", "destroy_card"},
     calculate = function(self, blind, context)
         if context.after and not (blind.disabled or context.retrigger_joker) then --???
             if SMODS.pseudorandom_probability(self, "shadow_seamine", 1, 6) then
@@ -240,6 +245,7 @@ local nyx_abyss = {
         showdown = true,
     },
     boss_colour = HEX("430D44"),
+    attributes = {"hand_size"},
     config = {extra = {hands_removed = 0, hand_size = 1}},
     calculate = function(self, blind, context)
         if context.after or context.pre_discard then
@@ -288,6 +294,7 @@ local the_pawn = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"chips"},
     config = {extra = {chips = 75}},
     modify_hand = function(self, cards, poker_hands, text, mult, hand_chips)
         G.GAME.blind.triggered = true
@@ -327,6 +334,7 @@ local the_rook = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"enhancements"},
     press_play = function(self)
         for _, v in ipairs(G.hand.cards) do
             if not v.highlighted then
@@ -362,6 +370,7 @@ local the_knight = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {},
     calculate = function(self, blind, context)
         if context.before then
             for i, v in pairs(context.full_hand) do
@@ -394,6 +403,7 @@ local the_bishop = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"debuff", "suit", "spades", "clubs"},
     recalc_debuff = function(self, card, from_blind)
         if card.ability.set == "Default" or card.ability.set == "Enhanced" then
             return card:is_suit("Spades", true) or card:is_suit("Clubs", true)
@@ -424,6 +434,7 @@ local true_red_queen = {
         showdown = true,
     },
     boss_colour = HEX("be0606"),
+    attributes = {"xblindsize"},
     config = {extra = {cume_modifier = 1}},
     calculate = function(self, blind, context)
         if context.after and not (blind.disabled or context.retrigger_joker) then --???
@@ -490,6 +501,7 @@ local red_king = {
         showdown = true,
     },
     boss_colour = HEX("be0606"),
+    attributes = {"xblindsize", "hand_type"},
     config = {extra = {cume_modifier = 1}},
     calculate = function(self, blind, context)
         if context.before and not (blind.disabled or context.retrigger_joker) then --???

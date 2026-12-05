@@ -20,6 +20,7 @@ local fortification = {
     key = "fortification",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"chips", "rank", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -33,6 +34,7 @@ local empowerment = {
     key = "empowerment",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"mult", "rank", "jack", "queen", "king", "face"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -46,6 +48,7 @@ local abundance = {
     key = "abundance",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"economy"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -59,6 +62,7 @@ local foresight = {
     key = "foresight",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"hand_size"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -114,6 +118,7 @@ local mercy = {
     key = "mercy",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"play_limit", "discard_limit"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -180,6 +185,7 @@ local cruelty = {
     key = "cruelty",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"play_limit", "discard_limit"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -246,6 +252,7 @@ local echo = {
     key = "echo",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"retrigger"},
     use_funcs = {},
     undo_funcs = {},
 }
@@ -254,6 +261,7 @@ local reflection = {
     key = "reflection",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements", "editions", "seals"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -279,6 +287,7 @@ local alchemy = {
     key = "alchemy",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -294,6 +303,7 @@ local binding = {
     key = "binding",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"chance", "destroy_card", "mod_chance", "enhancements"},
     use_funcs = {
         function(self, card, area, copier) end,
         function(self, card, area, copier) end,
@@ -333,6 +343,7 @@ local warding = {
     key = "warding",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"debuff"},
     use_funcs = {},
     undo_funcs = {},
 }
@@ -341,6 +352,7 @@ local blessing = {
     key = "blessing",
     artist_credits = {"huycorn"},
     max_level = 2,
+    attributes = {"modify_weight"},
     use_funcs = {
         function(self, card, area, copier)
             G.GAME.modifiers.sgt_enchantment_boost = self:loc_vars({}, card).vars[4]
@@ -373,6 +385,7 @@ local awakening = {
     key = "awakening",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements", "editions", "seals"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -385,6 +398,7 @@ local awakening = {
 local warehouse = {
     key = "warehouse",
     artist_credits = {"huycorn"},
+    attributes = {"consumeable_slot"},
     max_level = 4,
     use_funcs = {
         function(self, card, area, copier)
@@ -441,6 +455,7 @@ local expansion = {
     key = "expansion",
     artist_credits = {"huycorn"},
     max_level = 3,
+    attributes = {"joker_slot"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -517,6 +532,7 @@ local apprentice = {
     artist_credits = {"huycorn"},
     atlas = "enchantments",
     pos = {x = 0, y = 1},
+    attributes = {"booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
@@ -528,6 +544,7 @@ local wizard = {
     artist_credits = {"huycorn"},
     atlas = "enchantments",
     pos = {x = 1, y = 1},
+    attributes = {"shop", "sgt_enchantment"},
     config = {extra = {rate = 1, slots = 4}},
     requires = {"v_sgt_apprentice"},
     redeem = function(self, card)

@@ -82,6 +82,7 @@ local holy = {
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 0, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -116,6 +117,7 @@ local ghostly = {
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 1, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -150,6 +152,7 @@ local alien = {
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 2, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -184,6 +187,7 @@ local obscure = {
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 3, y = 0},
+    attributes = {"generation", "joker", "rarity"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'store_joker_create' then
@@ -222,6 +226,7 @@ local spell = {
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 4, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then

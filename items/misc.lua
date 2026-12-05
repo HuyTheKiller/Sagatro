@@ -39,6 +39,7 @@ local streak = {
     set = "Spectral",
     atlas = "misc",
     pos = {x = 0, y = 0},
+    attributes = {"modify_card", "seals"},
     config = {
         max_highlighted = 1,
         seals = {
@@ -144,6 +145,7 @@ local lamp = {
     atlas = "esoteric",
     no_collection = not Sagatro.mod_compat.talisman,
     pos = {x = 0, y = 1},
+    attributes = {"joker", "generation"},
     config = {},
     cost = 4,
     hidden = true,
@@ -180,6 +182,7 @@ local omniscience = {
     set = "Spectral",
     atlas = "misc",
     pos = {x = 1, y = 0},
+    attributes = {"modify_card", "enhancements"},
     config = {mod_conv = 'm_sgt_omniscient', max_highlighted = 1},
     cost = 4,
     hidden = true,
@@ -200,6 +203,7 @@ local smithing = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 0, y = 0},
+    attributes = {},
     config = {target_level = 2},
     cost = 4,
     can_use = function(self, card)
@@ -241,6 +245,7 @@ local welding = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 1, y = 0},
+    attributes = {"hand_size"},
     config = {target_level = 3, extra = {hand_size = 2}},
     cost = 4,
     can_use = function(self, card)
@@ -285,6 +290,7 @@ local composite = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 2, y = 0},
+    attributes = {"consumable_slot"},
     config = {target_level = 4, extra = {consumable_slot = 1}},
     cost = 4,
     can_use = function(self, card)
@@ -329,6 +335,7 @@ local nanotech = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 3, y = 0},
+    attributes = {"joker_slot"},
     config = {target_level = 5, extra = {joker_slot = 1}},
     cost = 4,
     can_use = function(self, card)
@@ -373,6 +380,7 @@ local small_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 0, y = 1},
+    attributes = {},
     config = {amount = 2},
     cost = 4,
     can_use = function(self, card)
@@ -405,6 +413,7 @@ local medium_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 1, y = 1},
+    attributes = {},
     config = {amount = 5},
     cost = 4,
     can_use = function(self, card)
@@ -440,6 +449,7 @@ local large_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 2, y = 1},
+    attributes = {},
     config = {amount = 10},
     cost = 4,
     can_use = function(self, card)
@@ -475,6 +485,7 @@ local fuel_barrel = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 3, y = 1},
+    attributes = {},
     config = {amount = 1.5, uses = 3},
     cost = 4,
     can_use = function(self, card)
@@ -532,6 +543,7 @@ local omniscient = {
     effect = "Omniscient",
     atlas = "misc",
     pos = {x = 4, y = 4},
+    attributes = {"chips", "mult", "xmult", "economy", "chance", "destroy_card", "suit"},
     config = {
         bonus = 80,
         mult = 24,
@@ -571,6 +583,7 @@ local mirror = {
     atlas = "misc",
     artist_credits = {"huythekiller"},
     pos = {x = 4, y = 2},
+    attributes = {"xmult"},
     config = {
         x_mult = 1.5,
     },

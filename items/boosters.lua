@@ -19,6 +19,7 @@ local wish_primary = {
     group_key = "sgt_wish_pack",
     cost = 50,
     weight = 0,
+    attributes = {"wish"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_WISH)
         ease_background_colour{new_colour = G.C.SGT_WISH, special_colour = G.C.BLACK, contrast = 2}
@@ -62,6 +63,7 @@ local wish_secondary = {
     group_key = "sgt_wish_pack",
     cost = 50,
     weight = 0,
+    attributes = {"wish"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_WISH)
         ease_background_colour{new_colour = G.C.SGT_WISH, special_colour = G.C.BLACK, contrast = 2}
@@ -105,6 +107,7 @@ local divinatio_normal_1 = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -146,6 +149,7 @@ local divinatio_normal_2 = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -187,6 +191,7 @@ local divinatio_jumbo = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -228,6 +233,7 @@ local divinatio_mega = {
     weight = 0.25,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -270,6 +276,7 @@ local celestara_normal_1 = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -323,6 +330,7 @@ local celestara_normal_2 = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -376,6 +384,7 @@ local celestara_jumbo = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -429,6 +438,7 @@ local celestara_mega = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -481,6 +491,7 @@ local eldritch_normal_1 = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -522,6 +533,7 @@ local eldritch_normal_2 = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -562,6 +574,7 @@ local eldritch_jumbo = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -603,6 +616,7 @@ local eldritch_mega = {
     weight = 0.07,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -646,6 +660,7 @@ local supply = {
     weight = 1.25,
     kind = "Supply",
     select_card = "consumeables",
+    attributes = {"supply"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_SUPPLY)
         ease_background_colour{new_colour = G.C.SGT_SUPPLY, special_colour = G.C.BLACK, contrast = 2}
@@ -686,6 +701,7 @@ local magic_normal_1 = {
     cost = 2,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -726,6 +742,7 @@ local magic_normal_2 = {
     cost = 2,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -766,6 +783,7 @@ local magic_jumbo = {
     cost = 3,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -806,6 +824,7 @@ local magic_mega = {
     cost = 4,
     weight = 0.25,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}

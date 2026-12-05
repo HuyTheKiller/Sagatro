@@ -72,6 +72,7 @@ local exodium = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 0 },
+    attributes = {"generation", "tarot", "planet", "divinatio", "celestara", "consumable"},
     cost = 4,
     can_use = function(self, card)
         return (G.consumeables.config.card_limit > #G.consumeables.cards and G.GAME.last_tarot_planet_divinatio_celestara
@@ -129,6 +130,7 @@ local dominus_ars = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_ancient_lucky', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -143,6 +145,7 @@ local sacra_sapientia = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 2, y = 0 },
+    attributes = {"generation", "celestara", "consumable"},
     cost = 4,
     config = { planets = 2 },
     can_use = function(self, card)
@@ -181,6 +184,7 @@ local regina_caeli = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 3, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_exponent', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -195,6 +199,7 @@ local rex_divinus = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 4, y = 0 },
+    attributes = {"generation", "divinatio", "consumable"},
     cost = 4,
     config = { divinatio = 2 },
     can_use = function(self, card)
@@ -227,6 +232,7 @@ local sacerdos = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 5, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_favor', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -241,6 +247,7 @@ local sacra_nexus = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 6, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_strange', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -255,6 +262,7 @@ local triumpus = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 7, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_titanium', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -269,6 +277,7 @@ local vitus_aeterna = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 8, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_nyx_glass', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -283,6 +292,7 @@ local lux_veritatix = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 9, y = 0 },
+    attributes = {"economy"},
     cost = 4,
     config = { dollars = 25 },
     can_use = function(self, card)
@@ -312,6 +322,7 @@ local orbis_fatum = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 1 },
+    attributes = {"joker", "editions", "chance"},
     cost = 4,
     update = function(self, card, dt)
         if G.STAGE == G.STAGES.RUN then
@@ -372,6 +383,7 @@ local iustitia_sacra = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 1 },
+    attributes = {"modify_card", "rank"},
     cost = 4,
     config = {mod_conv = 'up_down_rank', uses = 5, max_highlighted = 2},
     keep_on_use = function(self, card)
@@ -455,6 +467,7 @@ local sacrificium = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 2, y = 1},
+    attributes = {"destroy_card"},
     cost = 4,
     config = {max_highlighted = 5},
     use = function(self, card, area, copier)
@@ -488,6 +501,7 @@ local trasitus = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 3, y = 1},
+    attributes = {"modify_card", "position"},
     cost = 4,
     config = {mod_conv = 'card', max_highlighted = 3, min_highlighted = 2},
     use = function(self, card, area, copier)
@@ -566,6 +580,7 @@ local concordia = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 4, y = 1},
+    attributes = {"economy", "joker", "buy_value"},
     cost = 4,
     config = {money = 0, max_money = 40},
     update = function(self, card, dt)
@@ -615,6 +630,7 @@ local umba_aeterna = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 5, y = 1 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_platinum', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -629,6 +645,7 @@ local runis_sacris = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 6, y = 1 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_abyss_stone', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -643,6 +660,7 @@ local stella_divina = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 7, y = 1 },
+    attributes = {"modify_card", "suit", "diamonds"},
     cost = 4,
     config = {suit_conv = 'Diamonds', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -656,6 +674,7 @@ local luna_mystica = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 8, y = 1 },
+    attributes = {"modify_card", "suit", "clubs"},
     cost = 4,
     config = {suit_conv = 'Clubs', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -669,6 +688,7 @@ local sol_invictus = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 9, y = 1 },
+    attributes = {"modify_card", "suit", "hearts"},
     cost = 4,
     config = {suit_conv = 'Hearts', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -682,6 +702,7 @@ local utima_vox = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 2 },
+    attributes = {"booster"},
     cost = 4,
     can_use = function(self, card)
         return not G.GAME.pending_mega_buffoon
@@ -709,6 +730,7 @@ local aeternum = {
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 2 },
+    attributes = {"modify_card", "suit", "spades"},
     cost = 4,
     config = {suit_conv = 'Spades', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -773,6 +795,7 @@ local argyra = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 1, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Pair", resonance = {"Three of a Kind", "Full House"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -911,6 +934,7 @@ local sulvatera = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 2, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Three of a Kind", dissonance = {"Pair"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1050,6 +1074,7 @@ local terranora = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 3, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Full House", dissonance = {"Pair", "Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1186,6 +1211,7 @@ local valora = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 4, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Four of a Kind", resonance = {"Full House"}, dissonance = {"Flush"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1321,6 +1347,7 @@ local zephyria = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 5, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush", resonance = {"Straight"}, dissonance = {"Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1465,6 +1492,7 @@ local chronara = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 6, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Straight", resonance = {"Flush", "Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1611,6 +1639,7 @@ local aetheron = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 7, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Two Pair", resonance = {"Straight Flush"}, dissonance = {"Five of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1748,6 +1777,7 @@ local oceanis = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 8, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Straight Flush", resonance = {"Straight", "Flush"}, dissonance = {"Two Pair"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1884,6 +1914,7 @@ local lonestra = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 9, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "High Card"},
     cost = 4,
     calculate = function(self, card, context)
@@ -2033,6 +2064,7 @@ local mystara = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 9, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Five of a Kind", resonance = {"Two Pair", "Flush Five"}, perma_x_mult_mod = 0.1, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2165,6 +2197,7 @@ local ceratek = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 8, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush House", dissonance = {"Four of a Kind", "Flush"}, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2293,6 +2326,7 @@ local discordia = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 6, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush Five", dissonance = {"Five of a Kind"}, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2477,6 +2511,7 @@ local demon = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 0, y = 3 },
+    attributes = {"generation", "rank", "jack", "queen", "king", "face", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 3},
     can_use = function(self, card)
@@ -2522,6 +2557,7 @@ local merciless = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 1, y = 3 },
+    attributes = {"generation", "rank", "ace", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 2},
     can_use = function(self, card)
@@ -2561,6 +2597,7 @@ local chanting = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 2, y = 3 },
+    attributes = {"generation", "rank", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 4},
     can_use = function(self, card)
@@ -2606,6 +2643,7 @@ local amulet = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 3, y = 3 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Platinum'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -2651,6 +2689,7 @@ local emanate = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 4, y = 3 },
+    attributes = {"modify_card", "editions", "destroy_card", "chance"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2688,6 +2727,7 @@ local spectre = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 5, y = 3 },
+    attributes = {"generation", "joker", "lose_economy"},
     cost = 6,
     can_use = function(self, card)
         return G.jokers.config.card_limit > #G.jokers.cards
@@ -2720,6 +2760,7 @@ local magiseal = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 6, y = 3 },
+    attributes = {"modify_card", "suit"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2787,6 +2828,7 @@ local lexicon = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 7, y = 3 },
+    attributes = {"modify_card", "rank", "hand_size"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2855,6 +2897,7 @@ local substance = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 8, y = 3 },
+    attributes = {"joker", "editions", "hand_size"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2895,6 +2938,7 @@ local slaughter = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 9, y = 3 },
+    attributes = {"destroy_card", "economy"},
     cost = 6,
     config = {dollars = 4},
     can_use = function(self, card)
@@ -2928,6 +2972,7 @@ local crux_ansata = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 0, y = 4 },
+    attributes = {"generation", "joker", "destroy_card"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -3019,6 +3064,7 @@ local repetite = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 1, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Blood'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3064,6 +3110,7 @@ local megahex = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 2, y = 4 },
+    attributes = {"joker", "editions", "destroy_card"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -3115,6 +3162,7 @@ local haze = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 3, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Space'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3160,6 +3208,7 @@ local cartomancy = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 4, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Cyan'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3205,6 +3254,7 @@ local exotic = {
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 5, y = 4 },
+    attributes = {"generation", "playing_card"},
     cost = 6,
     config = {max_highlighted = 1, extra = {cards = 1}},
     use = function(self, card, area, copier)
@@ -3684,6 +3734,7 @@ local favor = {
     effect = "Favor",
     atlas = "ultra",
     pos = {x = 4, y = 2},
+    attributes = {"chips", "scaling"},
     config = {extra = {perma_bonus = 10}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -3711,6 +3762,7 @@ local exponent = {
     effect = "Exponent",
     atlas = "ultra",
     pos = {x = 5, y = 2},
+    attributes = {"emult"},
     config = {extra = {e_mult = 1.04}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -3734,6 +3786,7 @@ local strange = {
     effect = "Strange",
     atlas = "ultra",
     pos = {x = 6, y = 2},
+    attributes = {"suit", "debuff"},
     config = {extra = {odds = 6}},
     any_suit = true,
     calculate = function(self, card, context)
@@ -3777,6 +3830,7 @@ local nyx_glass = {
     effect = "Nyx Glass",
     atlas = "ultra",
     pos = {x = 8, y = 2},
+    attributes = {"xmult", "scaling", "chance", "destroy_card"},
     config = {x_mult = 1.5, extra = {x_mult_mod = 0.1, odds = 50}},
     shatters = true,
     set_ability = function(self, card, initial, delay_sprites)
@@ -3820,6 +3874,7 @@ local titanium = {
     effect = "Titanium",
     atlas = "ultra",
     pos = {x = 9, y = 2},
+    attributes = {"xmult", "scaling"},
     config = {h_x_mult = 1.5, extra = {h_x_mult_mod = 0.25, held_in_hand_ge = 7}, immutable = {base_h_x_mult = 1.5}},
     set_ability = function(self, card, initial, delay_sprites)
         card.ability.h_x_mult = card.ability.immutable.base_h_x_mult
@@ -3845,6 +3900,7 @@ local abyss_stone = {
     effect = "Abyss Stone",
     atlas = "ultra",
     pos = {x = 4, y = 5},
+    attributes = {"chips", "scaling"},
     config = {abyss_stone_tally = 0, bonus = 50, extra = {bonus_mod = 25}, immutable = {base_bonus = 50}},
     replace_base_card = true,
     override_base_rank = true,
@@ -3949,6 +4005,7 @@ local ancient_lucky = {
     effect = "Ancient Lucky",
     atlas = "ultra",
     pos = {x = 7, y = 2},
+    attributes = {"mult", "economy", "scaling", "chance"},
     config = {extra = {perma_mult = 5, perma_p_dollars = 5, mult_odds = 5, dollar_odds = 15}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -4007,6 +4064,7 @@ local crystal = {
     effect = "Crystal",
     atlas = "ultra",
     pos = {x = 4, y = 7},
+    attributes = {"xchips", "scaling"},
     config = {x_chips = 1.25, extra = {x_chip_mod = 0.25}, immutable = {base_x_chips = 1.25}},
     shatters = true,
     set_ability = function(self, card, initial, delay_sprites)
@@ -4044,6 +4102,7 @@ local gravistone = {
     effect = "Gravistone",
     atlas = "ultra",
     pos = {x = 5, y = 7},
+    attributes = {"chips", "play_limit", "discard_limit"},
     config = {bonus = 20},
     replace_base_card = true,
     override_base_rank = true,
@@ -4100,6 +4159,7 @@ local blood = {
     name = "Blood Seal",
     atlas = "ultra",
     pos = {x = 1, y = 5},
+    attributes = {"retrigger"},
     badge_colour = HEX('D32720'),
     config = {extra = {retriggers = 2}},
     calculate = function(self, card, context)
@@ -4123,6 +4183,7 @@ local cyan = {
     name = "Holy Seal",
     atlas = "ultra",
     pos = {x = 0, y = 5},
+    attributes = {"generation", "divinatio", "consumable", "discard"},
     badge_colour = HEX('62D7DC'),
     calculate = function(self, card, context)
         if context.discard and context.other_card == card and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -4159,6 +4220,7 @@ local space = {
     name = "Space Seal",
     atlas = "ultra",
     pos = {x = 2, y = 5},
+    attributes = {"generation", "celestara", "consumable"},
     badge_colour = HEX('092332'),
     calculate = function(self, card, context)
         if context.playing_card_end_of_round and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -4197,6 +4259,7 @@ local platinum = {
     name = "Platinum Seal",
     atlas = "ultra",
     pos = {x = 3, y = 5},
+    attributes = {"economy"},
     badge_colour = HEX('B4B4B4'),
     config = {dollars = 6},
     get_p_dollars = function(self, card)
@@ -4234,6 +4297,7 @@ local oculus_divina = {
     artist_credits = {"amy"},
     atlas = "ultra",
     pos = {x = 8, y = 5},
+    attributes = {"divinatio", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
@@ -4245,6 +4309,7 @@ local oculus_omniscientis = {
     artist_credits = {"amy"},
     atlas = "ultra",
     pos = {x = 9, y = 5},
+    attributes = {"divinatio", "booster", "shop"},
     config = {extra = {rate = 2}},
     requires = {"v_sgt_oculus_divina"},
     redeem = function(self, card)
@@ -4268,6 +4333,7 @@ local alien_life = {
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 0, y = 7},
+    attributes = {"celestara", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
@@ -4279,6 +4345,7 @@ local civilization = {
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 1, y = 7},
+    attributes = {"celestara", "booster", "shop"},
     config = {extra = {rate = 2}},
     requires = {"v_sgt_alien_life"},
     redeem = function(self, card)
@@ -4305,6 +4372,7 @@ local shadow_oath = {
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 8, y = 4},
+    attributes = {"eldritch", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
@@ -4316,6 +4384,7 @@ local abyss_pact = {
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 9, y = 4},
+    attributes = {"eldritch", "booster", "shop"},
     config = {extra = {rate = 1}},
     requires = {"v_sgt_shadow_oath"},
     redeem = function(self, card)
