@@ -1,3 +1,4 @@
+---@type SMODS.Tag
 local progress_pie = {
     key = "progress_pie",
     name = "Progress Chart",
@@ -19,6 +20,7 @@ local progress_pie = {
     end,
 }
 
+---@type SMODS.Tag
 local progress_pie_iw = {
     key = "progress_pie_iw",
     name = "Progress Chart",
@@ -40,6 +42,7 @@ local progress_pie_iw = {
     end,
 }
 
+---@type SMODS.Tag
 local enchantment = {
     key = "enchantment",
     name = "Enchantment",
@@ -76,6 +79,7 @@ local enchantment = {
     end,
 }
 
+---@type SMODS.Tag
 local holy = {
     key = "holy",
     name = "Holy Tag",
@@ -111,6 +115,7 @@ local holy = {
     end,
 }
 
+---@type SMODS.Tag
 local ghostly = {
     key = "ghostly",
     name = "Ghostly Tag",
@@ -146,6 +151,7 @@ local ghostly = {
     end,
 }
 
+---@type SMODS.Tag
 local alien = {
     key = "alien",
     name = "Alien Tag",
@@ -181,6 +187,7 @@ local alien = {
     end,
 }
 
+---@type SMODS.Tag
 local obscure = {
     key = "obscure",
     name = "Obscure Tag",
@@ -220,6 +227,7 @@ local obscure = {
     end,
 }
 
+---@type SMODS.Tag
 local spell = {
     key = "spell",
     name = "Spell Tag",

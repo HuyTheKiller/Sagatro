@@ -1,3 +1,4 @@
+---@type SMODS.Booster
 local wish_ipairs = {
     "c_sgt_prosperity",
     "c_sgt_fertility",
@@ -8,6 +9,7 @@ local wish_ipairs = {
     "c_sgt_freedom",
 }
 
+---@type SMODS.Booster
 local wish_primary = {
     key = "wish_primary",
     artist_credits = {"huycorn"},
@@ -52,6 +54,7 @@ local wish_primary = {
     end,
 }
 
+---@type SMODS.Booster
 local wish_secondary = {
     key = "wish_secondary",
     artist_credits = {"huycorn"},
@@ -96,6 +99,7 @@ local wish_secondary = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_normal_1 = {
     key = "divinatio_normal_1",
     artist_credits = {"amy"},
@@ -138,6 +142,7 @@ local divinatio_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_normal_2 = {
     key = "divinatio_normal_2",
     artist_credits = {"huycorn"},
@@ -180,6 +185,7 @@ local divinatio_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_jumbo = {
     key = "divinatio_jumbo",
     artist_credits = {"huycorn"},
@@ -222,6 +228,7 @@ local divinatio_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_mega = {
     key = "divinatio_mega",
     artist_credits = {"huycorn"},
@@ -264,6 +271,7 @@ local divinatio_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_normal_1 = {
     key = "celestara_normal_1",
     artist_credits = {"amy"},
@@ -318,6 +326,7 @@ local celestara_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_normal_2 = {
     key = "celestara_normal_2",
     artist_credits = {"amy"},
@@ -372,6 +381,7 @@ local celestara_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_jumbo = {
     key = "celestara_jumbo",
     artist_credits = {"amy"},
@@ -426,6 +436,7 @@ local celestara_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_mega = {
     key = "celestara_mega",
     artist_credits = {"amy"},
@@ -480,6 +491,7 @@ local celestara_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_normal_1 = {
     key = "eldritch_normal_1",
     artist_credits = {"amy"},
@@ -522,6 +534,7 @@ local eldritch_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_normal_2 = {
     key = "eldritch_normal_2",
     artist_credits = {"huycorn"},
@@ -563,6 +576,8 @@ local eldritch_normal_2 = {
         return {key = "p_sgt_eldritch_normal", vars = {card and card.ability.choose or self.config.choose, card and card.ability.extra or self.config.extra}}
     end,
 }
+
+---@type SMODS.Booster
 local eldritch_jumbo = {
     key = "eldritch_jumbo",
     artist_credits = {"huycorn"},
@@ -605,6 +620,7 @@ local eldritch_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_mega = {
     key = "eldritch_mega",
     artist_credits = {"huycorn"},
@@ -647,6 +663,7 @@ local eldritch_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local supply = {
     key = "supply",
     artist_credits = {"huycorn"},
@@ -684,13 +701,14 @@ local supply = {
         return {set = "Supply", area = G.pack_cards, skip_materialize = true, soulable = true, key_append = "spl"}
     end,
     in_pool = function(self, args)
-        return Sagatro.storyline_check("20k_miles_under_the_sea") and next(SMODS.find_card("j_sgt_submarine", true))
+        return Sagatro.storyline_check("20k_miles_under_the_sea") and not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     loc_vars = function(self, info_queue, card)
         return {vars = {card and card.ability.choose or self.config.choose, card and card.ability.extra or self.config.extra}}
     end,
 }
 
+---@type SMODS.Booster
 local magic_normal_1 = {
     key = "magic_normal_1",
     artist_credits = {"amy"},
@@ -732,6 +750,7 @@ local magic_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_normal_2 = {
     key = "magic_normal_2",
     artist_credits = {"amy"},
@@ -773,6 +792,7 @@ local magic_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_jumbo = {
     key = "magic_jumbo",
     artist_credits = {"amy"},
@@ -814,6 +834,7 @@ local magic_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_mega = {
     key = "magic_mega",
     artist_credits = {"amy", "huycorn"},

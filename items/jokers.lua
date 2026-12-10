@@ -1,4 +1,5 @@
 -- Alice in Wonderland
+---@type SMODS.Joker
 local white_rabbit = {
     key = "white_rabbit",
     name = "White Rabbit",
@@ -160,6 +161,7 @@ local white_rabbit = {
     end,
 }
 
+---@type SMODS.Joker
 local drink_me = {
     key = "drink_me",
     name = "Drink Me!",
@@ -241,7 +243,7 @@ local drink_me = {
         end
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_white_rabbit", true))
+                return not not next(SMODS.find_card("j_sgt_white_rabbit", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -290,6 +292,7 @@ local drink_me = {
     end,
 }
 
+---@type SMODS.Joker
 local eat_me = {
     key = "eat_me",
     name = "Eat Me!",
@@ -385,7 +388,7 @@ local eat_me = {
         end
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return (next(SMODS.find_card("j_sgt_white_rabbit", true)) or next(SMODS.find_card("j_sgt_little_bill", true)))
+                return not not (next(SMODS.find_card("j_sgt_white_rabbit", true)) or next(SMODS.find_card("j_sgt_little_bill", true)))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -436,6 +439,7 @@ local eat_me = {
     end,
 }
 
+---@type SMODS.Joker
 local mouse = {
     key = "mouse",
     name = "Mouse",
@@ -509,7 +513,7 @@ local mouse = {
     in_pool = function(self, args)
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_kid_gloves_and_fan", true))
+                return not not next(SMODS.find_card("j_sgt_kid_gloves_and_fan", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -564,6 +568,7 @@ local mouse = {
     end,
 }
 
+---@type SMODS.Joker
 local kid_gloves_and_fan = {
     key = "kid_gloves_and_fan",
     name = "Kid-gloves And The Fan",
@@ -701,6 +706,7 @@ local kid_gloves_and_fan = {
     end,
 }
 
+---@type SMODS.Joker
 local dodo_bird = {
     key = "dodo_bird",
     name = "Dodo Bird",
@@ -823,6 +829,7 @@ local dodo_bird = {
     end,
 }
 
+---@type SMODS.Joker
 local unlabeled_bottle = {
     key = "unlabeled_bottle",
     name = "Unlabeled Bottle",
@@ -984,6 +991,7 @@ local unlabeled_bottle = {
     end,
 }
 
+---@type SMODS.Joker
 local little_bill = {
     key = "little_bill",
     name = "Little Bill",
@@ -1071,6 +1079,7 @@ local little_bill = {
     end,
 }
 
+---@type SMODS.Joker
 local huge_dog = {
     key = "huge_dog",
     name = "Huge Puppy",
@@ -1259,6 +1268,7 @@ local huge_dog = {
     end
 }
 
+---@type SMODS.Joker
 local caterpillar = {
     key = "caterpillar",
     name = "SauKhongHu",
@@ -1378,6 +1388,7 @@ local caterpillar = {
     end,
 }
 
+---@type SMODS.Joker
 local mushroom = {
     key = "mushroom",
     name = "Mushroom",
@@ -1581,6 +1592,7 @@ local mushroom = {
     end,
 }
 
+---@type SMODS.Joker
 local pigeon = {
     key = "pigeon",
     name = "Pigeon",
@@ -1735,6 +1747,7 @@ local pigeon = {
     end,
 }
 
+---@type SMODS.Joker
 local frog_footman = {
     key = "frog_footman",
     name = "Frog-Footman",
@@ -1854,6 +1867,7 @@ local frog_footman = {
     end,
 }
 
+---@type SMODS.Joker
 local the_cook = {
     key = "the_cook",
     name = "The Cook",
@@ -1988,6 +2002,7 @@ local the_cook = {
     end
 }
 
+---@type SMODS.Joker
 local cheshire_cat = {
     key = "cheshire_cat",
     name = "Cheshire Cat",
@@ -2183,6 +2198,7 @@ local cheshire_cat = {
     end,
 }
 
+---@type SMODS.Joker
 local duchess = {
     key = "duchess",
     name = "Duchess",
@@ -2305,6 +2321,7 @@ local duchess = {
     end,
 }
 
+---@type SMODS.Joker
 local the_baby = {
     key = "the_baby",
     name = "The Baby",
@@ -2416,6 +2433,7 @@ local the_baby = {
     end,
 }
 
+---@type SMODS.Joker
 local pepper_caster = {
     key = "pepper_caster",
     name = "Pepper-caster",
@@ -2477,7 +2495,7 @@ local pepper_caster = {
     in_pool = function(self, args)
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_the_cook", true))
+                return not not next(SMODS.find_card("j_sgt_the_cook", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -2531,6 +2549,7 @@ local pepper_caster = {
     end,
 }
 
+---@type SMODS.Joker
 local mad_hatter = {
     key = "mad_hatter",
     name = "Mad Hatter",
@@ -2667,6 +2686,7 @@ local mad_hatter = {
     end,
 }
 
+---@type SMODS.Joker
 local tea = {
     key = "tea",
     name = "Tea",
@@ -2758,6 +2778,7 @@ local tea = {
     end,
 }
 
+---@type SMODS.Joker
 local bread = {
     key = "bread",
     name = "Teapot",
@@ -2849,6 +2870,7 @@ local bread = {
     end,
 }
 
+---@type SMODS.Joker
 local butter = {
     key = "butter",
     name = "Sugarcube",
@@ -2940,6 +2962,7 @@ local butter = {
     end,
 }
 
+---@type SMODS.Joker
 local march_hare = {
     key = "march_hare",
     name = "March Hare",
@@ -3034,6 +3057,7 @@ local march_hare = {
     end,
 }
 
+---@type SMODS.Joker
 local dormouse = {
     key = "dormouse",
     name = "Dormouse",
@@ -3103,6 +3127,7 @@ local dormouse = {
     end,
 }
 
+---@type SMODS.Joker
 local red_queen = {
     key = "red_queen",
     name = "Queen Of Hearts",
@@ -3270,6 +3295,7 @@ local red_queen = {
     end,
 }
 
+---@type SMODS.Joker
 local king = {
     key = "king",
     name = "The King",
@@ -3318,7 +3344,7 @@ local king = {
     in_pool = function(self, args)
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_red_queen", true))
+                return not not next(SMODS.find_card("j_sgt_red_queen", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -3345,6 +3371,7 @@ local king = {
     end,
 }
 
+---@type SMODS.Joker
 local flamingo = {
     key = "flamingo",
     name = "The Flamingo",
@@ -3393,7 +3420,7 @@ local flamingo = {
     in_pool = function(self, args)
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_red_queen", true))
+                return not not next(SMODS.find_card("j_sgt_red_queen", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -3420,6 +3447,7 @@ local flamingo = {
     end,
 }
 
+---@type SMODS.Joker
 local gryphon = {
     key = "gryphon",
     name = "Gryphon",
@@ -3540,6 +3568,7 @@ local gryphon = {
     end,
 }
 
+---@type SMODS.Joker
 local mock_turtle = {
     key = "mock_turtle",
     name = "Mock Turtle",
@@ -3616,7 +3645,7 @@ local mock_turtle = {
     in_pool = function(self, args)
         if G.GAME.story_mode then
             if G.GAME.legacy_wonderland then
-                return next(SMODS.find_card("j_sgt_gryphon", true))
+                return not not next(SMODS.find_card("j_sgt_gryphon", true))
             end
             return Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland")
         end
@@ -3682,6 +3711,7 @@ local mock_turtle = {
     end,
 }
 
+---@type SMODS.Joker
 local alice = {
     key = "alice",
     name = "Alice",
@@ -3753,6 +3783,7 @@ local alice = {
 }
 
 -- The Boy who cried wolf
+---@type SMODS.Joker
 local shepherd_boy = {
     key = "shepherd_boy",
     name = "Shepherd Boy",
@@ -3875,6 +3906,7 @@ local shepherd_boy = {
 }
 
 -- Puss in Boots
+---@type SMODS.Joker
 local puss_in_boots = {
     key = "puss_in_boots",
     name = "Puss In Boots",
@@ -3967,6 +3999,7 @@ local puss_in_boots = {
 }
 
 -- Iron John
+---@type SMODS.Joker
 local iron_john = {
     key = "iron_john",
     name = "Iron John",
@@ -4066,6 +4099,7 @@ local iron_john = {
 }
 
 -- Aladdin and the Magic Lamp
+---@type SMODS.Joker
 local aladdin = {
     key = "aladdin",
     name = "Aladdin",
@@ -4185,6 +4219,7 @@ local aladdin = {
     end,
 }
 
+---@type SMODS.Joker
 local magic_lamp = {
     key = "magic_lamp",
     name = "Magic Lamp",
@@ -4303,6 +4338,7 @@ local magic_lamp = {
     end
 }
 
+---@type SMODS.Joker
 local lamp_genie = {
     key = "lamp_genie",
     name = "Lamp Genie",
@@ -4534,6 +4570,7 @@ local lamp_genie = {
 }
 
 -- 20k miles under the sea
+---@type SMODS.Joker
 local lincoln_ship = {
     key = "lincoln_ship",
     name = "Lincoln Ship",
@@ -4616,6 +4653,7 @@ local lincoln_ship = {
     end,
 }
 
+---@type SMODS.Joker
 local submarine = {
     key = "submarine",
     name = "Submarine",
@@ -4786,7 +4824,7 @@ local submarine = {
     end,
     in_pool = function(self, args)
         if G.GAME.story_mode then
-            return next(SMODS.find_card("j_sgt_lincoln_ship", true))
+            return not not next(SMODS.find_card("j_sgt_lincoln_ship", true))
         end
         return true
     end,
@@ -4886,6 +4924,7 @@ local submarine = {
     end,
 }
 
+---@type SMODS.Joker
 local sub_engineer = {
     key = "sub_engineer",
     name = "Sub Engineer",
@@ -4912,7 +4951,7 @@ local sub_engineer = {
     end,
     in_pool = function(self, args)
         if G.GAME.story_mode then
-            return next(SMODS.find_card("j_sgt_submarine", true))
+            return not not next(SMODS.find_card("j_sgt_submarine", true))
         end
         return true
     end,
@@ -4927,6 +4966,7 @@ local sub_engineer = {
     end,
 }
 
+---@type SMODS.Joker
 local clownfish = {
     key = "clownfish",
     name = "Clownfish",
@@ -5023,6 +5063,7 @@ local clownfish = {
     end,
 }
 
+---@type SMODS.Joker
 local blue_tang = {
     key = "blue_tang",
     name = "Blue Tang",
@@ -5119,6 +5160,7 @@ local blue_tang = {
     end,
 }
 
+---@type SMODS.Joker
 local pufferfish = {
     key = "pufferfish",
     name = "Pufferfish",
@@ -5196,6 +5238,7 @@ local pufferfish = {
     end,
 }
 
+---@type SMODS.Joker
 local white_jellyfish = {
     key = "white_jellyfish",
     name = "White Jellyfish",
@@ -5324,6 +5367,7 @@ local white_jellyfish = {
     end,
 }
 
+---@type SMODS.Joker
 local red_jellyfish = {
     key = "red_jellyfish",
     name = "Red Jellyfish",
@@ -5453,6 +5497,7 @@ local red_jellyfish = {
     end,
 }
 
+---@type SMODS.Joker
 local queen_jellyfish = {
     key = "queen_jellyfish",
     name = "Queen Jellyfish",
@@ -5580,6 +5625,7 @@ local queen_jellyfish = {
     end,
 }
 
+---@type SMODS.Joker
 local mandarin_fish = {
     key = "mandarin_fish",
     name = "Mandarin Fish",
@@ -5648,6 +5694,7 @@ local mandarin_fish = {
     end,
 }
 
+---@type SMODS.Joker
 local barracuda = {
     key = "barracuda",
     name = "Barracuda",
@@ -5763,6 +5810,7 @@ local barracuda = {
     end,
 }
 
+---@type SMODS.Joker
 local school = {
     key = "school",
     name = "School Of Fish",
@@ -5826,6 +5874,7 @@ local school = {
     end,
 }
 
+---@type SMODS.Joker
 local prawn = {
     key = "prawn",
     name = "Sugpo Prawn",
@@ -5917,6 +5966,7 @@ local prawn = {
     end,
 }
 
+---@type SMODS.Joker
 local john_dory = {
     key = "john_dory",
     name = "John Dory",
@@ -6022,6 +6072,7 @@ local john_dory = {
     end,
 }
 
+---@type SMODS.Joker
 local octopus = {
     key = "octopus",
     name = "Octopus",
@@ -6208,6 +6259,7 @@ local octopus = {
     end,
 }
 
+---@type SMODS.Joker
 local squid = {
     key = "squid",
     name = "Squid",
@@ -6335,6 +6387,7 @@ local squid = {
     end,
 }
 
+---@type SMODS.Joker
 local turtle_egg = {
     key = "turtle_egg",
     name = "Turtle Egg",
@@ -6454,6 +6507,7 @@ local turtle_egg = {
     end
 }
 
+---@type SMODS.Joker
 local baby_turtle = {
     key = "baby_turtle",
     name = "Baby Turtle",
@@ -6542,6 +6596,7 @@ local baby_turtle = {
     end,
 }
 
+---@type SMODS.Joker
 local green_turtle = {
     key = "green_turtle",
     name = "Green Turtle",
@@ -6665,6 +6720,7 @@ local green_turtle = {
     end
 }
 
+---@type SMODS.Joker
 local electric_eel = {
     key = "electric_eel",
     name = "Electric Eel",
@@ -6841,6 +6897,7 @@ local electric_eel = {
     end,
 }
 
+---@type SMODS.Joker
 local sea_angel = {
     key = "sea_angel",
     name = "Sea Angel",
@@ -6919,6 +6976,7 @@ local sea_angel = {
     end,
 }
 
+---@type SMODS.Joker
 local stonefish = {
     key = "stonefish",
     name = "Stonefish",
@@ -7026,6 +7084,7 @@ local stonefish = {
     end,
 }
 
+---@type SMODS.Joker
 local blobfish = {
     key = "blobfish",
     name = "Blobfish",
@@ -7149,6 +7208,7 @@ local blobfish = {
     end,
 }
 
+---@type SMODS.Joker
 local ugly_blobfish = {
     key = "ugly_blobfish",
     name = "Ugly Blobfish",
@@ -7219,6 +7279,7 @@ local ugly_blobfish = {
     end,
 }
 
+---@type SMODS.Joker
 local coral_kingdom = {
     key = "coral_kingdom",
     name = "Coral Kingdom",
@@ -7328,6 +7389,7 @@ local coral_kingdom = {
     end,
 }
 
+---@type SMODS.Joker
 local dolphin = {
     key = "dolphin",
     name = "Dolphin",
@@ -7447,6 +7509,7 @@ local dolphin = {
     end,
 }
 
+---@type SMODS.Joker
 local coelacanthiformes = {
     key = "coelacanthiformes",
     name = "Coelacanthiformes",
@@ -7570,6 +7633,7 @@ local coelacanthiformes = {
     end
 }
 
+---@type SMODS.Joker
 local sunfish = {
     key = "sunfish",
     name = "Sunfish",
@@ -7651,6 +7715,7 @@ local sunfish = {
     end,
 }
 
+---@type SMODS.Joker
 local moonfish = {
     key = "moonfish",
     name = "Moonfish",
@@ -7732,6 +7797,7 @@ local moonfish = {
     end
 }
 
+---@type SMODS.Joker
 local swordfish = {
     key = "swordfish",
     name = "Swordfish",
@@ -7863,6 +7929,7 @@ local swordfish = {
     end,
 }
 
+---@type SMODS.Joker
 local penguin = {
     key = "penguin",
     name = "Penguin",
@@ -7967,6 +8034,7 @@ local penguin = {
     end,
 }
 
+---@type SMODS.Joker
 local seal = {
     key = "seal",
     name = "Seal",
@@ -8063,6 +8131,7 @@ local seal = {
     end,
 }
 
+---@type SMODS.Joker
 local ray = {
     key = "ray",
     name = "Ray",
@@ -8195,6 +8264,7 @@ local ray = {
     end,
 }
 
+---@type SMODS.Joker
 local orca = {
     key = "orca",
     name = "Orca",
@@ -8373,6 +8443,7 @@ local orca = {
     end,
 }
 
+---@type SMODS.Joker
 local sperm_whale = {
     key = "sperm_whale",
     name = "Sperm Whale",
@@ -8507,6 +8578,7 @@ local sperm_whale = {
     end,
 }
 
+---@type SMODS.Joker
 local sea_urchin = {
     key = "sea_urchin",
     name = "Sea Urchin",
@@ -8594,6 +8666,7 @@ local sea_urchin = {
     end,
 }
 
+---@type SMODS.Joker
 local starfish = {
     key = "starfish",
     name = "Starfish",
@@ -8672,6 +8745,7 @@ local starfish = {
     end,
 }
 
+---@type SMODS.Joker
 local shark = {
     key = "shark",
     name = "Shark",
@@ -8814,6 +8888,7 @@ local shark = {
     end,
 }
 
+---@type SMODS.Joker
 local lantern_fish = {
     key = "lantern_fish",
     name = "Lantern Fish",
@@ -8872,6 +8947,7 @@ local lantern_fish = {
     end,
 }
 
+---@type SMODS.Joker
 local nautilus = {
     key = "nautilus",
     name = "Nautilus",
@@ -8975,6 +9051,7 @@ local nautilus = {
     end,
 }
 
+---@type SMODS.Joker
 local stomiidae = {
     key = "stomiidae",
     name = "Stomiidae",
@@ -9129,6 +9206,7 @@ local stomiidae = {
     end,
 }
 
+---@type SMODS.Joker
 local hermit_crab = {
     key = "hermit_crab",
     name = "Hermit Crab",
@@ -9210,6 +9288,7 @@ local hermit_crab = {
     end,
 }
 
+---@type SMODS.Joker
 local king_crab = {
     key = "king_crab",
     name = "King Crab",
@@ -9316,6 +9395,7 @@ local king_crab = {
     end,
 }
 
+---@type SMODS.Joker
 local big_red_jelly = {
     key = "big_red_jelly",
     name = "Big Red Jelly",
@@ -9435,6 +9515,7 @@ local big_red_jelly = {
     end,
 }
 
+---@type SMODS.Joker
 local narwhal = {
     key = "narwhal",
     name = "Narwhal",
@@ -9559,6 +9640,7 @@ local narwhal = {
     end,
 }
 
+---@type SMODS.Joker
 local seahorse = {
     key = "seahorse",
     name = "Seahorse",
@@ -9671,6 +9753,7 @@ local seahorse = {
     end,
 }
 
+---@type SMODS.Joker
 local goblin_shark = {
     key = "goblin_shark",
     name = "Goblin Shark",
@@ -9820,6 +9903,7 @@ local goblin_shark = {
     end,
 }
 
+---@type SMODS.Joker
 local colossal_squid = {
     key = "colossal_squid",
     name = "Colossal Squid",
@@ -9941,6 +10025,7 @@ local colossal_squid = {
     end,
 }
 
+---@type SMODS.Joker
 local chimaera = {
     key = "chimaera",
     name = "Chimaera",
@@ -10097,6 +10182,7 @@ local chimaera = {
     end,
 }
 
+---@type SMODS.Joker
 local dumbo_octopus = {
     key = "dumbo_octopus",
     name = "Dombo Octopus",
@@ -10179,6 +10265,7 @@ local dumbo_octopus = {
     end,
 }
 
+---@type SMODS.Joker
 local atolla_wyvillei = {
     key = "atolla_wyvillei",
     name = "Atolla wyvillei",
@@ -10277,6 +10364,7 @@ local atolla_wyvillei = {
     end,
 }
 
+---@type SMODS.Joker
 local faceless_cusk = {
     key = "faceless_cusk",
     name = "Faceless Cusk",
@@ -10375,6 +10463,7 @@ local faceless_cusk = {
     end,
 }
 
+---@type SMODS.Joker
 local brittle_star = {
     key = "brittle_star",
     name = "Brittle Star",
@@ -10468,6 +10557,7 @@ local brittle_star = {
     end,
 }
 
+---@type SMODS.Joker
 local comb_jellyfish = {
     key = "comb_jellyfish",
     name = "Comb Jellyfish",
@@ -10581,6 +10671,7 @@ local comb_jellyfish = {
     end,
 }
 
+---@type SMODS.Joker
 local lobster = {
     key = "lobster",
     name = "Lobster",
@@ -10686,6 +10777,7 @@ local lobster = {
     end,
 }
 
+---@type SMODS.Joker
 local fangtooth = {
     key = "fangtooth",
     name = "Fangtooth",
@@ -10800,6 +10892,7 @@ local fangtooth = {
     end,
 }
 
+---@type SMODS.Joker
 local grenadier = {
     key = "grenadier",
     name = "Grenadier",
@@ -10890,6 +10983,7 @@ local grenadier = {
     end,
 }
 
+---@type SMODS.Joker
 local mahimahi = {
     key = "mahimahi",
     name = "Mahi-mahi",
@@ -11037,6 +11131,7 @@ local mahimahi = {
     end,
 }
 
+---@type SMODS.Joker
 local seawater = {
     key = "seawater",
     name = "Seawater",
@@ -11073,6 +11168,7 @@ local seawater = {
     end,
 }
 
+---@type SMODS.Joker
 local nemo = {
     key = "nemo",
     name = "Cpt. Nemo",
@@ -11158,6 +11254,7 @@ local nemo = {
     end,
 }
 
+---@type SMODS.Joker
 local mirror = {
     key = "mirror",
     name = "Mirror",
@@ -11287,6 +11384,8 @@ local mirror = {
     end,
 }
 
+-- Alice through the Looking-Glass
+---@type SMODS.Joker
 local white_pawn = {
     key = "white_pawn",
     name = "Oyster",
@@ -11435,6 +11534,7 @@ local white_pawn = {
     end,
 }
 
+---@type SMODS.Joker
 local white_queen = {
     key = "white_queen",
     name = "White Queen",
@@ -11541,6 +11641,7 @@ local white_queen = {
     end,
 }
 
+---@type SMODS.Joker
 local white_king = {
     key = "white_king",
     name = "White King",
@@ -11652,6 +11753,7 @@ local white_king = {
     end,
 }
 
+---@type SMODS.Joker
 local live_flowers = {
     key = "live_flowers",
     name = "Tiger Lily",
@@ -11724,6 +11826,7 @@ local live_flowers = {
     end,
 }
 
+---@type SMODS.Joker
 local ticket_checker = {
     key = "ticket_checker",
     name = "Ticket Checker",
@@ -11779,6 +11882,7 @@ local ticket_checker = {
     end,
 }
 
+---@type SMODS.Joker
 local man_in_white = {
     key = "man_in_white",
     name = "Aged Man",
@@ -11899,6 +12003,7 @@ local man_in_white = {
     end,
 }
 
+---@type SMODS.Joker
 local goat = {
     key = "goat",
     name = "Goat",
@@ -12019,6 +12124,7 @@ local goat = {
     end,
 }
 
+---@type SMODS.Joker
 local beetle = {
     key = "beetle",
     name = "Beetle",
@@ -12120,6 +12226,7 @@ local beetle = {
     end,
 }
 
+---@type SMODS.Joker
 local dinah = {
     key = "dinah",
     name = "Dinah",
@@ -12223,6 +12330,7 @@ local dinah = {
     end,
 }
 
+---@type SMODS.Joker
 local tweedledum = {
     key = "tweedledum",
     name = "Tweedledum",
@@ -12334,6 +12442,7 @@ local tweedledum = {
     end,
 }
 
+---@type SMODS.Joker
 local tweedledee = {
     key = "tweedledee",
     name = "Tweedledee",
@@ -12445,6 +12554,7 @@ local tweedledee = {
     end,
 }
 
+---@type SMODS.Joker
 local sheep = {
     key = "sheep",
     name = "Sheep",
@@ -12511,6 +12621,7 @@ local sheep = {
     end,
 }
 
+---@type SMODS.Joker
 local rocking_horse_fly = {
     key = "rocking_horse_fly",
     name = "Rocking-Horse-Fly",
@@ -12627,6 +12738,7 @@ local rocking_horse_fly = {
     end,
 }
 
+---@type SMODS.Joker
 local bread_and_butter_fly = {
     key = "bread_and_butter_fly",
     name = "Bread-and-Butter-Fly",
@@ -12681,6 +12793,7 @@ local bread_and_butter_fly = {
     end,
 }
 
+---@type SMODS.Joker
 local snap_dragon_fly = {
     key = "snap_dragon_fly",
     name = "Snap-Dragon-Fly",
@@ -12760,6 +12873,7 @@ local snap_dragon_fly = {
     end,
 }
 
+---@type SMODS.Joker
 local white_rook = {
     key = "white_rook",
     name = "Fawn",
@@ -12851,6 +12965,7 @@ local white_rook = {
     end,
 }
 
+---@type SMODS.Joker
 local white_knight = {
     key = "white_knight",
     name = "White Knight",
@@ -12942,6 +13057,7 @@ local white_knight = {
     end,
 }
 
+---@type SMODS.Joker
 local white_bishop = {
     key = "white_bishop",
     name = "Daisy",
@@ -13016,6 +13132,7 @@ local white_bishop = {
     end,
 }
 
+---@type SMODS.Joker
 local jabberwock = {
     key = "jabberwock",
     name = "Jabberwock",
@@ -13093,6 +13210,7 @@ local jabberwock = {
     end,
 }
 
+---@type SMODS.Joker
 local bandersnatch = {
     key = "bandersnatch",
     name = "Bandersnatch",
@@ -13142,6 +13260,7 @@ local bandersnatch = {
     end,
 }
 
+---@type SMODS.Joker
 local jubjub_bird = {
     key = "jubjub_bird",
     name = "Jubjub Bird",
@@ -13203,6 +13322,7 @@ local jubjub_bird = {
     end,
 }
 
+---@type SMODS.Joker
 local humpty_dumpty = {
     key = "humpty_dumpty",
     name = "Humpty Dumpty",
@@ -13345,6 +13465,7 @@ local humpty_dumpty = {
     end,
 }
 
+---@type SMODS.Joker
 local seal_and_carpenter = {
     key = "seal_and_carpenter",
     name = "Carpenter",
@@ -13386,6 +13507,7 @@ local seal_and_carpenter = {
     end,
 }
 
+---@type SMODS.Joker
 local lion = {
     key = "lion",
     name = "Lion",
@@ -13481,6 +13603,7 @@ local lion = {
     end,
 }
 
+---@type SMODS.Joker
 local unicorn = {
     key = "unicorn",
     name = "Unicorn",
@@ -13559,6 +13682,7 @@ local unicorn = {
     end,
 }
 
+---@type SMODS.Joker
 local true_red_queen = {
     key = "true_red_queen",
     name = "Red Queen",
@@ -13632,6 +13756,7 @@ local true_red_queen = {
     end,
 }
 
+---@type SMODS.Joker
 local red_king = {
     key = "red_king",
     name = "Red King",
@@ -13702,6 +13827,7 @@ local red_king = {
     end,
 }
 
+---@type SMODS.Joker
 local vorpal_sword = {
     key = "vorpal_sword",
     name = "Vorpal Sword",
@@ -13906,6 +14032,7 @@ local vorpal_sword = {
     end
 }
 
+---@type SMODS.Joker
 local ecila = {
     key = "ecila",
     name = "Ecila",
@@ -13965,6 +14092,8 @@ local ecila = {
     end,
 }
 
+-- Pocket Mirror
+---@type SMODS.Joker
 local goldia = {
     key = "goldia",
     name = "Goldia",
@@ -14374,6 +14503,7 @@ local goldia = {
     end,
 }
 
+---@type SMODS.Joker
 local pocket_mirror = {
     key = "pocket_mirror",
     name = "Pocket Mirror",
@@ -14480,6 +14610,7 @@ local pocket_mirror = {
     end,
 }
 
+---@type SMODS.Joker
 local knife_fork = {
     key = "knife_fork",
     name = "Messer And Gabel",
@@ -14562,6 +14693,7 @@ local knife_fork = {
     end,
 }
 
+---@type SMODS.Joker
 local rose_bell = {
     key = "rose_bell",
     name = "Rosen Glöckchen",
@@ -14670,6 +14802,7 @@ local rose_bell = {
     end,
 }
 
+---@type SMODS.Joker
 local moon_hairbrush = {
     key = "moon_hairbrush",
     name = "Haarbürste des Mondes",
@@ -14795,6 +14928,7 @@ local moon_hairbrush = {
     end,
 }
 
+---@type SMODS.Joker
 local snow_scissors = {
     key = "snow_scissors",
     name = "Schnee Schere",
@@ -14896,6 +15030,7 @@ local snow_scissors = {
     end,
 }
 
+---@type SMODS.Joker
 local angel_scythe = {
     key = "angel_scythe",
     name = "Engelssense",
@@ -14996,6 +15131,7 @@ local angel_scythe = {
     end,
 }
 
+---@type SMODS.Joker
 local egliette = {
     key = "egliette",
     name = "Egliette",
@@ -15067,6 +15203,7 @@ local egliette = {
     end,
 }
 
+---@type SMODS.Joker
 local fleta = {
     key = "fleta",
     name = "Fleta",
@@ -15377,6 +15514,7 @@ local fleta = {
     end,
 }
 
+---@type SMODS.Joker
 local harpae = {
     key = "harpae",
     name = "Harpae",
@@ -15588,6 +15726,7 @@ local harpae = {
     end,
 }
 
+---@type SMODS.Joker
 local lisette = {
     key = "lisette",
     name = "Lisette",
@@ -15819,6 +15958,7 @@ local lisette = {
     end,
 }
 
+---@type SMODS.Joker
 local enjel = {
     key = "enjel",
     name = "Enjel",
@@ -15992,6 +16132,7 @@ local enjel = {
     end,
 }
 
+---@type SMODS.Joker
 local rusty_scissors = {
     key = "rusty_scissors",
     name = "Rusty Scissors",
@@ -16109,6 +16250,7 @@ local rusty_scissors = {
     end,
 }
 
+---@type SMODS.Joker
 local platinum = {
     key = "platinum",
     name = "Platinum",
@@ -16166,6 +16308,7 @@ local platinum = {
     end,
 }
 
+---@type SMODS.Joker
 local ozzy = {
     key = "ozzy",
     name = "Ozzy",
@@ -16272,6 +16415,7 @@ local ozzy = {
     end,
 }
 
+---@type SMODS.Joker
 local hansels_cheat_dice = {
     key = "hansels_cheat_dice",
     name = "Hansel's Cheat Dice",
@@ -16368,6 +16512,7 @@ local hansels_cheat_dice = {
     end,
 }
 
+---@type SMODS.Joker
 local skoll_n_hati = {
     key = "skoll_n_hati",
     name = "Sköll And Hati",
@@ -16641,6 +16786,7 @@ local skoll_n_hati = {
     end,
 }
 
+---@type SMODS.Joker
 local three_winters = {
     key = "three_winters",
     name = "Fimbulwinter",
@@ -16733,6 +16879,7 @@ local three_winters = {
     end,
 }
 
+---@type SMODS.Joker
 local adam = {
     key = "adam",
     name = "Adam And Eva's Original Sin",
@@ -16787,6 +16934,7 @@ local adam = {
     end,
 }
 
+---@type SMODS.Joker
 local saint_germain = {
     key = "saint_germain",
     name = "Saint Germain",
@@ -16853,6 +17001,7 @@ local saint_germain = {
     end,
 }
 
+---@type SMODS.Joker
 local necronomicon = {
     key = "necronomicon",
     name = "Necronomicon",
@@ -16947,6 +17096,7 @@ local necronomicon = {
     end,
 }
 
+---@type SMODS.Joker
 local frog_prince = {
     key = "frog_prince",
     name = "Frog Prince",
@@ -17035,6 +17185,7 @@ local frog_prince = {
     end,
 }
 
+---@type SMODS.Joker
 local little_prince = {
     key = "little_prince",
     name = "Little Prince",
@@ -17113,6 +17264,7 @@ local little_prince = {
     end,
 }
 
+---@type SMODS.Joker
 local pumpkin_carriage = {
     key = "pumpkin_carriage",
     name = "Pumpkin Carriage",
@@ -17225,6 +17377,7 @@ local pumpkin_carriage = {
     end,
 }
 
+---@type SMODS.Joker
 local abducted_cow = {
     key = "abducted_cow",
     name = "Abducted Cow",
@@ -17346,6 +17499,7 @@ local abducted_cow = {
     end,
 }
 
+---@type SMODS.Joker
 local flying_house = {
     key = "flying_house",
     name = "Howl's Flying House",
@@ -17434,6 +17588,7 @@ local flying_house = {
     end,
 }
 
+---@type SMODS.Joker
 local shub = {
     key = "shub",
     name = "Shub-Niggurath",
@@ -17530,6 +17685,7 @@ local shub = {
     end,
 }
 
+---@type SMODS.Joker
 local ragnarok = {
     key = "ragnarok",
     name = "Ragnarök",
@@ -17615,6 +17771,7 @@ local ragnarok = {
     end
 }
 
+---@type SMODS.Joker
 local yggdrasil = {
     key = "yggdrasil",
     name = "Yggdrasil",
@@ -17639,6 +17796,7 @@ local yggdrasil = {
     end,
 }
 
+---@type SMODS.Joker
 local thor = {
     key = "thor",
     name = "Thórr",
@@ -17813,6 +17971,7 @@ local thor = {
     end,
 }
 
+---@type SMODS.Joker
 local odin = {
     key = "odin",
     name = "Ódinn",
@@ -17896,6 +18055,7 @@ local odin = {
     end,
 }
 
+---@type SMODS.Joker
 local hermod = {
     key = "hermod",
     name = "Hermódr",
@@ -17983,6 +18143,7 @@ local hermod = {
     end
 }
 
+---@type SMODS.Joker
 local three_body = {
     key = "three_body",
     name = "Three-body Dynamics",
@@ -18094,6 +18255,7 @@ local three_body = {
     end,
 }
 
+---@type SMODS.Joker
 local azathoth = {
     key = "azathoth",
     name = "Azathoth",
@@ -18174,6 +18336,7 @@ local azathoth = {
     end,
 }
 
+---@type SMODS.Joker
 local darkness = {
     key = "darkness",
     name = "Darkness",
@@ -18209,6 +18372,7 @@ local darkness = {
     end,
 }
 
+---@type SMODS.Joker
 local nameless = {
     key = "nameless",
     name = "Magnum Innominandum",
@@ -18262,6 +18426,7 @@ local nameless = {
     end,
 }
 
+---@type SMODS.Joker
 local mabel = {
     key = "mabel",
     name = "Mabel",
@@ -18352,6 +18517,7 @@ Sagatro.test_joker = {
     hyperscore = {1, 1}
 }
 
+---@type SMODS.Joker
 local test = {
     key = "test",
     name = "Test Joker",

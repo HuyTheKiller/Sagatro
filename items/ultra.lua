@@ -1,3 +1,4 @@
+---@type SMODS.ConsumableType
 local divinatio = {
     key = "Divinatio",
     primary_colour = HEX("f4ff00"),
@@ -8,6 +9,7 @@ local divinatio = {
     default = "c_sgt_iustitia_sacra",
 }
 
+---@type SMODS.ConsumableType
 local celestara = {
     key = "Celestara",
     primary_colour = HEX("0a126b"),
@@ -18,6 +20,7 @@ local celestara = {
     default = "c_sgt_argyra",
 }
 
+---@type SMODS.ConsumableType
 local eldritch = {
     key = "Eldritch",
     primary_colour = HEX("e264f9"),
@@ -38,18 +41,21 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
 local un_divinatio = {
     key = "Divinatio",
     atlas = "ultra",
     pos = {x = 7, y = 5},
 }
 
+---@type SMODS.UndiscoveredSprite
 local un_celestara = {
     key = "Celestara",
     atlas = "ultra",
     pos = {x = 7, y = 7},
 }
 
+---@type SMODS.UndiscoveredSprite
 local un_uneldritch = {
     key = "Eldritch",
     atlas = "ultra",
@@ -66,6 +72,7 @@ for _, v in ipairs(undiscovered_sprite_table) do
     SMODS.UndiscoveredSprite(v)
 end
 
+---@type SMODS.Consumable
 local exodium = {
     key = 'exodium',
     name = "Exodium",
@@ -124,6 +131,7 @@ local exodium = {
     end,
 }
 
+---@type SMODS.Consumable
 local dominus_ars = {
     key = 'dominus_ars',
     name = "Dominus Ars",
@@ -139,6 +147,7 @@ local dominus_ars = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacra_sapientia = {
     key = 'sacra_sapientia',
     name = "Sacra Sapientia",
@@ -178,6 +187,7 @@ local sacra_sapientia = {
     end,
 }
 
+---@type SMODS.Consumable
 local regina_caeli = {
     key = 'regina_caeli',
     name = "Regina Caeli",
@@ -193,6 +203,7 @@ local regina_caeli = {
     end,
 }
 
+---@type SMODS.Consumable
 local rex_divinus = {
     key = 'rex_divinus',
     name = "Rex Divinus",
@@ -226,6 +237,7 @@ local rex_divinus = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacerdos = {
     key = 'sacerdos',
     name = "Sacerdos",
@@ -241,6 +253,7 @@ local sacerdos = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacra_nexus = {
     key = 'sacra_nexus',
     name = "Sacra Nexus",
@@ -256,6 +269,7 @@ local sacra_nexus = {
     end,
 }
 
+---@type SMODS.Consumable
 local triumpus = {
     key = 'triumpus',
     name = "Triumpus",
@@ -271,6 +285,7 @@ local triumpus = {
     end,
 }
 
+---@type SMODS.Consumable
 local vitus_aeterna = {
     key = 'vitus_aeterna',
     name = "Vitus Aeterna",
@@ -286,6 +301,7 @@ local vitus_aeterna = {
     end,
 }
 
+---@type SMODS.Consumable
 local lux_veritatix = {
     key = 'lux_veritatix',
     name = "Lux Veritatix",
@@ -316,6 +332,7 @@ local lux_veritatix = {
     end,
 }
 
+---@type SMODS.Consumable
 local orbis_fatum = {
     key = 'orbis_fatum',
     name = "Orbis Fatum",
@@ -377,6 +394,7 @@ local orbis_fatum = {
     end,
 }
 
+---@type SMODS.Consumable
 local iustitia_sacra = {
     key = 'iustitia_sacra',
     name = "Iustitia Sacra",
@@ -461,6 +479,7 @@ local iustitia_sacra = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacrificium = {
     key = "sacrificium",
     name = "Sacrificium",
@@ -495,6 +514,7 @@ local sacrificium = {
     end,
 }
 
+---@type SMODS.Consumable
 local trasitus = {
     key = "trasitus",
     name = "Trasitus",
@@ -574,6 +594,7 @@ local trasitus = {
     end,
 }
 
+---@type SMODS.Consumable
 local concordia = {
     key = "concordia",
     name = "Concordia",
@@ -624,6 +645,7 @@ local concordia = {
     end,
 }
 
+---@type SMODS.Consumable
 local umba_aeterna = {
     key = 'umba_aeterna',
     name = "Umba Aeterna",
@@ -639,6 +661,7 @@ local umba_aeterna = {
     end,
 }
 
+---@type SMODS.Consumable
 local runis_sacris = {
     key = 'runis_sacris',
     name = "Runis Sacris",
@@ -654,6 +677,7 @@ local runis_sacris = {
     end,
 }
 
+---@type SMODS.Consumable
 local stella_divina = {
     key = 'stella_divina',
     name = "Stell Divina",
@@ -668,6 +692,7 @@ local stella_divina = {
     end,
 }
 
+---@type SMODS.Consumable
 local luna_mystica = {
     key = 'luna_mystica',
     name = "Luna Mystica",
@@ -682,6 +707,7 @@ local luna_mystica = {
     end,
 }
 
+---@type SMODS.Consumable
 local sol_invictus = {
     key = 'sol_invictus',
     name = "Sol Invictus",
@@ -696,6 +722,7 @@ local sol_invictus = {
     end,
 }
 
+---@type SMODS.Consumable
 local utima_vox = {
     key = 'utima_vox',
     name = "Utima Vox",
@@ -724,6 +751,7 @@ local utima_vox = {
     end,
 }
 
+---@type SMODS.Consumable
 local aeternum = {
     key = 'aeternum',
     name = "Aeternum",
@@ -738,6 +766,7 @@ local aeternum = {
     end,
 }
 
+---@type SMODS.Consumable
 local anima = {
     key = "anima",
     name = "Anima",
@@ -788,6 +817,7 @@ local anima = {
     end,
 }
 
+---@type SMODS.Consumable
 local argyra = {
     key = "argyra",
     name = "Argyra",
@@ -927,6 +957,7 @@ local argyra = {
     end,
 }
 
+---@type SMODS.Consumable
 local sulvatera = {
     key = "sulvatera",
     name = "Sulvatera",
@@ -1067,6 +1098,7 @@ local sulvatera = {
     end,
 }
 
+---@type SMODS.Consumable
 local terranora = {
     key = "terranora",
     name = "Terranora",
@@ -1204,6 +1236,7 @@ local terranora = {
     end,
 }
 
+---@type SMODS.Consumable
 local valora = {
     key = "valora",
     name = "Valora",
@@ -1340,6 +1373,7 @@ local valora = {
     end,
 }
 
+---@type SMODS.Consumable
 local zephyria = {
     key = "zephyria",
     name = "Zephyria",
@@ -1485,6 +1519,7 @@ local zephyria = {
     end,
 }
 
+---@type SMODS.Consumable
 local chronara = {
     key = "chronara",
     name = "Chronara",
@@ -1632,6 +1667,7 @@ local chronara = {
     end,
 }
 
+---@type SMODS.Consumable
 local aetheron = {
     key = "aetheron",
     name = "Aetheron",
@@ -1770,6 +1806,7 @@ local aetheron = {
     end,
 }
 
+---@type SMODS.Consumable
 local oceanis = {
     key = "oceanis",
     name = "Oceanis",
@@ -1907,6 +1944,7 @@ local oceanis = {
     end,
 }
 
+---@type SMODS.Consumable
 local lonestra = {
     key = "lonestra",
     name = "Lonestra",
@@ -2057,6 +2095,7 @@ local lonestra = {
     end,
 }
 
+---@type SMODS.Consumable
 local mystara = {
     key = "mystara",
     name = "Mystara",
@@ -2190,6 +2229,7 @@ local mystara = {
     end,
 }
 
+---@type SMODS.Consumable
 local ceratek = {
     key = "ceratek",
     name = "Ceratek",
@@ -2319,6 +2359,7 @@ local ceratek = {
     end,
 }
 
+---@type SMODS.Consumable
 local discordia = {
     key = "discordia",
     name = "Discordia",
@@ -2455,6 +2496,7 @@ local discordia = {
     end,
 }
 
+---@type SMODS.Consumable
 local soltera = {
     key = "soltera",
     name = "Soltera",
@@ -2505,6 +2547,7 @@ local soltera = {
     end,
 }
 
+---@type SMODS.Consumable
 local demon = {
     key = 'demon',
     name = "Demon",
@@ -2551,6 +2594,7 @@ local demon = {
     end,
 }
 
+---@type SMODS.Consumable
 local merciless = {
     key = 'merciless',
     name = "Merciless",
@@ -2591,6 +2635,7 @@ local merciless = {
     end,
 }
 
+---@type SMODS.Consumable
 local chanting = {
     key = 'chanting',
     name = "Chanting",
@@ -2637,6 +2682,7 @@ local chanting = {
     end,
 }
 
+---@type SMODS.Consumable
 local amulet = {
     key = 'amulet',
     name = "Amulet",
@@ -2683,6 +2729,7 @@ local amulet = {
     end,
 }
 
+---@type SMODS.Consumable
 local emanate = {
     key = 'emanate',
     name = "Emanate",
@@ -2721,6 +2768,7 @@ local emanate = {
     end,
 }
 
+---@type SMODS.Consumable
 local spectre = {
     key = 'spectre',
     name = "Spectre",
@@ -2754,6 +2802,7 @@ local spectre = {
     end,
 }
 
+---@type SMODS.Consumable
 local magiseal = {
     key = 'magiseal',
     name = "Magiseal",
@@ -2822,6 +2871,7 @@ local magiseal = {
     end,
 }
 
+---@type SMODS.Consumable
 local lexicon = {
     key = 'lexicon',
     name = "Lexicon",
@@ -2891,6 +2941,7 @@ local lexicon = {
     end,
 }
 
+---@type SMODS.Consumable
 local substance = {
     key = 'substance',
     name = "Substance",
@@ -2932,6 +2983,7 @@ local substance = {
     end,
 }
 
+---@type SMODS.Consumable
 local slaughter = {
     key = 'slaughter',
     name = "Slaughter",
@@ -2966,6 +3018,7 @@ local slaughter = {
     end,
 }
 
+---@type SMODS.Consumable
 local crux_ansata = {
     key = 'crux_ansata',
     name = "Crux Ansata",
@@ -3058,6 +3111,7 @@ local crux_ansata = {
     end,
 }
 
+---@type SMODS.Consumable
 local repetite = {
     key = 'repetite',
     name = "Repetite",
@@ -3104,6 +3158,7 @@ local repetite = {
     end,
 }
 
+---@type SMODS.Consumable
 local megahex = {
     key = 'megahex',
     name = "Megahex",
@@ -3156,6 +3211,7 @@ local megahex = {
     end,
 }
 
+---@type SMODS.Consumable
 local haze = {
     key = 'haze',
     name = "Haze",
@@ -3202,6 +3258,7 @@ local haze = {
     end,
 }
 
+---@type SMODS.Consumable
 local cartomancy = {
     key = 'cartomancy',
     name = "Cartomancy",
@@ -3248,6 +3305,7 @@ local cartomancy = {
     end,
 }
 
+---@type SMODS.Consumable
 local exotic = {
     key = 'exotic',
     name = "Exotic",
@@ -3286,6 +3344,7 @@ local exotic = {
     end,
 }
 
+---@type SMODS.Consumable
 local sinister = {
     key = "sinister",
     name = "The Sinister",
@@ -3335,6 +3394,7 @@ local sinister = {
     end,
 }
 
+---@type SMODS.Consumable
 local void_hole = {
     key = "void_hole",
     name = "Void Hole",
@@ -3728,6 +3788,7 @@ for _, v in ipairs(consumable_table) do
     SMODS.Consumable(v)
 end
 
+---@type SMODS.Enhancement
 local favor = {
     key = "favor",
     name = "Favor Card",
@@ -3756,6 +3817,7 @@ local favor = {
     end,
 }
 
+---@type SMODS.Enhancement
 local exponent = {
     key = "exponent",
     name = "Exponent Card",
@@ -3780,6 +3842,7 @@ local exponent = {
     end,
 }
 
+---@type SMODS.Enhancement
 local strange = {
     key = "strange",
     name = "Strange Card",
@@ -3824,6 +3887,7 @@ local strange = {
     end,
 }
 
+---@type SMODS.Enhancement
 local nyx_glass = {
     key = "nyx_glass",
     name = "Nyx Glass Card",
@@ -3868,6 +3932,7 @@ local nyx_glass = {
     end,
 }
 
+---@type SMODS.Enhancement
 local titanium = {
     key = "titanium",
     name = "Titanium Card",
@@ -3894,6 +3959,7 @@ local titanium = {
     end,
 }
 
+---@type SMODS.Enhancement
 local abyss_stone = {
     key = "abyss_stone",
     name = "Abyss Stone Card",
@@ -3978,6 +4044,7 @@ local abyss_stone = {
     end,
 }
 
+---@type SMODS.Enhancement
 local platinum = {
     key = "platinum",
     name = "Platinum Card",
@@ -4002,6 +4069,7 @@ local platinum = {
     end,
 }
 
+---@type SMODS.Enhancement
 local ancient_lucky = {
     key = "ancient_lucky",
     name = "Ancient Lucky Card",
@@ -4061,6 +4129,7 @@ local ancient_lucky = {
     end,
 }
 
+---@type SMODS.Enhancement
 local crystal = {
     key = "crystal",
     name = "Crystal Card",
@@ -4099,6 +4168,7 @@ local crystal = {
     end,
 }
 
+---@type SMODS.Enhancement
 local gravistone = {
     key = "gravistone",
     name = "Gravistone Card",
@@ -4157,6 +4227,7 @@ for _, v in ipairs(enhancement_table) do
     SMODS.Enhancement(v)
 end
 
+---@type SMODS.Seal
 local blood = {
     key = "Blood",
     name = "Blood Seal",
@@ -4181,6 +4252,7 @@ local blood = {
     end,
 }
 
+---@type SMODS.Seal
 local cyan = {
     key = "Cyan",
     name = "Holy Seal",
@@ -4218,6 +4290,7 @@ local cyan = {
     end,
 }
 
+---@type SMODS.Seal
 local space = {
     key = "Space",
     name = "Space Seal",
@@ -4257,6 +4330,7 @@ local space = {
     end,
 }
 
+---@type SMODS.Seal
 local platinum = {
     key = "Platinum",
     name = "Platinum Seal",
@@ -4283,6 +4357,7 @@ local platinum = {
     end,
 }
 
+---@type SMODS.Seal
 local seal_table = {
     blood,
     cyan,
@@ -4294,6 +4369,7 @@ for _, v in ipairs(seal_table) do
     SMODS.Seal(v)
 end
 
+---@type SMODS.Voucher
 local oculus_divina = {
     key = "oculus_divina",
     name = "Oculus Divina",
@@ -4306,6 +4382,7 @@ local oculus_divina = {
     end,
 }
 
+---@type SMODS.Voucher
 local oculus_omniscientis = {
     key = "oculus_omniscientis",
     name = "Oculus Omniscientis",
@@ -4330,6 +4407,7 @@ local oculus_omniscientis = {
     end,
 }
 
+---@type SMODS.Voucher
 local alien_life = {
     key = "alien_life",
     name = "Alien Life",
@@ -4342,6 +4420,7 @@ local alien_life = {
     end,
 }
 
+---@type SMODS.Voucher
 local civilization = {
     key = "civilization",
     name = "Civilization",
@@ -4369,6 +4448,7 @@ local civilization = {
     end,
 }
 
+---@type SMODS.Voucher
 local shadow_oath = {
     key = "shadow_oath",
     name = "Shadow Oath",
@@ -4381,6 +4461,7 @@ local shadow_oath = {
     end,
 }
 
+---@type SMODS.Voucher
 local abyss_pact = {
     key = "abyss_pact",
     name = "Abyss Pact",

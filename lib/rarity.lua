@@ -1,3 +1,4 @@
+---@type SMODS.Rarity
 local trivial = {
     key = "trivial",
     badge_colour = G.C.SGT_TRIVIAL,
@@ -11,6 +12,7 @@ local trivial = {
     end,
 }
 
+---@type SMODS.Rarity
 local obscure = {
     key = "obscure",
     badge_colour = G.C.SGT_OBSCURE,
@@ -21,6 +23,7 @@ local obscure = {
     end,
 }
 
+---@type SMODS.Rarity
 local esoteric = {
     key = "esoteric",
     badge_colour = G.C.SGT_ESOTERIC,

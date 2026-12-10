@@ -1,5 +1,6 @@
 local talisman = Sagatro.mod_compat.talisman
 
+---@type SMODS.ConsumableType
 local supply = {
     key = "Supply",
     primary_colour = HEX("AFB2B9"),
@@ -18,6 +19,7 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
 local un_supply = {
     key = "Supply",
     atlas = "supply",
@@ -32,6 +34,7 @@ for _, v in ipairs(undiscovered_sprite_table) do
     SMODS.UndiscoveredSprite(v)
 end
 
+---@type SMODS.Consumable
 local streak = {
     key = "streak",
     name = "The Streak",
@@ -137,6 +140,7 @@ local streak = {
     end
 }
 
+---@type SMODS.Consumable
 local lamp = {
     key = "lamp",
     name = "The Magic Lamp",
@@ -175,6 +179,7 @@ local lamp = {
     end
 }
 
+---@type SMODS.Consumable
 local omniscience = {
     key = "omniscience",
     name = "The Omniscience",
@@ -196,6 +201,7 @@ local omniscience = {
     end
 }
 
+---@type SMODS.Consumable
 local smithing = {
     key = "smithing",
     name = "Smithing",
@@ -238,6 +244,7 @@ local smithing = {
     end,
 }
 
+---@type SMODS.Consumable
 local welding = {
     key = "welding",
     name = "Welding",
@@ -283,6 +290,7 @@ local welding = {
     end,
 }
 
+---@type SMODS.Consumable
 local composite = {
     key = "composite",
     name = "Composite",
@@ -328,6 +336,7 @@ local composite = {
     end,
 }
 
+---@type SMODS.Consumable
 local nanotech = {
     key = "nanotech",
     name = "Nano-tech",
@@ -373,6 +382,7 @@ local nanotech = {
     end,
 }
 
+---@type SMODS.Consumable
 local small_canned_fish = {
     key = "small_canned_fish",
     name = "Small Canned Fish",
@@ -384,7 +394,7 @@ local small_canned_fish = {
     config = {amount = 2},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -406,6 +416,7 @@ local small_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local medium_canned_fish = {
     key = "medium_canned_fish",
     name = "Medium Canned Fish",
@@ -417,7 +428,7 @@ local medium_canned_fish = {
     config = {amount = 5},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -442,6 +453,7 @@ local medium_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local large_canned_fish = {
     key = "large_canned_fish",
     name = "Large Canned Fish",
@@ -453,7 +465,7 @@ local large_canned_fish = {
     config = {amount = 10},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -478,6 +490,7 @@ local large_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local fuel_barrel = {
     key = "fuel_barrel",
     name = "Fuel Barrel",
@@ -489,7 +502,7 @@ local fuel_barrel = {
     config = {amount = 1.5, uses = 3},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     keep_on_use = function(self, card)
         return next(SMODS.find_card("j_sgt_submarine", true)) and card.ability.uses > 1
@@ -537,6 +550,7 @@ for _, v in ipairs(consumable_table) do
     SMODS.Consumable(v)
 end
 
+---@type SMODS.Enhancement
 local omniscient = {
     key = "omniscient",
     name = "Omniscient Card",
@@ -576,6 +590,7 @@ local omniscient = {
     end,
 }
 
+---@type SMODS.Enhancement
 local mirror = {
     key = "mirror",
     name = "Mirror Card",
@@ -616,6 +631,7 @@ local mirror = {
     end,
 }
 
+---@type SMODS.Enhancement
 local door = {
     key = "pm_door",
     name = "Mystery Door",
@@ -666,6 +682,7 @@ for _, v in ipairs(enhancement_table) do
     SMODS.Enhancement(v)
 end
 
+---@type SMODS.Sticker
 local protected = {
     key = "sgt_protected",
     name = "Protected",
@@ -685,6 +702,7 @@ local protected = {
     end,
 }
 
+---@type SMODS.Sticker
 local edible = {
     key = "sgt_edible",
     name = "Edible",
@@ -702,6 +720,7 @@ local edible = {
     end,
 }
 
+---@type SMODS.Sticker
 local inedible = {
     key = "sgt_inedible",
     name = "Inedible",
@@ -719,6 +738,7 @@ local inedible = {
     end,
 }
 
+---@type SMODS.Sticker
 local not_food = {
     key = "sgt_not_food",
     name = "Not Food",
@@ -736,6 +756,7 @@ local not_food = {
     end,
 }
 
+---@type SMODS.Sticker
 local current_depth = {
     key = "sgt_current_depth",
     name = "Current Depth",
@@ -753,6 +774,7 @@ local current_depth = {
     end,
 }
 
+---@type SMODS.Sticker
 local off_depth = {
     key = "sgt_off_depth",
     name = "Off Depth",
@@ -802,6 +824,7 @@ local off_depth = {
     end,
 }
 
+---@type SMODS.Sticker
 local imminent_doom = {
     key = "sgt_imminent_doom",
     name = "Imminent Doom",
@@ -832,6 +855,7 @@ local imminent_doom = {
     end,
 }
 
+---@type SMODS.Sticker
 local easter_egg = {
     key = "sgt_easter_egg",
     name = "Easter Egg",
@@ -845,6 +869,7 @@ local easter_egg = {
     should_apply = false,
 }
 
+---@type SMODS.Sticker
 local mirrored = {
     key = "sgt_mirrored",
     name = "Mirrored",
@@ -862,6 +887,7 @@ local mirrored = {
     end,
 }
 
+---@type SMODS.Sticker
 local butterfly = {
     key = "sgt_butterfly",
     name = "Butterfly",
@@ -896,6 +922,7 @@ for _, v in ipairs(sticker_table) do
     SMODS.Sticker(v)
 end
 
+---@type SMODS.Center
 local alphalice = {
     key = "alphalice",
     name = "Alphalice",

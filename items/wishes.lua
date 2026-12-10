@@ -1,3 +1,4 @@
+---@type SMODS.Consumable
 local fertility = {
     key = "fertility",
     name = "Fertility",
@@ -59,6 +60,7 @@ local fertility = {
     end,
 }
 
+---@type SMODS.Consumable
 local prosperity = {
     key = "prosperity",
     name = "Prosperity",
@@ -112,6 +114,7 @@ local prosperity = {
     end,
 }
 
+---@type SMODS.Consumable
 local love = {
     key = "love",
     name = "Love",
@@ -168,6 +171,7 @@ local love = {
     end,
 }
 
+---@type SMODS.Consumable
 local peace = {
     key = "peace",
     name = "Peace",
@@ -223,6 +227,7 @@ local peace = {
     end,
 }
 
+---@type SMODS.Consumable
 local ease = {
     key = "ease",
     name = "Ease",
@@ -293,6 +298,7 @@ local ease = {
     end,
 }
 
+---@type SMODS.Consumable
 local asetheticism = {
     key = "aestheticism",
     name = "Aestheticism",
@@ -362,6 +368,7 @@ local asetheticism = {
     end,
 }
 
+---@type SMODS.Consumable
 local freedom = {
     key = "freedom",
     name = "Freedom",
@@ -419,6 +426,7 @@ local freedom = {
     end,
 }
 
+---@type SMODS.ConsumableType
 local wish = {
     key = "Wish",
     no_collection = not Sagatro.mod_compat.talisman,

@@ -1,3 +1,4 @@
+---@type SMODS.Back
 local saga_deck = {
     key = "saga",
     name = "Saga Deck",
@@ -70,6 +71,7 @@ local saga_deck = {
     end,
 }
 
+---@type SMODS.Back
 local grimoire_deck = {
     key = "grimoire",
     name = "Grimoire Deck",
@@ -87,6 +89,7 @@ local grimoire_deck = {
     end,
 }
 
+---@type SMODS.Back
 local celestaverse_deck = {
     key = "celestaverse",
     name = "Celestaverse Deck",
@@ -103,6 +106,7 @@ local celestaverse_deck = {
     end,
 }
 
+---@type SMODS.Back
 local wizards_deck = {
     key = "wizards",
     name = "Wizard's Deck",
@@ -133,6 +137,7 @@ local wizards_deck = {
     end,
 }
 
+---@type SMODS.Back
 local test = {
     key = "test",
     name = "Test Deck",

@@ -1,3 +1,4 @@
+---@type SMODS.Challenge
 local gambling_hansel = {
     key = "gambling_hansel",
     rules = {
@@ -105,6 +106,7 @@ local gambling_hansel = {
     button_colour = G.C.SGT_SAGADITION,
 }
 
+---@type SMODS.Challenge
 local ragnarok = {
     key = "ragnarok",
     rules = {
@@ -139,6 +141,7 @@ local ragnarok = {
     button_colour = G.C.SGT_SAGADITION,
 }
 
+---@type SMODS.Challenge
 local inversion = {
     key = "inversion",
     rules = {

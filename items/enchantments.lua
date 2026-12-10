@@ -1,3 +1,4 @@
+---@type SMODS.ConsumableType
 local enchantment = {
     key = "sgt_Enchantment",
     primary_colour = HEX("742fc0"),
@@ -16,6 +17,7 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
 local un_enchantment = {
     key = "sgt_Enchantment",
     atlas = "enchantments",
@@ -30,6 +32,7 @@ for _, v in ipairs(undiscovered_sprite_table) do
     SMODS.UndiscoveredSprite(v)
 end
 
+---@type Sagatro.Enchantment
 local fortification = {
     key = "fortification",
     artist_credits = {"huycorn"},
@@ -44,6 +47,7 @@ local fortification = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local empowerment = {
     key = "empowerment",
     artist_credits = {"huycorn"},
@@ -58,6 +62,7 @@ local empowerment = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local abundance = {
     key = "abundance",
     artist_credits = {"huycorn"},
@@ -72,6 +77,7 @@ local abundance = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local foresight = {
     key = "foresight",
     artist_credits = {"huycorn"},
@@ -128,6 +134,7 @@ local foresight = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local mercy = {
     key = "mercy",
     artist_credits = {"huycorn"},
@@ -195,6 +202,7 @@ local mercy = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local cruelty = {
     key = "cruelty",
     artist_credits = {"huycorn"},
@@ -262,6 +270,7 @@ local cruelty = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local echo = {
     key = "echo",
     artist_credits = {"huycorn"},
@@ -271,6 +280,7 @@ local echo = {
     undo_funcs = {},
 }
 
+---@type Sagatro.Enchantment
 local reflection = {
     key = "reflection",
     artist_credits = {"huycorn"},
@@ -297,6 +307,7 @@ local reflection = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local alchemy = {
     key = "alchemy",
     artist_credits = {"huycorn"},
@@ -313,6 +324,7 @@ local alchemy = {
     end,
 }   
 
+---@type Sagatro.Enchantment
 local binding = {
     key = "binding",
     artist_credits = {"huycorn"},
@@ -353,6 +365,7 @@ local binding = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local warding = {
     key = "warding",
     artist_credits = {"huycorn"},
@@ -362,6 +375,7 @@ local warding = {
     undo_funcs = {},
 }
 
+---@type Sagatro.Enchantment
 local blessing = {
     key = "blessing",
     artist_credits = {"huycorn"},
@@ -395,6 +409,7 @@ local blessing = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local awakening = {
     key = "awakening",
     artist_credits = {"huycorn"},
@@ -409,6 +424,7 @@ local awakening = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local warehouse = {
     key = "warehouse",
     artist_credits = {"huycorn"},
@@ -465,6 +481,7 @@ local warehouse = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local expansion = {
     key = "expansion",
     artist_credits = {"huycorn"},
@@ -540,6 +557,7 @@ for _, v in ipairs(enchantment_table) do
 end
 
 
+---@type SMODS.Voucher
 local apprentice = {
     key = "apprentice",
     name = "Apprentice",
@@ -552,6 +570,7 @@ local apprentice = {
     end,
 }
 
+---@type SMODS.Voucher
 local wizard = {
     key = "wizard",
     name = "Wizard",

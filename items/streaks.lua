@@ -1,3 +1,4 @@
+---@type SMODS.Seal
 local blue_streak = {
     key = "blue_streak",
     name = "Blue Streak",
@@ -22,6 +23,7 @@ local blue_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local red_streak = {
     key = "red_streak",
     name = "Red Streak",
@@ -45,6 +47,7 @@ local red_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local gold_streak = {
     key = "gold_streak",
     name = "Gold Streak",
@@ -70,6 +73,7 @@ local gold_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local purple_streak = {
     key = "purple_streak",
     name = "Purple Streak",
@@ -93,6 +97,7 @@ local purple_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local celurean_streak = {
     key = "celurean_streak",
     name = "Cerulean Streak",
@@ -116,6 +121,7 @@ local celurean_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local cosmic_streak = {
     key = "cosmic_streak",
     name = "Cosmic Streak",
@@ -154,6 +160,7 @@ local cosmic_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local crimson_streak = {
     key = "crimson_streak",
     name = "Crimson Streak",
@@ -177,6 +184,7 @@ local crimson_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local black_streak = {
     key = "black_streak",
     name = "Black Streak",
@@ -200,6 +208,7 @@ local black_streak = {
     end,
 }
 
+---@type SMODS.Seal
 local gods_miracle = {
     key = "gods_miracle",
     name = "God's Miracle",

@@ -1,3 +1,4 @@
+---@type SMODS.Achievement
 local porcelain = {
     key = "pm_bad_end_1",
     reset_on_startup = Sagatro.debug,
@@ -8,6 +9,7 @@ local porcelain = {
     end
 }
 
+---@type SMODS.Achievement
 local blindness = {
     key = "pm_bad_end_2",
     reset_on_startup = Sagatro.debug,
@@ -18,6 +20,7 @@ local blindness = {
     end
 }
 
+---@type SMODS.Achievement
 local platinum = {
     key = "pm_normal_end_1",
     reset_on_startup = Sagatro.debug,
@@ -28,6 +31,7 @@ local platinum = {
     end
 }
 
+---@type SMODS.Achievement
 local dawn = {
     key = "pm_normal_end_2",
     reset_on_startup = Sagatro.debug,
@@ -38,6 +42,7 @@ local dawn = {
     end
 }
 
+---@type SMODS.Achievement
 local little_goody_2_shoes = {
     key = "pm_normal_end_3",
     reset_on_startup = Sagatro.debug,
@@ -48,6 +53,7 @@ local little_goody_2_shoes = {
     end
 }
 
+---@type SMODS.Achievement
 local witching_hour = {
     key = "pm_unknown_end_1",
     reset_on_startup = Sagatro.debug,
@@ -58,6 +64,7 @@ local witching_hour = {
     end
 }
 
+---@type SMODS.Achievement
 local shattered_delusion = {
     key = "pm_unknown_end_2",
     reset_on_startup = Sagatro.debug,

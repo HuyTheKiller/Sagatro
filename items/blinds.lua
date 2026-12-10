@@ -1,3 +1,4 @@
+---@type SMODS.Blind
 local red_queen = {
     key = "red_queen",
     name = "Queen Of Hearts",
@@ -37,6 +38,7 @@ local red_queen = {
     end,
 }
 
+---@type SMODS.Blind
 local turquoise_jellyfish = {
     key = "turquoise_jellyfish",
     name = "Turquoise Jellyfish",
@@ -97,6 +99,7 @@ local turquoise_jellyfish = {
     end,
 }
 
+---@type SMODS.Blind
 local aqua_eyeshard = {
     key = "aqua_eyeshard",
     name = "Aqua Eyeshard",
@@ -112,7 +115,7 @@ local aqua_eyeshard = {
     },
     boss_colour = HEX("24B2CE"),
     attributes = {"hand_type"},
-    set_blind = function(self, reset, silent)
+    set_blind = function(self)
         if not reset then
             G.GAME.blind.hands = {}
             for _, v in ipairs(G.handlist) do
@@ -142,6 +145,7 @@ local aqua_eyeshard = {
     end,
 }
 
+---@type SMODS.Blind
 local black_oil = {
     key = "black_oil",
     name = "Black Oil",
@@ -172,6 +176,7 @@ local black_oil = {
     end,
 }
 
+---@type SMODS.Blind
 local shadow_seamine = {
     key = "shadow_seamine",
     name = "Shadow Seamine",
@@ -231,6 +236,7 @@ local shadow_seamine = {
     end,
 }
 
+---@type SMODS.Blind
 local nyx_abyss = {
     key = "nyx_abyss",
     name = "Nyx Abyss",
@@ -281,6 +287,7 @@ local nyx_abyss = {
     end,
 }
 
+---@type SMODS.Blind
 local the_pawn = {
     key = "pawn",
     name = "The Pawn",
@@ -321,6 +328,7 @@ local the_pawn = {
     end,
 }
 
+---@type SMODS.Blind
 local the_rook = {
     key = "rook",
     name = "The Rook",
@@ -357,6 +365,7 @@ local the_rook = {
     end,
 }
 
+---@type SMODS.Blind
 local the_knight = {
     key = "knight",
     name = "The Knight",
@@ -390,6 +399,7 @@ local the_knight = {
     end,
 }
 
+---@type SMODS.Blind
 local the_bishop = {
     key = "bishop",
     name = "The Bishop",
@@ -420,6 +430,7 @@ local the_bishop = {
     end,
 }
 
+---@type SMODS.Blind
 local true_red_queen = {
     key = "true_red_queen",
     name = "Red Queen",
@@ -487,6 +498,7 @@ local true_red_queen = {
     end,
 }
 
+---@type SMODS.Blind
 local red_king = {
     key = "red_king",
     name = "Red King",
