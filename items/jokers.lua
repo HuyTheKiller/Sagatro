@@ -8225,14 +8225,14 @@ local ray = {
             local temp_Mult, temp_ID = 0, 0
             for _, v in ipairs(context.scoring_hand) do
                 if v:is_face() then
-                    local last_mult = card.ability.extra.mult
-                    card.ability.extra.mult = 0
-                    if last_mult > 0 then
-                        return {
-                            message = localize("k_reset"),
-                            card = card,
-                        }
-                    else return end
+                    if card.ability.extra.mult > 0 then
+                        SMODS.reset_card(card, {
+                            ref_table = card.ability.extra,
+                            ref_value = 'mult',
+                            reset_value = 0
+                        })
+                        return nil, true
+                    end
                 elseif temp_ID <= v.base.id and not SMODS.has_no_rank(v) then
                     temp_Mult = v.base.nominal
                     temp_ID = v.base.id
@@ -10560,14 +10560,14 @@ local faceless_cusk = {
         if context.before and not context.blueprint then
             for _, v in ipairs(context.full_hand) do
                 if v:is_face() then
-                    local last_mult = card.ability.extra.xmult
-                    card.ability.extra.xmult = 1
-                    if last_mult > 1 then
-                        return {
-                            message = localize("k_reset"),
-                            card = card,
-                        }
-                    else return end
+                    if card.ability.extra.xmult > 1 then
+                        SMODS.reset_card(card, {
+                            ref_table = card.ability.extra,
+                            ref_value = 'xmult',
+                            reset_value = 1
+                        })
+                        return nil, true
+                    end
                 end
             end
             if SMODS.scale_card then
