@@ -10287,7 +10287,7 @@ local faceless_cusk = {
     pools = {[SAGA_GROUP_POOL["20k"]] = true},
     pos = { x = 5, y = 7 },
     config = {immutable = {depth_level = 5, weight_level = 1, depth_range = {4, 5}}, extra = {xmult = 1, xmult_mod = 0.5}},
-    attributes = {"face", "scaling", "reset"},
+    attributes = {"xmult", "face", "scaling", "reset"},
     rarity = 3,
     cost = 9,
     blueprint_compat = true,
