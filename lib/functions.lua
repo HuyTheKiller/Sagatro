@@ -193,12 +193,6 @@ Sagatro.progress_points = {
 local igo = Game.init_game_object
 function Game:init_game_object()
     local ret = igo(self)
-    -- Add played_this_ante field to poker hands, only when necessary
-    if Sagatro.played_this_ante_compat() then
-        for _, v in pairs(ret.hands) do
-            v.played_this_ante = 0
-        end
-    end
     -- Current storyline
     ret.current_storyline = "none"
     -- Event queue
@@ -287,79 +281,6 @@ function Game:main_menu(change_context)
         end
     end
     Sagatro.delayed_func()
-
-    if Sagatro.backward_compat "1330a" then
-        local selected_card = Ortalab and Ortalab.config.menu_toggle and "j_sgt_mabel" or "j_sgt_alice"
-        local newcard = Card(
-            G.title_top.T.x,
-            G.title_top.T.y,
-            G.CARD_W*1.1*1.2,
-            G.CARD_H*1.1*1.2, -- rescale to match Ace of Spades
-            G.P_CARDS.empty,
-            G.P_CENTERS[selected_card],
-            { bypass_discovery_center = true }
-        )
-        if G.title_top.T.w < 2.1 then
-            G.title_top.T.w = G.title_top.T.w * 1.7675
-            G.title_top.T.x = G.title_top.T.x - 0.8
-        end
-        G.title_top:emplace(newcard)
-
-        newcard.no_ui = true
-        newcard.states.visible = false
-        newcard.sticker_run = "NONE" -- remove stake sticker
-        newcard.mod_flag = "Sagatro"
-
-        G.E_MANAGER:add_event(Event({
-            trigger = "after",
-            delay = change_context == 'game' and 1.5 or 0,
-            blockable = false,
-            blocking = false,
-            func = function()
-                if change_context == "splash" then
-                    newcard.states.visible = true
-                    newcard:start_materialize({ G.C.WHITE, G.C.WHITE }, true, 2.5)
-                else
-                    newcard.states.visible = true
-                    newcard:start_materialize({ G.C.WHITE, G.C.WHITE }, nil, 1.2)
-                end
-                return true
-            end,
-        }))
-
-        local swap_chance = math.random()
-        if newcard and (swap_chance < 0.25 or Sagatro.debug) then
-            local card
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 4.04,
-                func = (function()
-                    local center = G.P_CENTERS[(swap_chance < 0.125 or Sagatro.debug) and "j_sgt_goldia" or "j_sgt_ecila"]
-                    card = Card(G.title_top.T.x, G.title_top.T.y, G.CARD_W*1.1*1.2, G.CARD_H*1.1*1.2, G.P_CARDS.empty, center, { bypass_discovery_center = true })
-                    if swap_chance < 0.25 then
-                        if not (SMODS.Achievements.ach_sgt_pm_normal_end_2.earned
-                        or SMODS.Achievements.ach_sgt_pm_normal_end_3.earned) then
-                            card.displaying_save = true
-                        end
-                    end
-                    card.no_ui = true
-                    card.states.visible = false
-                    card.sticker_run = "NONE" 
-                    card.mod_flag = "Sagatro"
-                    newcard.parent = nil
-                    newcard:start_dissolve({G.C.BLACK, G.C.ORANGE, G.C.RED, G.C.GOLD})
-                    return true
-            end)}))
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 1.04,
-                func = (function()
-                    card:start_materialize()
-                    G.title_top:emplace(card)
-                    return true
-            end)}))
-        end
-    end
 
     if not Ortalab or (Ortalab and not Ortalab.config.menu_toggle) then
         local splash_args = {mid_flash = change_context == 'splash' and 1.6 or 0.}

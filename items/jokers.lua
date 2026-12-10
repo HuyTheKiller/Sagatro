@@ -40,26 +40,17 @@ local white_rabbit = {
                     SMODS.calculate_effect({message = localize("k_progress_ex"), colour = G.C.SGT_SAGADITION}, card)
                 end
             end
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "chips",
-                    scalar_value = "chip_mod",
-                    scaling_message = {
-                        message = localize("k_in_a_hurry_ex"),
-                        colour = G.C.FILTER,
-                        card = card
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "chip_mod",
+                scaling_message = {
                     message = localize("k_in_a_hurry_ex"),
                     colour = G.C.FILTER,
                     card = card
                 }
-            end
+            })
+            return nil, true
         end
         if context.pre_discard and not context.blueprint and not context.retrigger_joker and not context.forcetrigger and not context.hook then
             if G.GAME.current_round.discards_used <= 0 then
@@ -82,16 +73,12 @@ local white_rabbit = {
                     SMODS.calculate_effect({message = localize("k_progress_ex"), colour = G.C.SGT_SAGADITION}, card)
                 end
             end
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "chips",
-                    scalar_value = "chip_mod",
-                    no_message = true
-                })
-            else
-                card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "chip_mod",
+                no_message = true
+            })
             return {
                 chip_mod = card.ability.extra.chips*G.GAME.alice_multiplier,
                 message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips*G.GAME.alice_multiplier}}
@@ -1627,20 +1614,16 @@ local pigeon = {
             for _, v in ipairs(G.jokers.cards) do
                 if v.config.center_key == "j_egg" then
                     card.ability.triggered = true
-                    if SMODS.scale_card then
-                        SMODS.scale_card(card, {
-                            ref_table = v.ability,
-                            ref_value = "extra_value",
-                            scalar_table = card.ability,
-                            scalar_value = "egg_boost",
-                            operation = function(ref_table, ref_value, initial, scaling)
-                                ref_table[ref_value] = initial + scaling*G.GAME.alice_multiplier
-                            end,
-                            no_message = true
-                        })
-                    else
-                        v.ability.extra_value = v.ability.extra_value + card.ability.egg_boost*G.GAME.alice_multiplier
-                    end
+                    SMODS.scale_card(card, {
+                        ref_table = v.ability,
+                        ref_value = "extra_value",
+                        scalar_table = card.ability,
+                        scalar_value = "egg_boost",
+                        operation = function(ref_table, ref_value, initial, scaling)
+                            ref_table[ref_value] = initial + scaling*G.GAME.alice_multiplier
+                        end,
+                        no_message = true
+                    })
                     v:set_cost()
                 end
             end
@@ -2982,26 +2965,17 @@ local march_hare = {
             }
         end
         if context.before and G.GAME.current_round.discards_used <= 0 and not context.blueprint then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    scaling_message = {
-                        message = localize("k_shared_ex"),
-                        colour = G.C.FILTER,
-                        card = card
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                scaling_message = {
                     message = localize("k_shared_ex"),
                     colour = G.C.FILTER,
                     card = card
                 }
-            end
+            })
+            return nil, true
         end
         if context.pre_discard and not context.blueprint and not context.retrigger_joker and not context.forcetrigger and not context.hook then
             if G.GAME.current_round.discards_used <= 0 then
@@ -3014,16 +2988,12 @@ local march_hare = {
             end
         end
         if context.forcetrigger then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    no_message = true
-                })
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                no_message = true
+            })
             return {
                 mult_mod = card.ability.extra.mult*G.GAME.alice_multiplier,
                 message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult*G.GAME.alice_multiplier}}
@@ -3802,26 +3772,17 @@ local shepherd_boy = {
     perishable_compat = false,
     calculate = function(self, card, context)
         if context.before and not context.blueprint then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    scaling_message = {
-                        message = localize("k_amused_ex"),
-                        colour = G.C.FILTER,
-                        card = card
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                scaling_message = {
                     message = localize("k_amused_ex"),
                     colour = G.C.FILTER,
                     card = card
                 }
-            end
+            })
+            return nil, true
         end
         if context.joker_main then
             return {
@@ -3850,16 +3811,12 @@ local shepherd_boy = {
             return true end }))
         end
         if context.forcetrigger then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    no_message = true
-                })
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                no_message = true
+            })
             G.E_MANAGER:add_event(Event({func = function()
                 local destructable_jokers = {}
                 for i = 1, #G.jokers.cards do
@@ -4040,35 +3997,22 @@ local iron_john = {
             end
         else
             if context.before and not context.blueprint then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        message_key = "a_xmult",
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                    return {
-                        message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
-                        colour = G.C.FILTER,
-                        card = card
-                    }
-                end
-            end
-        end
-        if context.forcetrigger then
-            if SMODS.scale_card then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "xmult",
                     scalar_value = "xmult_mod",
-                    no_message = true
+                    message_key = "a_xmult",
                 })
-            else
-                card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
+                return nil, true
             end
+        end
+        if context.forcetrigger then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xmult",
+                scalar_value = "xmult_mod",
+                no_message = true
+            })
             G.E_MANAGER:add_event(Event({func = function()
                 card.ability.extra.xmult = 1
                 return true end }))
@@ -4144,26 +4088,17 @@ local aladdin = {
             if (context.end_of_round and not context.game_over and context.main_eval
             and not context.blueprint and not context.retrigger_joker) and G.GAME.dollars > to_big(0) then
                 ease_dollars(-math.floor(to_number(G.GAME.dollars)*card.ability.extra.tax))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        scaling_message = {
-                            message = localize("k_steal_ex"),
-                            colour = G.C.FILTER,
-                            no_retrigger = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    scaling_message = {
                         message = localize("k_steal_ex"),
                         colour = G.C.FILTER,
                         no_retrigger = true
                     }
-                end
+                })
+                return nil, true
             end
             if context.joker_main and to_big(card.ability.extra.xmult) > to_big(1) then
                 return {
@@ -5758,35 +5693,27 @@ local barracuda = {
                     eaten_fish:start_dissolve({G.C.RED}, true, 1.6)
                     play_sound('sgt_swallow', 0.96+math.random()*0.08, 0.7)
                 return true end }))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "mult",
-                        scalar_value = "mult_mod",
-                        scaling_message = {
-                            message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult+card.ability.extra.mult_mod}},
-                            colour = G.C.RED,
-                            no_juice = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult+card.ability.extra.mult_mod}}, colour = G.C.RED, no_juice = true})
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "mult",
+                    scalar_value = "mult_mod",
+                    scaling_message = {
+                        message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult+card.ability.extra.mult_mod}},
+                        colour = G.C.RED,
+                        no_juice = true
+                    }
+                })
+                return nil, true
             end
         end
         if (context.joker_main and to_big(card.ability.extra.mult) > to_big(0)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "mult",
-                        scalar_value = "mult_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "mult",
+                    scalar_value = "mult_mod",
+                    no_message = true
+                })
             end
             return {
                 mult_mod = card.ability.extra.mult,
@@ -6453,27 +6380,18 @@ local turtle_egg = {
                     no_retrigger = true
                 }
             else
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability,
-                        ref_value = "extra_value",
-                        scalar_table = card.ability.extra,
-                        scalar_value = "sell_value_mod",
-                        scaling_message = {
-                            message = localize('k_val_up'),
-                            colour = G.C.MONEY
-                        }
-                    })
-                    card:set_cost()
-                    return nil, true
-                else
-                    card.ability.extra_value = card.ability.extra_value + card.ability.extra.sell_value_mod
-                    card:set_cost()
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability,
+                    ref_value = "extra_value",
+                    scalar_table = card.ability.extra,
+                    scalar_value = "sell_value_mod",
+                    scaling_message = {
                         message = localize('k_val_up'),
                         colour = G.C.MONEY
                     }
-                end
+                })
+                card:set_cost()
+                return nil, true
             end
         end
         if (context.selling_self and not context.blueprint and not context.retrigger_joker) or context.forcetrigger then
@@ -7133,42 +7051,30 @@ local blobfish = {
             }
         end
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = initial + scaling*G.GAME.current_round.discards_left
-                    end,
-                    scaling_message = {
-                        message = localize('k_blob_ex'),
-                        colour = G.C.FILTER,
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod*G.GAME.current_round.discards_left
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = initial + scaling*G.GAME.current_round.discards_left
+                end,
+                scaling_message = {
                     message = localize('k_blob_ex'),
                     colour = G.C.FILTER,
                 }
-            end
+            })
+            return nil, true
         end
         if context.forcetrigger then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "mult",
-                    scalar_value = "mult_mod",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = initial + scaling*G.GAME.current_round.discards_left
-                    end,
-                    no_message = true
-                })
-            else
-                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod*G.GAME.current_round.discards_left
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "mult_mod",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = initial + scaling*G.GAME.current_round.discards_left
+                end,
+                no_message = true
+            })
             return {
                 mult_mod = card.ability.extra.mult,
                 message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult}}
@@ -7350,26 +7256,17 @@ local coral_kingdom = {
         end
         if context.discard and not context.blueprint then
             if not context.other_card.debuff and SMODS.has_no_rank(context.other_card) then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "chips",
-                        scalar_value = "chip_mod",
-                        scaling_message = {
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.CHIPS,
-                            card = card,
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "chips",
+                    scalar_value = "chip_mod",
+                    scaling_message = {
                         message = localize('k_upgrade_ex'),
                         colour = G.C.CHIPS,
                         card = card,
                     }
-                end
+                })
+                return nil, true
             end
         end
         if context.joker_main and to_big(card.ability.extra.chips) > to_big(0) then
@@ -7396,16 +7293,12 @@ local coral_kingdom = {
                     end
                 return true
             end}))
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "chips",
-                    scalar_value = "chip_mod",
-                    no_message = true
-                })
-            else
-                card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "chip_mod",
+                no_message = true
+            })
             return {
                 chip_mod = card.ability.extra.chips,
                 message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips}}
@@ -7456,38 +7349,26 @@ local dolphin = {
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play and not context.blueprint then
             if context.other_card.lucky_trigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        scaling_message = {
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.MULT
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    scaling_message = {
                         message = localize('k_upgrade_ex'),
                         colour = G.C.MULT
                     }
-                end
+                })
+                return nil, true
             end
         end
         if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    no_message = true
+                })
             end
             return {
                 message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -7870,44 +7751,31 @@ local swordfish = {
     perishable_compat = false,
     calculate = function(self, card, context)
         if context.before and not context.blueprint and next(context.poker_hands['Straight']) then
-            if SMODS.scale_card then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "chip_mod",
+                scaling_message = {
+                    message = localize('k_upgrade_ex'),
+                    colour = G.C.CHIPS,
+                }
+            })
+            return nil, true
+        end
+        if (context.joker_main and to_big(card.ability.extra.chips) > to_big(0)) or context.forcetrigger then
+            if context.forcetrigger then
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "chip_mod",
+                    scalar_value = "chip_mod_mod",
+                    no_message = true
+                })
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "chips",
                     scalar_value = "chip_mod",
-                    scaling_message = {
-                        message = localize('k_upgrade_ex'),
-                        colour = G.C.CHIPS,
-                    }
+                    no_message = true
                 })
-                return nil, true
-            else
-                card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-                return {
-                    message = localize('k_upgrade_ex'),
-                    colour = G.C.CHIPS,
-                }
-            end
-        end
-        if (context.joker_main and to_big(card.ability.extra.chips) > to_big(0)) or context.forcetrigger then
-            if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "chip_mod",
-                        scalar_value = "chip_mod_mod",
-                        no_message = true
-                    })
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "chips",
-                        scalar_value = "chip_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.chip_mod = card.ability.extra.chip_mod + card.ability.extra.chip_mod_mod
-                    card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chip_mod
-                end
             end
             return {
                 chip_mod = card.ability.extra.chips,
@@ -7915,24 +7783,16 @@ local swordfish = {
             }
         end
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "chip_mod",
-                    scalar_value = "chip_mod_mod",
-                    scaling_message = {
-                        message = localize('k_upgrade_ex'),
-                        colour = G.C.CHIPS,
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.chip_mod = card.ability.extra.chip_mod + card.ability.extra.chip_mod_mod
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chip_mod",
+                scalar_value = "chip_mod_mod",
+                scaling_message = {
                     message = localize('k_upgrade_ex'),
                     colour = G.C.CHIPS,
                 }
-            end
+            })
+            return nil, true
         end
     end,
     in_pool = function(self, args)
@@ -8238,36 +8098,28 @@ local ray = {
                     temp_ID = v.base.id
                 end
             end
-            if SMODS.scale_card then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "base_mult",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = initial + math.max(scaling - temp_Mult, 0)
+                end,
+                no_message = true
+            })
+            return nil, true
+        end
+        if (context.joker_main and to_big(card.ability.extra.mult) > to_big(0)) or context.forcetrigger then
+            if context.forcetrigger then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "mult",
                     scalar_value = "base_mult",
                     operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = initial + math.max(scaling - temp_Mult, 0)
+                        ref_table[ref_value] = initial + scaling - 2
                     end,
                     no_message = true
                 })
-                return nil, true
-            else
-                card.ability.extra.mult = card.ability.extra.mult + math.max(card.ability.extra.base_mult - temp_Mult, 0)
-            end
-        end
-        if (context.joker_main and to_big(card.ability.extra.mult) > to_big(0)) or context.forcetrigger then
-            if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "mult",
-                        scalar_value = "base_mult",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling - 2
-                        end,
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.base_mult - 2
-                end
             end
             return {
                 mult_mod = card.ability.extra.mult,
@@ -8382,67 +8234,45 @@ local orca = {
                 end
             end
             if found then
-                if SMODS.scale_card then
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "found_add",
+                    scaling_message = {
+                        message = localize("k_happy_ex"),
+                        colour = G.C.FILTER,
+                        card = card
+                    }
+                })
+                return nil, true
+            else
+                local prev_mult = card.ability.extra.xmult
+                if prev_mult ~= 1 then
                     SMODS.scale_card(card, {
                         ref_table = card.ability.extra,
                         ref_value = "xmult",
-                        scalar_value = "found_add",
+                        scalar_value = "unfound_sub",
+                        operation = function(ref_table, ref_value, initial, scaling)
+                            ref_table[ref_value] = math.max(initial - scaling, 1)
+                        end,
                         scaling_message = {
-                            message = localize("k_happy_ex"),
+                            message = localize("k_upset_ex"),
                             colour = G.C.FILTER,
                             card = card
                         }
                     })
                     return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.found_add
-                    return {
-                        message = localize("k_happy_ex"),
-                        colour = G.C.FILTER,
-                        card = card
-                    }
-                end
-            else
-                local prev_mult = card.ability.extra.xmult
-                if prev_mult ~= 1 then
-                    if SMODS.scale_card then
-                        SMODS.scale_card(card, {
-                            ref_table = card.ability.extra,
-                            ref_value = "xmult",
-                            scalar_value = "unfound_sub",
-                            operation = function(ref_table, ref_value, initial, scaling)
-                                ref_table[ref_value] = math.max(initial - scaling, 1)
-                            end,
-                            scaling_message = {
-                                message = localize("k_upset_ex"),
-                                colour = G.C.FILTER,
-                                card = card
-                            }
-                        })
-                        return nil, true
-                    else
-                        card.ability.extra.xmult = math.max(card.ability.extra.xmult - card.ability.extra.unfound_sub, 1)
-                        return {
-                            message = localize("k_upset_ex"),
-                            colour = G.C.FILTER,
-                            card = card
-                        }
-                    end
                 end
             end
         end
         if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "found_add",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.found_add
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "found_add",
+                    no_message = true
+                })
             end
             return {
                 message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.xmult}},
@@ -8896,38 +8726,30 @@ local shark = {
                     end
                     play_sound('sgt_swallow', 0.96+math.random()*0.08, 0.7)
                 return true end }))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "chips",
-                        scalar_value = "eat_add",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling*total_addition
-                        end,
-                        scaling_message = {
-                            message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips + card.ability.extra.eat_add*total_addition}},
-                            colour = G.C.BLUE,
-                            no_juice = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips + card.ability.extra.eat_add*total_addition}}, colour = G.C.BLUE, no_juice = true})
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "chips",
+                    scalar_value = "eat_add",
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = initial + scaling*total_addition
+                    end,
+                    scaling_message = {
+                        message = localize{type = 'variable', key = 'a_chips', vars = {card.ability.extra.chips + card.ability.extra.eat_add*total_addition}},
+                        colour = G.C.BLUE,
+                        no_juice = true
+                    }
+                })
+                return nil, true
             end
         end
         if (context.joker_main and to_big(card.ability.extra.chips) > to_big(0)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "chips",
-                        scalar_value = "eat_add",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.eat_add
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "chips",
+                    scalar_value = "eat_add",
+                    no_message = true
+                })
             end
             return {
                 chip_mod = card.ability.extra.chips,
@@ -8935,27 +8757,19 @@ local shark = {
             }
         end
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint and not context.retrigger_joker then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "chips",
-                    scalar_value = "eor_sub",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = math.max(initial - scaling, 0)
-                    end,
-                    scaling_message = {
-                        message = localize{type = 'variable', key = 'a_chips_minus', vars = {card.ability.extra.eor_sub}},
-                        colour = G.C.BLUE,
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.chips = math.max(card.ability.extra.chips - card.ability.extra.eor_sub, 0)
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "eor_sub",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = math.max(initial - scaling, 0)
+                end,
+                scaling_message = {
                     message = localize{type = 'variable', key = 'a_chips_minus', vars = {card.ability.extra.eor_sub}},
                     colour = G.C.BLUE,
                 }
-            end
+            })
+            return nil, true
         end
     end,
     in_pool = function(self, args)
@@ -9193,29 +9007,20 @@ local stomiidae = {
                 end
             end
             if count > 0 then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "spade_add",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling*count
-                        end,
-                        scaling_message = {
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.RED,
-                            card = card,
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.spade_add*count
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "spade_add",
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = initial + scaling*count
+                    end,
+                    scaling_message = {
                         message = localize('k_upgrade_ex'),
                         colour = G.C.RED,
                         card = card,
                     }
-                end
+                })
+                return nil, true
             end
         end
         if context.individual and context.cardarea == G.play and not context.blueprint then
@@ -9241,16 +9046,12 @@ local stomiidae = {
         end
         if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "spade_add",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.spade_add
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "spade_add",
+                    no_message = true
+                })
             end
             return {
                 message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -9259,29 +9060,20 @@ local stomiidae = {
         end
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint and not context.retrigger_joker then
             local hungry = to_big(card.ability.extra.xmult - card.ability.extra.eor_sub) < to_big(1)
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "xmult",
-                    scalar_value = "eor_sub",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = math.max(initial - scaling, 1)
-                    end,
-                    scaling_message = {
-                        message = hungry and localize("k_hungry_ex") or localize("k_digest_ex"),
-                        colour = G.C.RED,
-                        card = card,
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.xmult = math.max(card.ability.extra.xmult - card.ability.extra.eor_sub, 1)
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xmult",
+                scalar_value = "eor_sub",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = math.max(initial - scaling, 1)
+                end,
+                scaling_message = {
                     message = hungry and localize("k_hungry_ex") or localize("k_digest_ex"),
                     colour = G.C.RED,
                     card = card,
                 }
-            end
+            })
+            return nil, true
         end
     end,
     in_pool = function(self, args)
@@ -9544,40 +9336,27 @@ local big_red_jelly = {
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play and not context.blueprint then
             if context.other_card:is_suit("Hearts") then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        scaling_message = {
-                            focus = card,
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.RED,
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    scaling_message = {
                         focus = card,
                         message = localize('k_upgrade_ex'),
                         colour = G.C.RED,
                     }
-                end
+                })
+                return nil, true
             end
         end
         if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    no_message = true
+                })
             end
             return {
                 message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -9704,38 +9483,30 @@ local narwhal = {
                     end
                     play_sound('sgt_narwhal_impale', 0.96+math.random()*0.08, 0.7)
                 return true end }))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling*total_sell_cost
-                        end,
-                        scaling_message = {
-                            message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.xmult + card.ability.extra.xmult_mod*total_sell_cost}},
-                            colour = G.C.RED,
-                            no_juice = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.xmult + card.ability.extra.xmult_mod*total_sell_cost}}, colour = G.C.RED, no_juice = true})
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = initial + scaling*total_sell_cost
+                    end,
+                    scaling_message = {
+                        message = localize{type = 'variable', key = 'a_xmult', vars = {card.ability.extra.xmult + card.ability.extra.xmult_mod*total_sell_cost}},
+                        colour = G.C.RED,
+                        no_juice = true
+                    }
+                })
+                return nil, true
             end
         end
         if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_mod",
+                    no_message = true
+                })
             end
             return {
                 message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -9954,62 +9725,46 @@ local goblin_shark = {
                     end
                     play_sound('sgt_swallow', 0.96+math.random()*0.08, 0.7)
                 return true end }))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "dollars",
-                        scalar_value = "dollar_mod",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling*total_addition
-                        end,
-                        scaling_message = {
-                            message = localize("$")..(card.ability.extra.dollars + card.ability.extra.dollar_mod*total_addition),
-                            colour = G.C.GOLD,
-                            no_juice = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize("$")..(card.ability.extra.dollars + card.ability.extra.dollar_mod*total_addition), colour = G.C.GOLD, no_juice = true})
-                end
-            end
-        end
-        if context.forcetrigger then
-            if SMODS.scale_card then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "dollars",
                     scalar_value = "dollar_mod",
-                    no_message = true
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = initial + scaling*total_addition
+                    end,
+                    scaling_message = {
+                        message = localize("$")..(card.ability.extra.dollars + card.ability.extra.dollar_mod*total_addition),
+                        colour = G.C.GOLD,
+                        no_juice = true
+                    }
                 })
-            else
-                card.ability.extra.dollars = card.ability.extra.dollars + card.ability.extra.dollar_mod
+                return nil, true
             end
+        end
+        if context.forcetrigger then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "dollars",
+                scalar_value = "dollar_mod",
+                no_message = true
+            })
             ease_dollars(card.ability.extra.dollars)
             return nil, true
         end
         if context.after and not context.blueprint and not context.retrigger_joker then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "dollars",
-                    scalar_value = "sub_per_hand",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = math.max(initial - scaling, 0)
-                    end,
-                    scaling_message = {
-                        message = "-"..localize("$")..card.ability.extra.sub_per_hand,
-                        colour = G.C.GOLD,
-                    }
-                })
-                return nil, true
-            else
-                card.ability.extra.dollars = math.max(card.ability.extra.dollars - card.ability.extra.sub_per_hand, 0)
-                return {
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "dollars",
+                scalar_value = "sub_per_hand",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = math.max(initial - scaling, 0)
+                end,
+                scaling_message = {
                     message = "-"..localize("$")..card.ability.extra.sub_per_hand,
                     colour = G.C.GOLD,
                 }
-            end
+            })
+            return nil, true
         end
     end,
     calc_dollar_bonus = function(self, card)
@@ -10232,24 +9987,20 @@ local chimaera = {
                     end
                     play_sound('sgt_narwhal_impale', 0.96+math.random()*0.08, 0.7)
                 return true end }))
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "spectral_count",
-                        scalar_value = "spectral_mod",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = initial + scaling*#killed_jokers
-                        end,
-                        scaling_message = {
-                            message = localize("k_killed_ex"),
-                            G.C.SECONDARY_SET.Spectral,
-                            no_juice = true
-                        }
-                    })
-                    return nil, true
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize("k_killed_ex"), colour = G.C.SECONDARY_SET.Spectral, no_juice = true})
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "spectral_count",
+                    scalar_value = "spectral_mod",
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = initial + scaling*#killed_jokers
+                    end,
+                    scaling_message = {
+                        message = localize("k_killed_ex"),
+                        G.C.SECONDARY_SET.Spectral,
+                        no_juice = true
+                    }
+                })
+                return nil, true
             end
         end
         if (context.end_of_round and not context.game_over and context.main_eval and not context.blueprint and not context.retrigger_joker
@@ -10261,17 +10012,12 @@ local chimaera = {
                 G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
             end
             if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "spectral_count",
-                        scalar_value = "spectral_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.spectral_count = card.ability.extra.spectral_count + card.ability.extra.spectral_mod
-                end
-                count = card.ability.extra.spectral_count
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "spectral_count",
+                    scalar_value = "spectral_mod",
+                    no_message = true
+                })
                 return nil, true
             end
             G.E_MANAGER:add_event(Event({
@@ -10290,19 +10036,15 @@ local chimaera = {
             }))
             SMODS.calculate_effect({message = localize{type='variable', key='sgt_plus_spectrals', vars={count}}, colour = G.C.SECONDARY_SET.Spectral}, card)
             if not context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "spectral_count",
-                        scalar_value = "spectral_sub",
-                        operation = function(ref_table, ref_value, initial, scaling)
-                            ref_table[ref_value] = math.max(initial - scaling, 0)
-                        end,
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.spectral_count = math.max(card.ability.extra.spectral_count - card.ability.extra.spectral_sub, 0)
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "spectral_count",
+                    scalar_value = "spectral_sub",
+                    operation = function(ref_table, ref_value, initial, scaling)
+                        ref_table[ref_value] = math.max(initial - scaling, 0)
+                    end,
+                    no_message = true
+                })
                 return nil, true
             end
         end
@@ -10462,19 +10204,15 @@ local atolla_wyvillei = {
             }
         end
         if context.after and not context.blueprint and not context.retrigger_joker then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "xmult",
-                    scalar_value = "xmult_sub",
-                    operation = function(ref_table, ref_value, initial, scaling)
-                        ref_table[ref_value] = math.max(initial - scaling*#context.full_hand, 1)
-                    end,
-                    no_message = true
-                })
-            else
-                card.ability.extra.xmult = math.max(card.ability.extra.xmult - card.ability.extra.xmult_sub*#context.full_hand, 1)
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xmult",
+                scalar_value = "xmult_sub",
+                operation = function(ref_table, ref_value, initial, scaling)
+                    ref_table[ref_value] = math.max(initial - scaling*#context.full_hand, 1)
+                end,
+                no_message = true
+            })
             if card.ability.extra.xmult <= 1 then
                 Sagatro.self_destruct(card)
                 return {
@@ -10570,34 +10308,21 @@ local faceless_cusk = {
                     end
                 end
             end
-            if SMODS.scale_card then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xmult",
+                scalar_value = "xmult_mod",
+            })
+            return nil, true
+        end
+        if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
+            if context.forcetrigger then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "xmult",
                     scalar_value = "xmult_mod",
+                    no_message = true
                 })
-                return nil, true
-            else
-                card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                return {
-                    message = localize('k_upgrade_ex'),
-                    colour = G.C.RED,
-                    card = card,
-                }
-            end
-        end
-        if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
-            if context.forcetrigger then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "xmult",
-                        scalar_value = "xmult_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                end
             end
             return {
                 message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -16693,16 +16418,12 @@ local skoll_n_hati = {
                 for _, v in ipairs(context.full_hand) do
                     if v:is_suit("Hearts", true) or v:is_suit("Diamonds", true) then
                         upgrade = true
-                        if SMODS.scale_card then
-                            SMODS.scale_card(card, {
-                                ref_table = card.ability.extra,
-                                ref_value = "xmult",
-                                scalar_value = "xmult_mod",
-                                no_message = true
-                            })
-                        else
-                            card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                        end
+                        SMODS.scale_card(card, {
+                            ref_table = card.ability.extra,
+                            ref_value = "xmult",
+                            scalar_value = "xmult_mod",
+                            no_message = true
+                        })
                     end
                 end
                 if upgrade then
@@ -16715,20 +16436,12 @@ local skoll_n_hati = {
             end
             if (context.joker_main and to_big(card.ability.extra.xmult) > to_big(1)) or context.forcetrigger then
                 if context.forcetrigger then
-                    for _, v in ipairs(context.full_hand) do
-                        if v:is_suit("Hearts", true) or v:is_suit("Diamonds", true) then
-                            if SMODS.scale_card then
-                                SMODS.scale_card(card, {
-                                    ref_table = card.ability.extra,
-                                    ref_value = "xmult",
-                                    scalar_value = "xmult_mod",
-                                    no_message = true
-                                })
-                            else
-                                card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
-                            end
-                        end
-                    end
+                    SMODS.scale_card(card, {
+                        ref_table = card.ability.extra,
+                        ref_value = "xmult",
+                        scalar_value = "xmult_mod",
+                        no_message = true
+                    })
                 end
                 return {
                     message = localize{type='variable', key='a_xmult', vars={card.ability.extra.xmult}},
@@ -16756,16 +16469,12 @@ local skoll_n_hati = {
                 for _, v in ipairs(G.hand.cards) do
                     if v:is_suit("Spades", true) or v:is_suit("Clubs", true) then
                         upgrade = true
-                        if SMODS.scale_card then
-                            SMODS.scale_card(card, {
-                                ref_table = card.ability.extra,
-                                ref_value = "xchip",
-                                scalar_value = "xchip_mod",
-                                no_message = true
-                            })
-                        else
-                            card.ability.extra.xchip = card.ability.extra.xchip + card.ability.extra.xchip_mod
-                        end
+                        SMODS.scale_card(card, {
+                            ref_table = card.ability.extra,
+                            ref_value = "xchip",
+                            scalar_value = "xchip_mod",
+                            no_message = true
+                        })
                     end
                 end
                 if upgrade then
@@ -16778,20 +16487,12 @@ local skoll_n_hati = {
             end
             if (context.joker_main and to_big(card.ability.extra.xchip) > to_big(1)) or context.forcetrigger then
                 if context.forcetrigger then
-                    for _, v in ipairs(G.hand.cards) do
-                    if v:is_suit("Spades", true) or v:is_suit("Clubs", true) then
-                        if SMODS.scale_card then
-                            SMODS.scale_card(card, {
-                                ref_table = card.ability.extra,
-                                ref_value = "xchip",
-                                scalar_value = "xchip_mod",
-                                no_message = true
-                            })
-                        else
-                            card.ability.extra.xchip = card.ability.extra.xchip + card.ability.extra.xchip_mod
-                        end
-                    end
-                end
+                    SMODS.scale_card(card, {
+                        ref_table = card.ability.extra,
+                        ref_value = "xchip",
+                        scalar_value = "xchip_mod",
+                        no_message = true
+                    })
                 end
                 return {
                     Xchip_mod = card.ability.extra.xchip,
@@ -17851,47 +17552,29 @@ local ragnarok = {
     calculate = function(self, card, context)
         if context.end_of_round and not context.game_over and context.main_eval and not context.blueprint and G.GAME.blind.config.blind and G.GAME.blind.config.blind.boss then
             if G.GAME.blind.config.blind.boss.showdown then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "e_mult",
-                        scalar_value = "e_mult_mod_showdown",
-                        scaling_message = {
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.FILTER,
-                            card = card,
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.e_mult = card.ability.extra.e_mult + card.ability.extra.e_mult_mod_showdown
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "e_mult",
+                    scalar_value = "e_mult_mod_showdown",
+                    scaling_message = {
                         message = localize('k_upgrade_ex'),
                         colour = G.C.FILTER,
                         card = card,
                     }
-                end
+                })
+                return nil, true
             else
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "e_mult",
-                        scalar_value = "e_mult_mod_boss",
-                        scaling_message = {
-                            message = localize('k_upgrade_ex'),
-                            colour = G.C.FILTER,
-                            card = card,
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.e_mult = card.ability.extra.e_mult + card.ability.extra.e_mult_mod_boss
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "e_mult",
+                    scalar_value = "e_mult_mod_boss",
+                    scaling_message = {
                         message = localize('k_upgrade_ex'),
                         colour = G.C.FILTER,
                         card = card,
                     }
-                end
+                })
+                return nil, true
             end
         end
         if context.joker_main and to_big(card.ability.extra.e_mult) > to_big(1) then
@@ -17900,16 +17583,12 @@ local ragnarok = {
             }
         end
         if context.forcetrigger then
-            if SMODS.scale_card then
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "e_mult",
-                    scalar_value = "e_mult_mod_showdown",
-                    no_message = true
-                })
-            else
-                card.ability.extra.e_mult = card.ability.extra.e_mult + card.ability.extra.e_mult_mod_showdown
-            end
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "e_mult",
+                scalar_value = "e_mult_mod_showdown",
+                no_message = true
+            })
             return {
                 sgt_e_mult = card.ability.extra.e_mult
             }
@@ -18277,16 +17956,12 @@ local hermod = {
                 end)
             }))
             if not context.blueprint and not context.retrigger_joker then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "amount",
-                        scalar_value = "amount_mod",
-                        no_message = true
-                    })
-                else
-                    card.ability.extra.amount = card.ability.extra.amount + card.ability.extra.amount_mod
-                end
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "amount",
+                    scalar_value = "amount_mod",
+                    no_message = true
+                })
             end
             return nil, true
         end
@@ -18458,26 +18133,17 @@ local azathoth = {
                 return true
             end)}))
             if not context.blueprint and not context.retrigger_joker then
-                if SMODS.scale_card then
-                    SMODS.scale_card(card, {
-                        ref_table = card.ability.extra,
-                        ref_value = "amount",
-                        scalar_value = "amount_mod",
-                        scaling_message = {
-                            message = localize('k_zzz'),
-                            colour = G.C.SECONDARY_SET.Tarot,
-                            card = card
-                        }
-                    })
-                    return nil, true
-                else
-                    card.ability.extra.amount = card.ability.extra.amount + card.ability.extra.amount_mod
-                    return {
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "amount",
+                    scalar_value = "amount_mod",
+                    scaling_message = {
                         message = localize('k_zzz'),
                         colour = G.C.SECONDARY_SET.Tarot,
                         card = card
                     }
-                end
+                })
+                return nil, true
             end
         end
     end,
