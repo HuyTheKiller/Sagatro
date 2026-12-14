@@ -3929,7 +3929,7 @@ local puss_in_boots = {
             local temp = context.other_card
             if temp:get_id() == 12 or temp:get_id() == 13 then
                 G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
-                if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
+                if not (Talisman and Talisman.config_file.disable_anims) then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
                 return {
                     dollars = card.ability.extra.money
                 }
@@ -3938,7 +3938,7 @@ local puss_in_boots = {
         if context.forcetrigger then
             ease_dollars(card.ability.extra.money)
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
-            if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
+            if not (Talisman and Talisman.config_file.disable_anims) then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
         end
         if context.joker_main or context.forcetrigger then
             for i = 1, #context.scoring_hand do
@@ -5898,7 +5898,7 @@ local prawn = {
         if context.forcetrigger then
             ease_dollars(card.ability.extra.money)
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
-            if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
+            if not (Talisman and Talisman.config_file.disable_anims) then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
         end
     end,
     in_pool = function(self, args)
@@ -5990,7 +5990,7 @@ local john_dory = {
                 end
                 if context.individual then
                     G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
-                    if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
+                    if not (Talisman and Talisman.config_file.disable_anims) then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
                     return {
                         dollars = card.ability.extra.money,
                         card = context.forcetrigger and card
@@ -6001,7 +6001,7 @@ local john_dory = {
         if context.forcetrigger then
             ease_dollars(card.ability.extra.money)
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
-            if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
+            if not (Talisman and Talisman.config_file.disable_anims) then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
         end
     end,
     in_pool = function(self, args)
