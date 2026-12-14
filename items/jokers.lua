@@ -5989,6 +5989,8 @@ local john_dory = {
                     }
                 end
                 if context.individual then
+                    G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money
+                    if Talisman and not Talisman.config_file.disable_anims then G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)})) else G.GAME.dollar_buffer = 0 end
                     return {
                         dollars = card.ability.extra.money,
                         card = context.forcetrigger and card
