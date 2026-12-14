@@ -3127,11 +3127,6 @@ function Sagatro:calculate(context)
         return true end}))
     end
     if context.ante_change and not context.retrigger_joker then
-        if context.ante_end and Sagatro.played_this_ante_compat() then
-            for _, v in pairs(G.GAME.hands) do
-                v.played_this_ante = 0
-            end
-        end
         if context.ante_change < 0 then
             G.GAME.ante_reduced = (G.GAME.ante_reduced or 0) - context.ante_change
         end
@@ -4833,10 +4828,6 @@ function Sagatro.backward_compat(beta_vercode)
         return SMODS.version:sub(i + 2) < beta_vercode
     end
     return false
-end
-
-function Sagatro.played_this_ante_compat()
-    return Sagatro.backward_compat "1122a"
 end
 
 -- Wizard of Oz sneak peek (postponed)

@@ -5733,9 +5733,6 @@ local barracuda = {
                 G.GAME.joker_buffer = G.GAME.joker_buffer - 1
                 G.E_MANAGER:add_event(Event({func = function()
                     G.GAME.joker_buffer = 0
-                    if not SMODS.scale_card then
-                        card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod
-                    end
                     card:juice_up(0.8, 0.8)
                     eaten_fish:start_dissolve({G.C.RED}, true, 1.6)
                     play_sound('sgt_swallow', 0.96+math.random()*0.08, 0.7)
@@ -8791,9 +8788,6 @@ local shark = {
             if #eaten_fish > 0 then
                 G.E_MANAGER:add_event(Event({func = function()
                     G.GAME.joker_buffer = 0
-                    if not SMODS.scale_card then
-                        card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.eat_add*total_addition
-                    end
                     card:juice_up(0.8, 0.8)
                     for _, fish in ipairs(eaten_fish) do
                         fish:start_dissolve({G.C.RED}, true, 1.6)
@@ -9555,9 +9549,6 @@ local narwhal = {
             if #impaled_jokers > 0 then
                 G.E_MANAGER:add_event(Event({func = function()
                     G.GAME.joker_buffer = 0
-                    if not SMODS.scale_card then
-                        card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod*total_sell_cost
-                    end
                     card:juice_up(0.8, 0.8)
                     for _, impaled_joker in ipairs(impaled_jokers) do
                         impaled_joker:start_dissolve({G.C.RED}, true, 1.6)
@@ -9799,9 +9790,6 @@ local goblin_shark = {
             if #eaten_fish > 0 then
                 G.E_MANAGER:add_event(Event({func = function()
                     G.GAME.joker_buffer = 0
-                    if not SMODS.scale_card then
-                        card.ability.extra.dollars = card.ability.extra.dollars + card.ability.extra.dollar_mod*total_addition
-                    end
                     card:juice_up(0.8, 0.8)
                     for _, fish in ipairs(eaten_fish) do
                         fish:start_dissolve({G.C.RED}, true, 1.6)
@@ -10063,9 +10051,6 @@ local chimaera = {
             if #killed_jokers > 0 then
                 G.E_MANAGER:add_event(Event({func = function()
                     G.GAME.joker_buffer = 0
-                    if not SMODS.scale_card then
-                        card.ability.extra.spectral_count = card.ability.extra.spectral_count + card.ability.extra.spectral_mod*#killed_jokers
-                    end
                     card:juice_up(0.8, 0.8)
                     for _, killed_joker in ipairs(killed_jokers) do
                         killed_joker:start_dissolve({G.C.RED}, true, 1.6)
