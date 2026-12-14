@@ -4823,10 +4823,7 @@ local submarine = {
         end
     end,
     in_pool = function(self, args)
-        if G.GAME.story_mode then
-            return not not next(SMODS.find_card("j_sgt_lincoln_ship", true))
-        end
-        return true
+        return not G.GAME.story_mode
     end,
     loc_vars = function(self, info_queue, card)
         card = card or SMODS.Center.create_fake_card(self)
