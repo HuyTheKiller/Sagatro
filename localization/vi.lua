@@ -2946,7 +2946,7 @@ return {
             j_sgt_jabberwock = {
                 name = "Jabberwock",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "Thêm {C:attention}tổng giá trị chip{} của",
                     "lá ghi điểm {C:attention}chia{} cho {C:attention}bình phương",
                     "số lá ghi điểm vào {X:mult,C:white}XNhân{}",
@@ -2956,7 +2956,7 @@ return {
             j_sgt_bandersnatch = {
                 name = "Bandersnatch",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "Khi {C:attention}Blind{} được chọn, thêm",
                     "{C:dark_edition}Âm Bản{} và {C:attention}Ngắn Hạn",
                     "cho joker liền phải",
@@ -2965,7 +2965,7 @@ return {
             j_sgt_jubjub_bird = {
                 name = "Chim Điên Jubjub",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "{C:attention}Boss Blind{} không có tiền thưởng",
                     "Quay trở về {C:attention}Boss Blind{} vừa",
                     "đánh bại sau khi nhận tiền",
@@ -3031,7 +3031,7 @@ return {
                     "liền phải và vĩnh viễn thêm {C:attention}8 lần",
                     "giá bán của nó vào hệ số {C:red}Nhân",
                     "{C:inactive}(Hiện tại là {C:mult}+#1#{C:inactive} Nhân)"},
-                    {"{C:inactive}Phá huỷ một {B:1,C:white}Quái Vật Mù Mịt{}",
+                    {"{C:inactive}Phá huỷ một {B:1,C:white}Huyễn Thú{}",
                     "{C:inactive}để nhận một khả năng độc nhất"},
                 },
             },
@@ -3041,7 +3041,7 @@ return {
                     {"Cho khả năng {C:attention}độc nhất{} dựa trên",
                     "{C:attention}quái vật{} đã phá huỷ trước đó"},
                     {"Khi {C:attention}Blind{} được chọn, phá huỷ",
-                    "{B:1,C:white}Quái Vật Mù Mịt{} liền phải và làm mới",
+                    "{B:1,C:white}Huyễn Thú{} liền phải và làm mới",
                     "khả năng độc nhất của joker này"},
                 },
             },
