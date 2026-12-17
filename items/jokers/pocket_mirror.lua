@@ -227,6 +227,11 @@ SMODS.Joker{ -- Goldia (121)
     update = function(self, card, dt)
         local pos_x = card.ability.immutable.stage ~= "name_recalled"
         and card.ability.immutable.stage ~= "dawn" and (G.GAME.story_mode or card.displaying_save) and 4 or 3
+        if card.area and card.area == G.title_top
+        and not (SMODS.Achievements.ach_sgt_pm_normal_end_2.earned
+        or SMODS.Achievements.ach_sgt_pm_normal_end_3.earned) then
+            pos_x = 4
+        end
         card.children.floating_name_tag:set_sprite_pos{x = pos_x, y = 4}
         if G.STAGE == G.STAGES.RUN then
             if card.area and card.area == G.jokers then
