@@ -2661,7 +2661,8 @@ return {
                 text = {
                     "{C:attention}Retrigger{} all played",
                     "and held in hand",
-                    "{C:attention}10{}, {C:attention}#1#{} or {C:attention}#2#",
+                    "{C:attention}10{}, {C:attention}#1#{}, {C:attention}#2#{},",
+                    "{C:attention}#3#{}, or {C:attention}#4#",
                 },
             },
             j_sgt_chimaera = {

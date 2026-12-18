@@ -5316,7 +5316,7 @@ SMODS.Joker{ -- Colossal Squid (109)
         if G.GAME.fish_vars and Sagatro.config.ViewFishProperties then
             info_queue[#info_queue+1] = {set = "Other", key = "sgt_fish_vars"}
         end
-        return {vars = {localize("k_face_cards"), localize("Ace", "ranks")},
+        return {vars = {localize("Jack", "ranks"), localize("Queen", "ranks"), localize("King", "ranks"), localize("Ace", "ranks")},
         fish_vars = {
             card.ability.immutable.depth_level,
             self.rarity,
@@ -5332,13 +5332,19 @@ SMODS.Joker{ -- Colossal Squid (109)
         return {
             reminder_text = {
                 { text = "(10, " },
-                { ref_table = "card.joker_display_values", ref_value = "localized_text_face_cards" },
+                { ref_table = "card.joker_display_values", ref_value = "localized_text_jack" },
+                { text = ", " },
+                { ref_table = "card.joker_display_values", ref_value = "localized_text_queen" },
+                { text = ", " },
+                { ref_table = "card.joker_display_values", ref_value = "localized_text_queen" },
                 { text = ", " },
                 { ref_table = "card.joker_display_values", ref_value = "localized_text_ace" },
                 { text = ")" },
             },
             calc_function = function(card)
-                card.joker_display_values.localized_text_face_cards = localize("k_face_cards")
+                card.joker_display_values.localized_text_jack = localize("Jack", "ranks")
+                card.joker_display_values.localized_text_queen = localize("Queen", "ranks")
+                card.joker_display_values.localized_text_king = localize("King", "ranks")
                 card.joker_display_values.localized_text_ace = localize("Ace", "ranks")
                 card.joker_display_values.is_high_card = false
                 if card.ability.immutable.eaten_weight == 3 and card.ability.immutable.eaten_type == 2 then

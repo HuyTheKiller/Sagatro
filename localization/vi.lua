@@ -2656,7 +2656,8 @@ return {
                 name = "Mực Khổng Lồ Nam Cực",
                 text = {
                     "{C:attention}Tái kích{} mọi lá",
-                    "{C:attention}10{}, {C:attention}#1#{} hoặc {C:attention}#2#",
+                    "{C:attention}10{}, {C:attention}#1#{}, {C:attention}#2#{},",
+                    "{C:attention}#3#{}, hoặc {C:attention}#4#",
                     "đã chơi hoặc giữ trên tay",
                 },
             },
