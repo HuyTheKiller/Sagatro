@@ -3575,8 +3575,10 @@ return {
             m_sgt_platinum = {
                 name = "Platinum Card",
                 text = {
-                    "Earn {C:money}$#1#",
-                    "when {C:attention}discarded",
+                    "Earn {C:money}$#1#{} when",
+                    "{C:attention}discarded{} or",
+                    "held in hand at",
+                    "end of round",
                 },
             },
             m_sgt_ancient_lucky = {

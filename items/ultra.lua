@@ -4051,7 +4051,7 @@ local platinum = {
     effect = "Platinum",
     atlas = "ultra",
     pos = {x = 5, y = 5},
-    config = {d_dollars = 3},
+    config = {d_dollars = 3, h_dollars = 3},
     calculate = function(self, card, context)
         if context.discard and not context.other_card.debuff and context.other_card == card then
             ease_dollars(card.ability.d_dollars)

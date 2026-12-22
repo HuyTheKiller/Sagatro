@@ -3570,8 +3570,10 @@ return {
             m_sgt_platinum = {
                 name = "Lá Bạch Kim",
                 text = {
-                    "Nhận {C:money}$#1#",
-                    "khi {C:attention}bị bỏ",
+                    "Nhận {C:money}$#1#{} khi",
+                    "{C:attention}bị bỏ{} hoặc",
+                    "giữ trên tay",
+                    "ở cuối ván",
                 },
             },
             m_sgt_ancient_lucky = {
