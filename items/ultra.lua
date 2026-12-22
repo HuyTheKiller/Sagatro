@@ -633,15 +633,15 @@ local concordia = {
     end,
     loc_vars = function(self, info_queue, card)
         if G.STAGE == G.STAGES.RUN then
-            card.ability.money = 0
+            local _money = 0
             for i = 1, #G.jokers.cards do
-                card.ability.money = card.ability.money + G.jokers.cards[i].cost
+                _money = _money + G.jokers.cards[i].cost
             end
-            card.ability.money = math.min(card.ability.money, card.ability.max_money)
+            _money = math.min(_money, card.ability.max_money)
         else
-            card.ability.money = 0
+            _money = 0
         end
-        return {vars = {card.ability.money, card.ability.max_money}}
+        return {vars = {_money, card.ability.max_money}}
     end,
 }
 
