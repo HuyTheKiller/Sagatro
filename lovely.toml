@@ -1516,6 +1516,18 @@ position = "after"
 payload = '''or (card and card.ability.sgt_undefined) '''
 
 [[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = '''if specific_vars.nominal_chips then'''
+position = "at"
+payload = '''
+if card and card.ability.sgt_undefined then
+    localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+elseif specific_vars.nominal_chips then
+'''
+match_indent = true
+
+[[patches]]
 [patches.regex]
 target = '=[SMODS _ "src/game_object.lua"]'
 pattern = '''and not self\.replace_base_card '''

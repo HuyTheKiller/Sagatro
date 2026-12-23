@@ -374,32 +374,6 @@ SMODS.Stake:take_ownership("white",
     true
 )
 
-SMODS.Center:take_ownership("c_base",
-    {
-        prefix_config = {atlas = false},
-        atlas = "centers",
-        pos = { x = 1, y = 0 },
-        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
-            local always_show = self.config and self.config.always_show or {}
-            if specific_vars and specific_vars.nominal_chips and not (card and card.ability.sgt_undefined) then
-                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
-            end
-            if not self.replace_base_card and card and card.ability.sgt_undefined then
-                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
-            end
-            SMODS.Center.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
-            if specific_vars and specific_vars.bonus_chips then
-                local remaining_bonus_chips = specific_vars.bonus_chips - (self.config.bonus or 0)
-                if remaining_bonus_chips ~= 0 then
-                    localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(remaining_bonus_chips) } }
-                end
-            end
-            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
-        end,
-    },
-    true
-)
-
 SMODS.Enhancement:take_ownership("bonus",
     {
         loc_vars = function(self, info_queue, card)
