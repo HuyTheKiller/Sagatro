@@ -323,8 +323,7 @@ local the_pawn = {
         and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.chips or self.config.extra.chips) } }
     end,
     collection_loc_vars = function(self)
-        return { vars = { (G.GAME.inversed_scaling and '+' or '-')..(G.GAME.blind and G.GAME.blind.effect
-        and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.chips or self.config.extra.chips) } }
+        return { vars = { (G.GAME.inversed_scaling and '+' or '-')..(self.config.extra.chips) } }
     end,
 }
 
@@ -564,6 +563,75 @@ local red_king = {
     end,
 }
 
+---@type SMODS.Blind
+local golden_die = {
+    key = "golden_die",
+    name = "Golden Die",
+    -- artist_credits = {"huycorn"},
+    atlas = "blinds",
+    pos = { x = 0, y = 12 },
+    mult = 1.25,
+    dollars = 8,
+    boss = {
+        min = 1,
+        max = 10,
+        showdown = true,
+    },
+    boss_colour = HEX("ffe600"),
+    attributes = {"xblindsize"},
+    config = {extra = {cume_modifier = 1, xblindsize = 1.1, xblindsize_inv = 0.9}},
+    calculate = function(self, blind, context)
+        if (context.post_trigger and not context.blueprint and not context.retrigger_joker
+        and context.other_card.ability and context.other_card.ability.set == "sgt_Die")
+        and G.STATE == G.STATES.HAND_PLAYED then
+            if G.GAME.inversed_scaling then
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize_inv
+                return {
+                    xblindsize = blind.effect.extra.xblindsize_inv,
+                }
+            else
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize
+                return {
+                    xblindsize = blind.effect.extra.xblindsize,
+                }
+            end
+        end
+        if context.individual and context.cardarea == G.play then
+            if G.GAME.inversed_scaling then
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize_inv
+                return {
+                    xblindsize = blind.effect.extra.xblindsize_inv,
+                }
+            else
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize
+                return {
+                    xblindsize = blind.effect.extra.xblindsize,
+                }
+            end
+        end
+    end,
+    disable = function(self)
+        G.GAME.blind.chips = G.GAME.blind.chips/G.GAME.blind.effect.extra.cume_modifier
+        G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+    end,
+    defeat = function(self)
+        if G.GAME.story_mode then
+            Sagatro.progress_storyline("golden_die", "finish", "one_more_die")
+        end
+    end,
+    in_pool = function(self)
+        return not (G.GAME.story_mode or G.GAME.modifiers.sgt_disable_sagatro_items)
+    end,
+    loc_vars = function(self)
+        return { vars = { G.GAME.blind and G.GAME.blind.effect and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.xblindsize
+        and (G.GAME.inversed_scaling and G.GAME.blind.effect.extra.xblindsize_inv or G.GAME.blind.effect.extra.xblindsize)
+        or (G.GAME.inversed_scaling and self.config.extra.xblindsize_inv or self.config.extra.xblindsize) } }
+    end,
+    collection_loc_vars = function(self)
+        return { vars = { G.GAME.inversed_scaling and self.config.extra.xblindsize_inv or self.config.extra.xblindsize } }
+    end,
+}
+
 local blind_table = {
     red_queen,
     turquoise_jellyfish,
@@ -577,6 +645,7 @@ local blind_table = {
     the_bishop,
     true_red_queen,
     red_king,
+    golden_die,
 }
 
 for _, v in ipairs(blind_table) do

@@ -22,6 +22,7 @@ local un_enchantment = {
     key = "sgt_Enchantment",
     atlas = "enchantments",
     pos = {x = 2, y = 1},
+    no_overlay = true,
 }
 
 local undiscovered_sprite_table = {

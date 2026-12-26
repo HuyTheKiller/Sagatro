@@ -713,9 +713,6 @@ SMODS.Joker{ -- Dodo Bird (6)
     perishable_compat = true,
     calculate = function(self, card, context)
         if (context.post_trigger and not context.blueprint and not context.retrigger_joker
-        and not context.other_context.fix_probability and not context.other_context.mod_probability
-        and not context.other_context.modify_scoring_hand and not context.other_context.check_eternal
-        and not context.other_context.check_enhancement and not context.other_context.sgt_played_cards
         and context.other_card.ability and context.other_card.ability.set == "Joker")
         or context.forcetrigger then
             if Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland") and not G.GAME.legacy_wonderland then

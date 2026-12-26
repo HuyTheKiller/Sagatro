@@ -82,6 +82,8 @@ elseif _type == 'Joker' then
             _pool[#_pool + 1] = "j_sgt_eat_me"
         elseif Sagatro.storyline_check("20k_miles_under_the_sea") then
             _pool[#_pool + 1] = "j_sgt_seawater"
+        elseif Sagatro.storyline_check("one_more_die") and next(SMODS.find_card("j_sgt_dice_roller", true)) then
+            _pool[#_pool + 1] = "j_sgt_normal_ace"
         else
             _pool[#_pool + 1] = "j_sgt_abducted_cow"
         end
@@ -123,6 +125,8 @@ else
             _pool[#_pool + 1] = "j_sgt_eat_me"
         elseif Sagatro.storyline_check("20k_miles_under_the_sea") then
             _pool[#_pool + 1] = "j_sgt_seawater"
+        elseif Sagatro.storyline_check("one_more_die") then
+            _pool[#_pool + 1] = "j_sgt_normal_ace"
         else
             _pool[#_pool + 1] = "j_sgt_abducted_cow"
         end
@@ -1565,3 +1569,182 @@ target = "cardarea.lua"
 pattern = '''if v\.facing == 'back' '''
 position = "after"
 payload = '''or v.ability.sgt_undefined '''
+
+# Restock die at end of ante
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = '''G.GAME.current_round.voucher = SMODS.get_next_vouchers()'''
+position = "before"
+payload = '''
+G.GAME.sgt_die_bought_this_ante = nil
+G.GAME.force_pip_list = nil
+'''
+match_indent = true
+
+# More JokerDisplay compat as patches
+[[patches]]
+[patches.pattern]
+target = '=[SMODS JokerDisplay "src/display_functions.lua"]'
+pattern = '''local joker_display_definition = JokerDisplay.Definitions[self.config.center.key]'''
+position = "after"
+payload = '''
+if self.ability.set == "sgt_Die" and self.ability.pip_list and self.ability.current_pip then
+    local pip_key = Sagatro.get_current_pip(self)
+    if G.P_CENTERS[pip_key] then
+        joker_display_definition = JokerDisplay.Definitions[pip_key]
+    end
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS JokerDisplay "src/display_functions.lua"]'
+pattern = '''local joker_display_definition = JokerDisplay.Definitions[is_blueprint_copying or card.config.center.key]'''
+position = "after"
+payload = '''
+if card.ability.set == "sgt_Die" and card.ability.pip_list and card.ability.current_pip then
+    local pip_key = Sagatro.get_current_pip(card)
+    if G.P_CENTERS[pip_key] then
+        joker_display_definition = JokerDisplay.Definitions[pip_key]
+    end
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS JokerDisplay "src/display_functions.lua"]'
+pattern = '''local replace_text, replace_text_config = nil, nil'''
+position = "before"
+payload = '''
+if self.ability.set == "sgt_Die" and self.ability.pip_list and self.ability.current_pip then
+    local pip_key = Sagatro.get_current_pip(self)
+    if G.P_CENTERS[pip_key] then
+        if not JokerDisplay.Definitions[pip_key] and
+            G.P_CENTERS[pip_key].joker_display_def and type(G.P_CENTERS[pip_key].joker_display_def) == "function" then
+            JokerDisplay.Definitions[pip_key] = G.P_CENTERS[pip_key].joker_display_def(JokerDisplay)
+        end
+    end
+end
+
+'''
+match_indent = true
+
+# Buy & Apply button
+[[patches]]
+[patches.pattern]
+target = "functions/button_callbacks.lua"
+pattern = '''remove_nils(c1.children)'''
+position = "before"
+payload = '''
+if c1.children.buy_and_apply_button then c1.children.buy_and_apply_button:remove() end
+c1.children.buy_and_apply_button = nil
+'''
+match_indent = true
+
+# Allow card_eval_status_text to work on Tag sprites
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = '''elseif card.jimbo  then'''
+position = "before"
+payload = '''
+elseif card.is and card:is(Sprite) then -- Tag sprite
+    card_aligned = 'cl'
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = '''offset = {x = 0, y = y_off}'''
+position = "at"
+payload = '''
+offset = {x = 0, y = (card_aligned == "cl" or card_aligned == "cr") and 0 or y_off}
+'''
+match_indent = true
+
+# Tag collection page and its init method use `G.P_TAGS` instead of `G.P_CENTER_POOLS.Tag`
+# So I'm excluding Curses from `G.P_TAGS` entirely
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = '''local proto = G.P_TAGS[_tag] or G.tag_undiscovered'''
+position = "at"
+payload = '''
+local proto = Sagatro.Curses[_tag] or G.P_TAGS[_tag] or G.tag_undiscovered
+'''
+match_indent = true
+
+[[patches]]
+[patches.regex]
+target = "tag.lua"
+pattern = '''G\.P_TAGS\[self\.key\]'''
+position = "at"
+payload = '''
+(Sagatro.Curses[self.key] or G.P_TAGS[self.key])
+'''
+
+# Handle undiscovered curse sprite
+[[patches]]
+[patches.pattern]
+target = "tag.lua"
+pattern = '''local tag_sprite = SMODS.create_sprite(0, 0, _size*1, _size*1, SMODS.get_atlas((not self.hide_ability) and tag_prototype.atlas or "tags"), (self.hide_ability) and G.tag_undiscovered.pos or self.pos, self.sprite_args)'''
+position = "after"
+payload = '''
+if Sagatro.Curses[self.key] and self.hide_ability then
+    tag_sprite:remove()
+    tag_sprite = SMODS.create_sprite(0, 0, _size*1, _size*1, SMODS.get_atlas("sgt_tags"), { x = 0, y = 4 }, self.sprite_args)
+end
+'''
+match_indent = true
+
+# Handle discovering curses
+[[patches]]
+[patches.pattern]
+target = "function/UI_definitions.lua"
+pattern = '''discover_card(G.P_TAGS[_tag.key])'''
+position = "at"
+payload = '''
+discover_card(Sagatro.Curses[_tag.key] or G.P_TAGS[_tag.key])
+'''
+match_indent = true
+
+# Handle adding curses as a tag without triggering assert
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/overrides.lua"]'
+pattern = '''assert(G.P_TAGS[_tag.key], ("Could not find tag \"%s\"."):format(_tag.key))'''
+position = "at"
+payload = '''
+assert(Sagatro.Curses[_tag.key] or G.P_TAGS[_tag.key], ("Could not find tag \"%s\"."):format(_tag.key))
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = '''if self.pinned then badges[#badges + 1] = 'pinned_left' end'''
+position = "at"
+payload = '''
+if self.pinned then
+    if self.ability.set == "sgt_Die" then
+        badges[#badges + 1] = 'sgt_pinned_left_die'
+    else
+        badges[#badges + 1] = 'pinned_left'
+    end
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = '''if v == 'pinned_left' then info_queue[#info_queue+1] = {key = 'pinned_left', set = 'Other'} end'''
+position = "after"
+payload = '''
+if v == 'sgt_pinned_left_die' then info_queue[#info_queue+1] = {key = 'sgt_pinned_left_die', set = 'Other'} end
+'''
+match_indent = true

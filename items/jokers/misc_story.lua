@@ -785,7 +785,7 @@ SMODS.Joker{ -- Adam And Eva's Original Sin (996)
     calculate = function(self, card, context)
         if context.retrigger_joker_check and not context.retrigger_joker then
             if (Ortalab and context.other_card.curse)
-            or (not Ortalab and context.other_card.ability.perishable) then
+            or (not Ortalab and context.other_card.ability and context.other_card.ability.perishable) then
                 return {
                     message = localize("k_again_ex"),
                     repetitions = 1,

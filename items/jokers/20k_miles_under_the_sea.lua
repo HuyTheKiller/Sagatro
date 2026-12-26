@@ -1906,7 +1906,7 @@ SMODS.Joker{ -- Seahorse (80)
         return {
             text = {
                 { text = "+" },
-                { ref_table = "card.joker_display_values", ref_value = "count", retrigger_type = "mult" },
+                { ref_table = "card.joker_display_values", ref_value = "count" },
             },
             text_config = { colour = G.C.SECONDARY_SET.Tarot },
             extra = {
@@ -1928,7 +1928,8 @@ SMODS.Joker{ -- Seahorse (80)
                         end
                     end
                 end
-                card.joker_display_values.count = count
+                local slots_left = math.max(G.consumeables.config.card_limit - #G.consumeables.cards, 0)
+                card.joker_display_values.count = math.min(slots_left, count*JokerDisplay.calculate_joker_triggers(card))
                 local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, "seahorse")
                 card.joker_display_values.odds = localize { type = 'variable', key = "jdis_odds", vars = { numerator, denominator } }
             end

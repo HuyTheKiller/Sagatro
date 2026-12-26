@@ -84,3 +84,11 @@ Ice's feedback fixes:
     [X] Vouchers (2/2)
     [X] Magic Packs (4/4)
 [X] Create UI for showing active enchantments
+
+[X] Create a card representing a die, consisting of two parts: die body, and pips
+    [X] die body: similar to playing card enhancements but as a joker, takes 1.5 slots
+    [X] pips: pip count on a die's face, 6 faces represent different effects
+[X] Add downside
+[X] Add curses
+[x] Hook curse addition to a new button on Dice Machine
+[X] Add final boss, summoned by conjuring 10 curses via Dice Machine

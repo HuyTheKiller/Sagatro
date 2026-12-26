@@ -34,10 +34,22 @@ local esoteric = {
     end,
 }
 
+---@type SMODS.Rarity
+local unknown = {
+    key = "unknown",
+    badge_colour = G.C.PURPLE,
+    default_weight = 0,
+    pools = { ["Joker"] = false },
+    get_weight = function(self, weight, object_type)
+        return weight
+    end,
+}
+
 local rarity_table = {
     trivial,
     obscure,
     esoteric,
+    unknown,
 }
 
 for _, v in ipairs(rarity_table) do

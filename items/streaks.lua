@@ -214,7 +214,7 @@ local gods_miracle = {
     name = "God's Miracle",
     atlas = "gods_miracle",
     pos = {x = 0, y = 0},
-    attributes = {},
+    attributes = {"prevents_death"},
     config = {eeemult = 1.02},
     badge_colour = G.C.SGT_MIRACLE,
     sound = { sound = 'sgt_painting', per = 1, vol = 1 },

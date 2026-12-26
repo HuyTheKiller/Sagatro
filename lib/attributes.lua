@@ -19,4 +19,6 @@ if SMODS.Attribute then
     SMODS.Attribute{key = "wish"}
     SMODS.Attribute{key = "supply"}
     SMODS.Attribute{key = "sgt_enchantment"}
+    SMODS.Attribute{key = "sgt_die"}
+    SMODS.Attribute{key = "pips"}
 end

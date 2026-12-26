@@ -26,6 +26,8 @@ SMODS.Booster:take_ownership_by_kind('Buffoon', {
                 _card.key = "j_sgt_sub_engineer"
             elseif Sagatro.event_check("the_pocket_mirror") and i == 1 then
                 _card.key = "j_sgt_pocket_mirror"
+            elseif Sagatro.event_check("the_dice_machine") and i == 1 then
+                _card.key = "j_sgt_dice_roller"
             end
         end
         return _card
@@ -199,6 +201,45 @@ SMODS.Consumable:take_ownership('ankh',
                     end
                 end
             end
+        end,
+    },
+    true
+)
+
+-- Temperance also counts Dice towards total sell cost (for balancing only, other objects that specifically mentions "Joker" won't be affected)
+SMODS.Consumable:take_ownership('temperance',
+    {
+        name = "Temperance (Sagatro)",
+        update = function(self, card, dt)
+            card.ability.money = 0
+            for i = 1, #G.jokers.cards do
+                if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
+                    card.ability.money = card.ability.money + G.jokers.cards[i].sell_cost
+                end
+            end
+            card.ability.money = math.min(card.ability.money, card.ability.extra)
+        end,
+        can_use = function(self, card)
+            return true
+        end,
+        use = function(self, card, area, copier)
+            G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
+                play_sound('timpani')
+                card:juice_up(0.3, 0.5)
+                ease_dollars(card.ability.money, true)
+                return true end }))
+            delay(0.6)
+        end,
+        loc_vars = function(self, info_queue, card)
+            local _money = 0
+            if G.jokers then
+                for i = 1, #G.jokers.cards do
+                    if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
+                        _money = _money + G.jokers.cards[i].sell_cost
+                    end
+                end
+            end
+            return {vars = {card.ability.extra, math.min(card.ability.extra, _money)}}
         end,
     },
     true
@@ -425,7 +466,7 @@ SMODS.Enhancement:take_ownership("glass",
 )
 
 SMODS.Enhancement:take_ownership("steel",
-{
+    {
         loc_vars = function(self, info_queue, card)
             return { vars = { card.ability.h_x_mult } }
         end,
@@ -435,7 +476,7 @@ SMODS.Enhancement:take_ownership("steel",
 )
 
 SMODS.Enhancement:take_ownership("stone",
-{
+    {
         loc_vars = function(self, info_queue, card)
             return { vars = { SMODS.signed(card.ability.bonus + (card.ability.perma_bonus or 0)) } }
         end,
@@ -455,7 +496,7 @@ SMODS.Enhancement:take_ownership("stone",
 )
 
 SMODS.Enhancement:take_ownership("gold",
-{
+    {
         loc_vars = function(self, info_queue, card)
             return { vars = { SMODS.signed_dollars(card.ability.h_dollars) } }
         end,
