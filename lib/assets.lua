@@ -66,6 +66,156 @@ SMODS.Atlas{
 }
 
 SMODS.Atlas{
+    key = "one_more_die",
+    path = "Dice.png",
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "die_bodies_n_pips",
+    path = "Dice_genuine.png",
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "dice_roller",
+    path = "Dice_roller.png",
+    atlas_table = "STATE_ATLAS",
+    fps = 4,
+    px = 71,
+    py = 95,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 3, y = 0 },
+        default_state = "intact",
+        states = {
+            intact = {
+                start_pos = { x = 0, y = 0 },
+                end_pos = { x = 3, y = 0 },
+            },
+            crack1 = {
+                start_pos = { x = 0, y = 1 },
+                end_pos = { x = 3, y = 1 },
+            },
+            crack2 = {
+                start_pos = { x = 0, y = 2 },
+                end_pos = { x = 3, y = 2 },
+            },
+            broken = {
+                start_pos = { x = 0, y = 3 },
+                end_pos = { x = 2, y = 3 },
+                frame_durations = {2, 4, 6},
+                exit_to = "broken_static",
+            },
+            broken_static = {
+                start_pos = { x = 3, y = 3 },
+                end_pos = { x = 3, y = 3 },
+            },
+        },
+    },
+}
+
+SMODS.Atlas{
+    key = "single_star",
+    path = "Single_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "binary_star",
+    path = "Binary_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "trinary_star",
+    path = "Trinary_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "quadruple_star",
+    path = "Quadruple_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "quintuple_star",
+    path = "Quintuple_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "sextuple_star",
+    path = "Sextuple_star.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 72,
+    fps = 18,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 8, y = 7 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "the_infinity",
+    path = "The_infinity.png",
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 120,
+    fps = 20,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 9, y = 11 },
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
     key = "20k_miles_under_the_sea",
     path = "20k_miles_under_the_sea.png",
     px = 71,
@@ -257,6 +407,37 @@ SMODS.Atlas{
     py = 95,
 }
 
+-- Balatro's vanilla assets for card fronts (rank and suit), repurposed as animated for randomness
+SMODS.Atlas{
+    key = "cards_1_anim",
+    prefix_config = { key = false },
+    path = "8BitDeck.png",
+    atlas_table = "ANIMATION_ATLAS",
+    fps = 10,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 12, y = 3 },
+        frame_order = "random",
+    },
+    px = 71,
+    py = 95,
+}
+
+SMODS.Atlas{
+    key = "cards_2_anim",
+    prefix_config = { key = false },
+    path = "8BitDeck_opt2.png",
+    atlas_table = "ANIMATION_ATLAS",
+    fps = 10,
+    sprite_args = {
+        start_pos = { x = 0, y = 0 },
+        end_pos = { x = 12, y = 3 },
+        frame_order = "random",
+    },
+    px = 71,
+    py = 95,
+}
+
 SMODS.Sound{
     key = "run_away",
     path = "run_away.ogg",
@@ -300,6 +481,16 @@ SMODS.Sound{
 SMODS.Sound{
     key = "enchant",
     path = "enchant.ogg",
+}
+
+SMODS.Sound{
+    key = "gun1",
+    path = "gun1.ogg",
+}
+
+SMODS.Sound{
+    key = "glass_crack",
+    path = "glass_crack.ogg",
 }
 --#region Borrowed sfx from Pocket Mirror ~ GoldenerTraum
 
@@ -504,6 +695,12 @@ SMODS.Sound{
 SMODS.Shader{
     key = "inactive_noir",
     path = "inactive_noir.fs",
+}
+
+-- Source: https://github.com/Sedisfigh/Shader-Asset/blob/main/Final/cosmic.fs
+SMODS.Shader{
+    key = "cosmic",
+    path = "cosmic.fs",
 }
 
 SMODS.Shader{

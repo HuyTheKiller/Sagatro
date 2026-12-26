@@ -15,6 +15,8 @@ G.C.FLETA_RED = HEX("721d16")
 G.C.HARPAE_BLUE = HEX("2b3c87")
 G.C.LISETTE_PURPLE = HEX("61277e")
 G.C.ENJEL_MIDNIGHT = HEX("241a34")
+G.C.DICE_ROLLER = HEX("A6E343")
+G.C.SKIN = HEX("fe807b")
 G.C.SUBMARINE_DEPTH = {
     HEX("3a86e1"),
     HEX("265792"),
@@ -49,6 +51,12 @@ G.C.SGT_MIRACLE = SMODS.Gradient{
     colours = {HEX('E7A73D'), HEX('FFEE00')},
     cycle = 2,
 }
+G.C.SGT_RAINBOW = SMODS.Gradient{
+    key = "rainbow",
+    colours = {HEX('f13938'), HEX('ffe600'), HEX('bde05a'),
+               HEX('70f7d3'), HEX('2bd3ff'), HEX('8668e5')},
+    cycle = 3,
+}
 
 -- Add them to loc_colour for text formatting
 local lc = loc_colour
@@ -66,6 +74,9 @@ function loc_colour(_c, _default)
             G.ARGS.LOC_COLOURS[k] = v.boss_colour
         end
     end
+    G.ARGS.LOC_COLOURS.default = G.C.SECONDARY_SET.Default
+    G.ARGS.LOC_COLOURS.sgt_die = G.C.DICE_ROLLER
+    G.ARGS.LOC_COLOURS.blindsize = G.C.BLIND_SIZE
     G.ARGS.LOC_COLOURS.dark_gold = HEX("8c6d09")
     G.ARGS.LOC_COLOURS.huycorn = G.C.SGT_DIVINATIO
     G.ARGS.LOC_COLOURS.huythekiller = G.C.GREEN
@@ -79,6 +90,7 @@ local badge_ref = get_badge_colour
 function get_badge_colour(key)
     local ret = badge_ref(key)
     G.BADGE_COL.delayed_selling = G.C.RENTAL
+    G.BADGE_COL.sgt_pinned_left_die = G.C.ORANGE
     ret = G.BADGE_COL[key] or {1, 0, 0, 1}
     return ret
 end
@@ -96,6 +108,7 @@ Sagatro.story_mode_showdown = {
     "bl_sgt_red_queen",
     "bl_sgt_nyx_abyss",
     "bl_sgt_red_king",
+    "bl_sgt_golden_die",
 }
 
 function Sagatro.can_win_story_mode()
@@ -116,6 +129,7 @@ Sagatro.story_mode_no_reroll = {
     "bl_sgt_bishop",
     "bl_sgt_true_red_queen",
     "bl_sgt_red_king",
+    "bl_sgt_golden_die",
 }
 
 Sagatro.main_storyline_list = {
@@ -123,6 +137,7 @@ Sagatro.main_storyline_list = {
     "20k_miles_under_the_sea",
     "alice_in_mirrorworld",
     "pocket_mirror",
+    "one_more_die",
 }
 
 Sagatro.storyline_locmap = {
@@ -130,6 +145,7 @@ Sagatro.storyline_locmap = {
     ["20k_miles_under_the_sea"] = "ph_20k",
     ["alice_in_mirrorworld"] = "ph_alice_in_mirr",
     ["pocket_mirror"] = "ph_pmirror",
+    ["one_more_die"] = "ph_omd",
     ["none"] = "saga_storyline_start",
 }
 
@@ -141,6 +157,7 @@ Sagatro.forced_buffoon_events = {
     "gryphon",
     "finding_the_submarine",
     "the_sub_engineer",
+    "the_dice_machine",
 }
 
 Sagatro.progress_points = {
@@ -192,12 +209,6 @@ Sagatro.progress_points = {
 local igo = Game.init_game_object
 function Game:init_game_object()
     local ret = igo(self)
-    -- Add played_this_ante field to poker hands, only when necessary
-    if Sagatro.played_this_ante_compat() then
-        for _, v in pairs(ret.hands) do
-            v.played_this_ante = 0
-        end
-    end
     -- Current storyline
     ret.current_storyline = "none"
     -- Event queue
@@ -273,6 +284,8 @@ function Game:init_game_object()
     ret.current_round.reroll_count = 0
     ret.shelved_chains = {}
     ret.sgt_max_enchantment = 3
+    ret.smash_dollars = 6
+    ret.smash_xblindsize = 1.1
     return ret
 end
 
@@ -286,79 +299,6 @@ function Game:main_menu(change_context)
         end
     end
     Sagatro.delayed_func()
-
-    if Sagatro.backward_compat "1330a" then
-        local selected_card = Ortalab and Ortalab.config.menu_toggle and "j_sgt_mabel" or "j_sgt_alice"
-        local newcard = Card(
-            G.title_top.T.x,
-            G.title_top.T.y,
-            G.CARD_W*1.1*1.2,
-            G.CARD_H*1.1*1.2, -- rescale to match Ace of Spades
-            G.P_CARDS.empty,
-            G.P_CENTERS[selected_card],
-            { bypass_discovery_center = true }
-        )
-        if G.title_top.T.w < 2.1 then
-            G.title_top.T.w = G.title_top.T.w * 1.7675
-            G.title_top.T.x = G.title_top.T.x - 0.8
-        end
-        G.title_top:emplace(newcard)
-
-        newcard.no_ui = true
-        newcard.states.visible = false
-        newcard.sticker_run = "NONE" -- remove stake sticker
-        newcard.mod_flag = "Sagatro"
-
-        G.E_MANAGER:add_event(Event({
-            trigger = "after",
-            delay = change_context == 'game' and 1.5 or 0,
-            blockable = false,
-            blocking = false,
-            func = function()
-                if change_context == "splash" then
-                    newcard.states.visible = true
-                    newcard:start_materialize({ G.C.WHITE, G.C.WHITE }, true, 2.5)
-                else
-                    newcard.states.visible = true
-                    newcard:start_materialize({ G.C.WHITE, G.C.WHITE }, nil, 1.2)
-                end
-                return true
-            end,
-        }))
-
-        local swap_chance = math.random()
-        if newcard and (swap_chance < 0.25 or Sagatro.debug) then
-            local card
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 4.04,
-                func = (function()
-                    local center = G.P_CENTERS[(swap_chance < 0.125 or Sagatro.debug) and "j_sgt_goldia" or "j_sgt_ecila"]
-                    card = Card(G.title_top.T.x, G.title_top.T.y, G.CARD_W*1.1*1.2, G.CARD_H*1.1*1.2, G.P_CARDS.empty, center, { bypass_discovery_center = true })
-                    if swap_chance < 0.25 then
-                        if not (SMODS.Achievements.ach_sgt_pm_normal_end_2.earned
-                        or SMODS.Achievements.ach_sgt_pm_normal_end_3.earned) then
-                            card.displaying_save = true
-                        end
-                    end
-                    card.no_ui = true
-                    card.states.visible = false
-                    card.sticker_run = "NONE" 
-                    card.mod_flag = "Sagatro"
-                    newcard.parent = nil
-                    newcard:start_dissolve({G.C.BLACK, G.C.ORANGE, G.C.RED, G.C.GOLD})
-                    return true
-            end)}))
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 1.04,
-                func = (function()
-                    card:start_materialize()
-                    G.title_top:emplace(card)
-                    return true
-            end)}))
-        end
-    end
 
     if not Ortalab or (Ortalab and not Ortalab.config.menu_toggle) then
         local splash_args = {mid_flash = change_context == 'splash' and 1.6 or 0.}
@@ -663,7 +603,7 @@ function Card:update(dt)
                                 end
                             end
                             for i = pos-1, 1, -1 do
-                                if not (SMODS.is_eternal(G.jokers.cards[i], card)
+                                if not (SMODS.is_eternal(G.jokers.cards[i], context.die)
                                 and self.ability.immutable.eternal_block) then
                                     targets[#targets+1] = G.jokers.cards[i]
                                 else break end
@@ -685,7 +625,7 @@ function Card:update(dt)
                                 end
                             end
                             for i = pos+1, #G.jokers.cards do
-                                if not (SMODS.is_eternal(G.jokers.cards[i], card)
+                                if not (SMODS.is_eternal(G.jokers.cards[i], context.die)
                                 and self.ability.immutable.eternal_block) then
                                     targets[#targets+1] = G.jokers.cards[i]
                                 else break end
@@ -919,6 +859,21 @@ function Game:update(dt)
                 end
             end
         end
+        if G.GAME.sgt_curses then
+            for k, v in pairs(G.GAME.sgt_curses) do
+                if v == "\"MANUAL_REPLACE\"" then
+                    for i = 1, #G.GAME.tags do
+                        if G.GAME.tags[i].key == k then
+                            G.GAME.sgt_curses[k] = G.GAME.tags[i]
+                            break
+                        end
+                    end
+                elseif v.HUD_tag.REMOVED then
+                    G.GAME.sgt_curses[k] = nil
+                end
+            end
+            if not next(G.GAME.sgt_curses) then G.GAME.sgt_curses = nil end
+        end
         if Sagatro.get_pm_states() then Sagatro.retrieve_pm() end
         if Sagatro.event_check("dull_glass") then
             G.GAME.rusty_scissors_count = 0
@@ -1063,7 +1018,7 @@ function Game:update(dt)
                             + (v.ability.in_transition and 5 or 0)
                             v.children.center:set_sprite_pos(v.ability.anim_pos)
                         end
-                    elseif v.config.center_key == "j_sgt_goldia" and v.config.center.discovered then
+                    elseif v.config.center_key == "j_sgt_goldia" and (v.config.center.discovered or v.bypass_discovery_center) then
                         local pos_x = v.ability.immutable.stage ~= "name_recalled" and v.ability.immutable.stage ~= "dawn"
                         and (G.GAME.story_mode or (G.STAGE == G.STAGES.MAIN_MENU and Sagatro.config.DisableOtherJokers)) and 4 or 3
                         v.children.floating_name_tag:set_sprite_pos{x = pos_x, y = 4}
@@ -1076,7 +1031,7 @@ function Game:update(dt)
     if Sagatro.temp_areas.jokers then
         if Sagatro.temp_areas.jokers.cards and type(Sagatro.temp_areas.jokers.cards) == "table" then
             for _, v in ipairs(Sagatro.temp_areas.jokers.cards) do
-                if v.config.center_key == "j_sgt_submarine" and v.config.center.discovered then
+                if v.config.center_key == "j_sgt_submarine" and (v.config.center.discovered or v.bypass_discovery_center) then
                     v.ability.anim_dt = v.ability.anim_dt + dt
                     v.ability.anim_transition_path = v.ability.immutable.old_depth_level - v.ability.immutable.depth_level
                     if v.ability.anim_dt > 0.125 then
@@ -1106,7 +1061,7 @@ function Game:update(dt)
                         v.ability.anim_pos.y = (math.min(v.ability.immutable.old_depth_level, v.ability.immutable.depth_level) - 1 + pending_up)
                         + (v.ability.in_transition and 5 or 0)
                         v.children.center:set_sprite_pos(v.ability.anim_pos)
-                    elseif v.config.center_key == "j_sgt_goldia" and v.config.center.discovered then
+                    elseif v.config.center_key == "j_sgt_goldia" and (v.config.center.discovered or v.bypass_discovery_center) then
                         local pos_x = v.ability.immutable.stage ~= "name_recalled" and v.ability.immutable.stage ~= "dawn"
                         and (G.GAME.story_mode or (G.STAGE == G.STAGES.MAIN_MENU and Sagatro.config.DisableOtherJokers)) and 4 or 3
                         v.children.floating_name_tag:set_sprite_pos{x = pos_x, y = 4}
@@ -1230,17 +1185,6 @@ function Game:update(dt)
                 break
             end
         end
-        -- if Sagatro.pseudo_animation.miracle_animate then
-        --     if miracle.sprite_pos.x == 101 then
-        --         miracle.sprite_pos.x = 87
-        --     else
-        --         miracle.sprite_pos.x = miracle.sprite_pos.x + 1
-        --     end
-        --     miracle:set_sprite_pos(miracle.sprite_pos)
-        --     Sagatro.pseudo_animation.miracle_animate = false
-        -- else
-        --     miracle.sprite_pos.x = 0
-        -- end
     end
 
     Sagatro.pseudo_animation.current_depth_dt = Sagatro.pseudo_animation.current_depth_dt + dt
@@ -1402,6 +1346,66 @@ function Card:set_sprites(_center, _front)
         self.children.center.states.collide.can = false
         self.children.center:set_role({major = self, role_type = 'Glued', draw_major = self})
     end
+    if _front and self.ability.sgt_undefined then
+        local _atlas_key = "cards_"..(G.SETTINGS.colourblind_option and 2 or 1).."_anim"
+        local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), {x = 0, y = 0}, SMODS.Atlases[_atlas_key].sprite_args
+        if self.children.front then self.children.front:remove() end
+		self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
+		self.children.front.states.hover = self.states.hover
+		self.children.front.states.click = self.states.click
+		self.children.front.states.drag = self.states.drag
+		self.children.front.states.collide.can = false
+		self.children.front:set_role({major = self, role_type = 'Glued', draw_major = self})
+    end
+    if self.ability and self.ability.set == "sgt_Die" and self.ability.pip_list and self.ability.current_pip then
+        local pip_key = self.ability.pip_list[self.ability.current_pip]
+        local pip_center = G.P_CENTERS[pip_key]
+        if pip_center and not pip_center.no_die_front then
+            local _atlas_key = pip_center.atlas
+            local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), pip_center.pos, SMODS.Atlases[_atlas_key].sprite_args
+            if self.children.front then self.children.front:remove() end
+            self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
+            self.children.front.states.hover = self.states.hover
+            self.children.front.states.click = self.states.click
+            self.children.front.states.drag = self.states.drag
+            self.children.front.states.collide.can = false
+            self.children.front:set_role({major = self, role_type = 'Glued', draw_major = self})
+            if self.children.floating_sprite then self.children.floating_sprite:remove(); self.children.floating_sprite = nil end
+            if pip_center.soul_pos or pip_center[G.SETTINGS.colourblind_option and 'hc_soul_atlas' or 'lc_soul_atlas'] or pip_center.soul_atlas then
+                local atlas_key = pip_center[G.SETTINGS.colourblind_option and 'hc_soul_atlas' or 'lc_soul_atlas'] or pip_center.soul_atlas or pip_center[G.SETTINGS.colourblind_option and 'hc_atlas' or 'lc_atlas'] or pip_center.atlas or pip_center.set
+                local pos, sprite_args = pip_center.soul_pos or { x = 0, y = 0 }, (pip_center.soul_pos or {}).sprite_args or SMODS.Atlases[atlas_key].sprite_args
+                self.children.floating_sprite = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, atlas_key, pos, sprite_args)
+                self.children.floating_sprite.role.draw_major = self
+                self.children.floating_sprite.states.hover.can = false
+                self.children.floating_sprite.states.click.can = false
+            end
+        end
+    end
+    if self.ability and self.ability.set == "Joker" and self.config.center.pip_index and (_center.discovered or self.bypass_discovery_center) then
+        local pip_center = self.config.center
+        if not pip_center.no_front or (self.area and self.area.config.collection) then
+            local _atlas_key = pip_center.atlas
+            local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), pip_center.pos, SMODS.Atlases[_atlas_key].sprite_args
+            if self.children.front then self.children.front:remove() end
+            self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
+            self.children.front.states.hover = self.states.hover
+            self.children.front.states.click = self.states.click
+            self.children.front.states.drag = self.states.drag
+            self.children.front.states.collide.can = false
+            self.children.front:set_role({major = self, role_type = 'Glued', draw_major = self})
+        end
+        if self.config.center.pip_family == "cosmic_entity" then
+            _atlas_key = "sgt_die_bodies_n_pips"
+            _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), { x = 0, y = 0 }, SMODS.Atlases[_atlas_key].sprite_args
+            if self.children.center then self.children.center:remove() end
+            self.children.center = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
+            self.children.center.states.hover = self.states.hover
+            self.children.center.states.click = self.states.click
+            self.children.center.states.drag = self.states.drag
+            self.children.center.states.collide.can = false
+            self.children.center:set_role({major = self, role_type = 'Glued', draw_major = self})
+        end
+    end
 end
 
 local can_calc_ref = Card.can_calculate
@@ -1420,6 +1424,9 @@ function Card:can_calculate(ignore_debuff, ignore_sliced)
     end
     if Sagatro.event_check("door_puzzle") and G.GAME.door_puzzle_active
     and self.ability.set == "Joker" and self.config.center_key ~= "j_sgt_goldia" then
+        return false
+    end
+    if self.config.center.pip_index then
         return false
     end
     return is_available
@@ -1500,8 +1507,8 @@ function copy_card(other, new_card, card_scale, playing_card, strip_edition)
     if SMODS.has_enhancement(card, "m_sgt_gravistone") then
         card.ability.gravistone_triggered = nil
     end
-    if card.ability.april_fools_hidden then
-        card:set_sprites(card.config.center)
+    if card.ability.april_fools_hidden or card.ability.sgt_undefined then
+        card:set_sprites(card.config.center, card.ability.sgt_undefined and card.config.card)
     end
     return card
 end
@@ -1727,6 +1734,10 @@ function get_new_boss(...)
         elseif Sagatro.event_check("nyx_abyss") then
             G.GAME.bosses_used[ret] = G.GAME.bosses_used[ret] - 1
             ret = 'bl_sgt_nyx_abyss'
+            overridden = true
+        elseif Sagatro.event_check("golden_die") then
+            G.GAME.bosses_used[ret] = G.GAME.bosses_used[ret] - 1
+            ret = 'bl_sgt_golden_die'
             overridden = true
         elseif G.GAME.inversed_scaling then
             if Sagatro.event_check("the_pawn", nil, true)
@@ -1980,6 +1991,18 @@ function SMODS.four_fingers(hand_type)
     return four_fingers(hand_type)
 end
 
+local has_no_rank = SMODS.has_no_rank
+function SMODS.has_no_rank(card)
+    if card.ability.sgt_undefined then return true end
+    return has_no_rank(card)
+end
+
+local has_no_suit = SMODS.has_no_suit
+function SMODS.has_no_suit(card)
+    if card.ability.sgt_undefined and not SMODS.has_playing_card_property(card, 'any_suit') then return true end
+    return has_no_suit(card)
+end
+
 function table.extract_total_value(t)
     local tot = 0
     if type(t) == "table" then
@@ -2194,6 +2217,19 @@ function Sagatro.progress_chart(mod, interwoven)
             -- TARGET: automatically trigger event on reaching 100% in main storyline
             if Sagatro.storyline_check("alice_in_wonderland") and not G.GAME.legacy_wonderland and not G.GAME.red_queen_blind then
                 Sagatro.progress_storyline("final_showdown", "add", "alice_in_wonderland")
+                local has_boss_tag = false
+                for i = 1, #G.GAME.tags do
+                    if G.GAME.tags[i].name == "Boss Tag" then
+                        has_boss_tag = true
+                        break
+                    end
+                end
+                if not has_boss_tag then
+                    add_tag(Tag("tag_boss"))
+                end
+            end
+            if Sagatro.storyline_check("one_more_die") then
+                Sagatro.progress_storyline("golden_die", "add", "one_more_die")
                 local has_boss_tag = false
                 for i = 1, #G.GAME.tags do
                     if G.GAME.tags[i].name == "Boss Tag" then
@@ -2424,7 +2460,7 @@ function Sagatro.get_new_showdown(...)
     for k, v in pairs(G.P_BLINDS) do
         if v.boss and v.boss.showdown then
             if v.in_pool and type(v.in_pool) == 'function' then
-                local res = SMODS.add_to_pool(v)
+                local res = SMODS.add_to_pool(v, {})
                 eligible_bosses[k] = res and true or nil
             else
                 eligible_bosses[k] = true
@@ -2492,6 +2528,10 @@ function Sagatro.get_new_showdown(...)
         elseif Sagatro.event_check("nyx_abyss") then
             G.GAME.bosses_used[boss] = G.GAME.bosses_used[boss] - 1
             boss = 'bl_sgt_nyx_abyss'
+            overridden = true
+        elseif Sagatro.event_check("golden_die") then
+            G.GAME.bosses_used[boss] = G.GAME.bosses_used[boss] - 1
+            boss = 'bl_sgt_golden_die'
             overridden = true
         elseif G.GAME.inversed_scaling then
             if Sagatro.event_check("the_pawn", nil, true)
@@ -2626,6 +2666,7 @@ end
 ---@param seed string A unique string.
 ---@param area table|CardArea The area to select from.
 ---@param count integer Number of elements to be selected.
+---@return (table|Card)[]
 --- Select a certain amount of random cards in an area.
 function Sagatro.random_select(seed, area, count)
     local temp_hand = {}
@@ -2766,6 +2807,9 @@ function get_blind_amount(ante)
     end
     for _, card in ipairs(Sagatro.find_active_card('j_sgt_three_winters')) do
         amount = amount * card.ability.extra.xblind_amount
+    end
+    if G.GAME.early_smash_multiplier and G.GAME.early_smash_multiplier > 1 then
+        amount = amount * G.GAME.early_smash_multiplier
     end
     return amount
 end
@@ -2968,6 +3012,7 @@ function Sagatro:calculate(context)
             G.GAME.submarine_hint_to_progress = nil
             G.GAME.wond_hint_to_progress = nil
             G.GAME.mirror_hint_to_progress = nil
+            G.GAME.omd_hint_to_progress = nil
             G.GAME.ante_cooldown = math.max(G.GAME.ante_cooldown - 1, 0)
             if G.GAME.pending_fish_var_tooltip_removal == 1 then
                 G.GAME.fish_vars = nil
@@ -2986,6 +3031,12 @@ function Sagatro:calculate(context)
             for _, v in pairs(SMODS.merge_lists{G.jokers.cards, G.consumeables.cards}) do
                 if v.ability.set == "Joker" and v.ability.immutable then
                     v.ability.immutable.no_reshuffle = nil
+                end
+            end
+            if Sagatro.storyline_check("one_more_die") then
+                local dice_roller = SMODS.find_card("j_sgt_dice_roller", true)[1]
+                if dice_roller then
+                    Sagatro.FUNCS.dice_roller_smash{config = {ref_table = dice_roller, from_automatic_smash = true}}
                 end
             end
         end
@@ -3024,7 +3075,7 @@ function Sagatro:calculate(context)
                 G.GAME.juice_up_booster = nil
                 for _, v in ipairs(G.shop_booster.cards) do
                     if v.ability.booster_pos == 1 then
-                        if G.GAME.round == 1 then
+                        if G.GAME.round == 1 and Sagatro.storyline_check("none") then
                             v.story_starter = true
                             v.ability.extra = #G.P_CENTER_POOLS["Story Starter"]
                             if Sagatro.storyline_check("pocket_mirror") then
@@ -3055,9 +3106,9 @@ function Sagatro:calculate(context)
                     G.GAME.awaiting_mirror = true
                 end
             end
-            if not Sagatro.alphalice and pseudorandom("alphalice_sneak_peek") < 1/20 then
-                Sagatro.alphalice = Sagatro.create_center{key = "sgt_alphalice"}
-            end
+            -- if not Sagatro.alphalice and pseudorandom("alphalice_sneak_peek") < 1/20 then
+            --     Sagatro.alphalice = Sagatro.create_center{key = "sgt_alphalice"}
+            -- end
         end
         if context.ending_shop then
             if G.GAME.awaiting_mirror then
@@ -3182,13 +3233,18 @@ function Sagatro:calculate(context)
         return true end}))
     end
     if context.ante_change and not context.retrigger_joker then
-        if context.ante_end and Sagatro.played_this_ante_compat() then
-            for _, v in pairs(G.GAME.hands) do
-                v.played_this_ante = 0
-            end
-        end
         if context.ante_change < 0 then
             G.GAME.ante_reduced = (G.GAME.ante_reduced or 0) - context.ante_change
+        end
+        if context.ante_end then
+            for _, v in ipairs(G.jokers.cards) do
+                if v.ability.set == "sgt_Die" then
+                    v.ability.rolls_this_ante = 0
+                end
+            end
+            if G.GAME.early_smash_multiplier then
+                G.GAME.early_smash_multiplier = 1
+            end
         end
     end
     if ((context.ante_change and context.ante_change < 0) or context.sgt_ante_interrupt)
@@ -3688,9 +3744,49 @@ function Sagatro:calculate(context)
             end
         end
     end
+    if G.GAME.sgt_curses then
+        for k, v in pairs(G.GAME.sgt_curses) do
+            if v and v ~= "\"MANUAL_REPLACE\"" then
+                if Sagatro.Curses[k].calculate and type(Sagatro.Curses[k].calculate) == "function" then
+                    local o, t = Sagatro.Curses[k]:calculate(v, context)
+                    if o then SMODS.calculate_effect(o, v.tag_sprite) end
+                end
+            end
+        end
+    end
+    if context.debuff_hand then
+        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_dance_with_death
+        and G.GAME.sgt_curses.curse_sgt_dance_with_death ~= "\"MANUAL_REPLACE\"" then
+            local has_detrimental = false
+            for _, v in ipairs(context.full_hand) do
+                if v.edition and v.edition.key == "e_sgt_detrimental" then
+                    has_detrimental = true
+                    break
+                end
+            end
+            if not has_detrimental then
+                return {
+                    debuff = true,
+                    debuff_text = localize("ph_contains_detrimental"),
+                    debuff_source = G.GAME.sgt_curses.curse_sgt_dance_with_death.tag_sprite,
+                }
+            end
+        end
+    end
+    if context.press_play and not context.retrigger_joker then
+        local undefined_cards = {}
+        for _, v in ipairs(G.hand.highlighted) do
+            if v.ability.sgt_undefined then
+                table.insert(undefined_cards, v)
+            end
+        end
+        table.sort(undefined_cards, function(a, b) return a.T.x < b.T.x end)
+        Sagatro.mass_resolve_undefined(undefined_cards, nil, true, true)
+    end
 end
 
 -- Implement fish joker behavior into Card.calculate_joker
+-- Also pips
 local calculate_joker_ref = Card.calculate_joker
 function Card:calculate_joker(context)
     local o, t = calculate_joker_ref(self, context)
@@ -3710,6 +3806,19 @@ function Card:calculate_joker(context)
         end
         if fish_t then
             t = t or fish_t
+        end
+    end
+    if self.ability.set == "sgt_Die" and self.ability.pip_list and self.ability.current_pip then
+        local current_pip_key = self.ability.pip_list[self.ability.current_pip]
+        local current_pip = G.P_CENTERS[current_pip_key]
+        if current_pip and current_pip.pip_calculate and type(current_pip.pip_calculate) == "function" then
+            local pip_o, pip_t = current_pip:pip_calculate(self, context)
+            if pip_o then
+                o = SMODS.merge_effects{o or {}, pip_o}
+            end
+            if pip_t then
+                t = t or pip_t
+            end
         end
     end
     return o, t
@@ -4692,7 +4801,7 @@ function Sagatro.add_enchantment(level, center, card, area, copier)
     for k, _ in pairs(G.GAME.sgt_enchanted_table) do
         enchant_list[#enchant_list+1] = k
     end
-    if table.size(G.GAME.sgt_enchanted_table) >= (G.GAME.sgt_max_enchantment or 2) and not table.contains(enchant_list, center.identifier) then
+    if table.size(G.GAME.sgt_enchanted_table) >= (G.GAME.sgt_max_enchantment or 3) and not table.contains(enchant_list, center.identifier) then
         overflow = 1
         local to_remove = pseudorandom_element(enchant_list, pseudoseed("enchantment_removal"))
         Sagatro.remove_enchantment(to_remove)
@@ -4766,7 +4875,9 @@ end
 ---@param tag Tag|table
 --- Prevents Double Tag from targeting a tag. Can be hooked by other mods.
 function Sagatro.prevent_double_tag(tag)
-    return tag.key == "tag_sgt_enchantment" or tag.key == "tag_sgt_progress_pie" or tag.key == "tag_sgt_progress_pie_iw"
+    return tag.key == "tag_sgt_enchantment"
+    or tag.key == "tag_sgt_progress_pie" or tag.key == "tag_sgt_progress_pie_iw"
+    or tag.ability.curse
 end
 
 ---@param _tag Tag|table
@@ -4775,7 +4886,7 @@ end
 function Sagatro.add_tag(_tag, pos)
   _tag = _tag or {}
   _tag.key = _tag.key or 'unknown'
-  assert(G.P_TAGS[_tag.key], ("Could not find tag \"%s\"."):format(_tag.key))
+  assert(Sagatro.Curses[_tag.key] or G.P_TAGS[_tag.key], ("Could not find tag \"%s\"."):format(_tag.key))
   if not (_tag.is and _tag:is(Tag)) then
     _tag = Tag(_tag.key, nil, _tag.blind_type)
   end
@@ -4816,9 +4927,405 @@ end
 
 function Sagatro.bypass_available_slot(card)
     local excluded_sets = card.ability.set ~= "Voucher" and card.ability.set ~= "Enhanced" and card.ability.set ~= "Default"
+    local check_table = {}
+    local die_check = card.ability.set == 'sgt_Die'
+    and #G.jokers.cards + (1 + card.ability.extra_slots_used) <= G.jokers.config.card_limit + card.ability.card_limit
+    table.insert(check_table, die_check)
     local submarine_check = not G.GAME.story_mode and card.config.center_key == "j_sgt_submarine"
     and #G.jokers.cards + (1 + card.ability.extra_slots_used) <= G.jokers.config.card_limit + card.ability.card_limit + card.ability.extra.joker_slot
-    return excluded_sets and submarine_check
+    table.insert(check_table, submarine_check)
+    -- TARGET: add your own bypassing checks here
+
+    local final_check = false
+    for _, check in ipairs(check_table) do
+        final_check = final_check or check
+    end
+    return excluded_sets and final_check
+end
+
+---@param card Card|table
+---@param silent boolean?
+---@param delay_sprites boolean?
+--- Sets a playing card's state to undefined and assigns a unique ID to it if there isn't one.
+function Sagatro.set_undefined(card, silent, delay_sprites)
+    G.GAME.sgt_undefined_next_id = G.GAME.sgt_undefined_next_id or 1
+    if (card.ability.set == "Default" or card.ability.set == "Enhanced") and not card.ability.sgt_undefined then
+        card.ability.sgt_undefined = true
+        if not silent then play_sound('timpani') end
+        if not card.ability.sgt_undefined_id then
+            card.ability.sgt_undefined_id = G.GAME.sgt_undefined_next_id
+            G.GAME.sgt_undefined_next_id = G.GAME.sgt_undefined_next_id + 1
+        end
+        if not delay_sprites then
+            card:set_sprites(card.config.center, card.config.card)
+        else
+            G.E_MANAGER:add_event(Event({func = function()
+                card:set_sprites(card.config.center, card.config.card)
+            return true end}))
+        end
+    end
+end
+
+---@param card Card|table
+---@param arbitrary boolean?
+---@param silent boolean?
+---@param delay_sprites boolean?
+---@param extra_context table?
+--- Resolves the rank and suit of a card if it's in an undefined state. An arbitrary card may also be resolved with a truthy second argument.
+function Sagatro.resolve_undefined(card, arbitrary, silent, delay_sprites, extra_context)
+    if arbitrary then Sagatro.set_undefined(card, true) end
+    if card.ability.sgt_undefined then
+        local flags = SMODS.merge_defaults(SMODS.calculate_context{sgt_mod_undefined_roll = true}, extra_context or {})
+        local context = {sgt_undefined_roll = true, old_rank = card.base.value, old_suit = card.base.suit}
+        local rank_pool, suit_pool
+        if flags.ranks then
+            rank_pool = {}
+            for _, v in ipairs(flags.ranks) do
+                table.insert(rank_pool, {key = v})
+            end
+        end
+        if flags.suits then
+            suit_pool = {}
+            for _, v in ipairs(flags.suits) do
+                table.insert(suit_pool, {key = v})
+            end
+        end
+        local _rank = flags.rank and {key = flags.rank} or pseudorandom_element(rank_pool or SMODS.Ranks, pseudoseed('undefined_random_rank'..card.ability.sgt_undefined_id))
+        local _suit = flags.suit and {key = flags.suit} or pseudorandom_element(suit_pool or SMODS.Suits, pseudoseed('undefined_random_suit'..card.ability.sgt_undefined_id))
+        assert(SMODS.change_base(card, _suit.key, _rank.key))
+        context.new_rank = _rank.key
+        context.new_suit = _suit.key
+        context.rolled_card = card
+        SMODS.calculate_context(context)
+        card.ability.sgt_undefined = nil
+        if not silent then play_sound('timpani') end
+        if not delay_sprites then
+            card:set_sprites(card.config.center, card.config.card)
+            card:juice_up()
+        end
+        G.E_MANAGER:add_event(Event({func = function()
+            if delay_sprites then
+                card:set_sprites(card.config.center, card.config.card)
+                card:juice_up()
+            end
+            SMODS.recalc_debuff(card)
+        return true end}))
+    end
+end
+
+---@param cards Card[]|table[]
+---@param arbitrary boolean?
+---@param silent boolean?
+---@param immediate boolean?
+---@param apply_detrimental boolean?
+---@param delay_sprites boolean?
+--- Resolves the rank and suit of a list of cards. Use this in place of `Sagatro.resolve_undefined` if you need to perform calculations with a bunch of rolled cards at once.
+function Sagatro.mass_resolve_undefined(cards, arbitrary, silent, immediate, apply_detrimental, delay_sprites)
+    local flags = SMODS.calculate_context{sgt_mod_undefined_rolls = true}
+    for i, card in ipairs(cards) do
+        local function resolve()
+            G.GAME.dice_roller_roll = true
+            if apply_detrimental then
+                local dice_machine = SMODS.find_card("j_sgt_dice_roller", true)[1]
+                if dice_machine then
+                    if SMODS.pseudorandom_probability(dice_machine, "detrimental_roll", 1, 6) then
+                        card.ability.old_edition = card.edition and card.edition.key or nil
+                        card:set_edition("e_sgt_detrimental", true)
+                    else
+                        if card.ability.old_edition or (card.edition and card.edition.key == "e_sgt_detrimental") then
+                            card:set_edition(card.ability.old_edition, nil, true)
+                            card.ability.old_edition = nil
+                        end
+                    end
+                end
+            end
+            Sagatro.resolve_undefined(card, arbitrary, silent, delay_sprites, flags)
+            G.GAME.dice_roller_roll = nil
+        end
+        if immediate then
+            resolve()
+        else
+            G.E_MANAGER:add_event(Event({trigger = "after", delay = 0.1*(i-1), func = function()
+                resolve()
+            return true end}))
+        end
+    end
+    if immediate then
+        SMODS.calculate_context{sgt_undefined_rolls = true, rolled_cards = cards}
+    else
+        G.E_MANAGER:add_event(Event({func = function()
+            SMODS.calculate_context{sgt_undefined_rolls = true, rolled_cards = cards}
+        return true end}))
+    end
+end
+
+---@param card Card|table
+---@param pips_to_remove table? Table of pips to be removed, usually after being overridden
+--- Assign pip abilities and remove remnants of old pips from this die.
+function Sagatro.get_pip_abilities(card, pips_to_remove)
+    for _, r_pip in ipairs(pips_to_remove or {}) do
+        card.ability[r_pip] = nil
+    end
+    for _, pip in ipairs(card.ability.pip_list) do
+        if G.P_CENTERS[pip] then
+            card.ability[pip] = card.ability[pip] or {}
+            SMODS.merge_defaults(card.ability[pip], copy_table(G.P_CENTERS[pip].config))
+            if not G.P_CENTERS[pip].discovered then
+                discover_card(G.P_CENTERS[pip])
+            end
+        end
+    end
+    card:set_cost()
+end
+
+---@param card Card|table
+---@return string?
+--- Gets the key of the current active pip on a die.
+function Sagatro.get_current_pip(card)
+    if card.ability.set == "sgt_Die" then
+        return card.ability.pip_list[card.ability.current_pip]
+    end
+end
+
+---@param index 1|2|3|4|5|6
+---@return "j_sgt_normal_ace"|"j_sgt_normal_deuce"|"j_sgt_normal_trey"|"j_sgt_normal_cater"|"j_sgt_normal_five"|"j_sgt_normal_sice"
+--- Gets the key of the default pip from its repsective index.
+function Sagatro.get_default_pip(index)
+    return ({"j_sgt_normal_ace", "j_sgt_normal_deuce", "j_sgt_normal_trey", "j_sgt_normal_cater", "j_sgt_normal_five", "j_sgt_normal_sice"})[index]
+end
+
+---@param card Card|table
+---@param hard_set 1|2|3|4|5|6?
+--- Changes the pip on a die into another random pip that die holds. `hard_set` takes priority over desired target provided by calculation pipeline returns.
+function Sagatro.update_pip(card, hard_set)
+    if card.ability.set == "sgt_Die" then
+        local old_pip = Sagatro.get_current_pip(card)
+        local flags = not hard_set and SMODS.calculate_context{sgt_mod_die_roll = true, die = card} or {}
+        local indices = {1, 2, 3, 4, 5, 6}
+        table.remove(indices, card.ability.current_pip)
+        card.ability.current_pip = hard_set or flags.index or pseudorandom_element(indices, pseudoseed("random_pip"..card.ability.sgt_die_id..("_"..G.GAME.round_resets.ante)))
+        local new_pip = Sagatro.get_current_pip(card)
+        if old_pip ~= new_pip then
+            if card.ability[old_pip].sgt_eternal_pip then
+                card:remove_sticker("sgt_eternal_pip")
+            end
+            if G.P_CENTERS[old_pip] then
+                if G.P_CENTERS[old_pip].pip_remove_from_deck and type(G.P_CENTERS[old_pip].pip_remove_from_deck) == "function" then
+                    G.P_CENTERS[old_pip]:pip_remove_from_deck(card)
+                end
+            end
+            if card.ability[new_pip].sgt_eternal_pip then
+                card:add_sticker("sgt_eternal_pip", true)
+            end
+            if G.P_CENTERS[new_pip] then
+                if G.P_CENTERS[new_pip].pip_add_to_deck and type(G.P_CENTERS[new_pip].pip_add_to_deck) == "function" then
+                    G.P_CENTERS[new_pip]:pip_add_to_deck(card)
+                end
+            end
+        end
+        card:set_sprites(card.config.center)
+        if JokerDisplay then card:update_joker_display(nil, true) end
+    end
+end
+
+---@param index 1|2|3|4|5|6
+---@param seed? string
+---@return string[]
+---@return string
+function Sagatro.get_pip_pool(index, seed)
+    local pool, pool_size = {}, 0
+    for _, pip in ipairs(Sagatro.Pip.obj_buffer) do
+        if G.P_CENTERS[pip].pip_index == index then
+            local add, options = SMODS.add_to_pool(G.P_CENTERS[pip], {})
+            options = options or {}
+            if (add or options.allow_duplicates or SMODS.showman(pip)) and not G.GAME.banned_keys[G.P_CENTERS[pip].key] then
+                table.insert(pool, pip)
+                pool_size = pool_size + 1
+            else
+                table.insert(pool, 'UNAVAILABLE')
+            end
+        end
+    end
+    if pool_size == 0 then
+        pool = EMPTY(pool)
+        local defaults = {"j_sgt_normal_ace", "j_sgt_normal_deuce", "j_sgt_normal_trey",
+        "j_sgt_normal_cater", "j_sgt_normal_five", "j_sgt_normal_sice"}
+        table.insert(pool, defaults[index])
+    end
+    return pool, seed or "pip"..index.."_pool"
+end
+
+---@param info_queue table
+---@param card Card|table
+---@param var_table? table|{extra: string[]}
+---@return {vars: table}
+--- Constructs a return table for the `loc_vars` field of a pip with automatic sourcing.\
+--- It is possible to leave `var_table` empty and/or append custom values to `vars`, such as probability numbers from `SMODS.get_probability_vars`.
+function Sagatro.pip_loc_vars(info_queue, card, var_table)
+    if card.ability.set ~= "sgt_Die" and card.area and not card.area.config.collection then
+        info_queue[#info_queue+1] = {set = "Other", key = "sgt_mending_pips"..(Sagatro.allow_any_pip_index(card) and "_any" or "")}
+    end
+    local ret = {vars = {}}
+    -- `pairs` interates through a table with number indices first (in order), then non-number indices later (in unknown order)\
+    -- it's too hard to control which non-number indices go first, so this will only support `extra` as the only\
+    -- non-number index (which almost always points to a table, as far as Balatro modding practices made by SMODS go)
+    for k, v in pairs(var_table or {}) do
+        local type_k, type_v = type(k), type(v)
+        if card.ability.set == "sgt_Die" then
+            local pip_key = Sagatro.get_current_pip(card)
+            if type_k == "number" and type_v ~= "table" then
+                table.insert(ret.vars, card.ability[pip_key][v])
+            elseif k == "extra" and type_v == "table" then
+                for _, vv in ipairs(v) do
+                    table.insert(ret.vars, card.ability[pip_key][k][vv])
+                end
+            end
+        else
+            if type_k == "number" and type_v ~= "table" then
+                table.insert(ret.vars, card.ability[v])
+            elseif k == "extra" and type_v == "table" then
+                for _, vv in ipairs(v) do
+                    table.insert(ret.vars, card.ability[k][vv])
+                end
+            end
+        end
+    end
+    return ret
+end
+
+---@param card Card|table
+---@return boolean
+function Sagatro.allow_any_pip_index(card)
+    return G.GAME.used_vouchers.v_sgt_dice_mastery or card.config.center.allow_any_pip_index
+end
+
+---@param pip_center Sagatro.Pip|string
+---@param index? 1|2|3|4|5|6
+---@param die? Card|table
+---@param bypass_eternal? boolean
+---@param apply_eternal? boolean
+---@return string
+--- Starting from a pip center, directly apply that pip onto a die at chosen index (defaults to replacing current pip).
+function Sagatro.arbitrary_pip_apply(pip_center, index, die, bypass_eternal, apply_eternal)
+    if not die then
+        for _, v in ipairs(G.jokers.cards) do
+            if v.ability.set == "sgt_Die" then
+                die = v
+                break
+            end
+        end
+    end
+    if type(pip_center) == "string" then
+        pip_center = Sagatro.Pips[pip_center]
+    end
+    if die and pip_center then
+        index = index or die.ability.current_pip
+        local old_pip = die.ability.pip_list[index]
+        if die.ability[old_pip].sgt_eternal_pip and not bypass_eternal then return "Failed: pip is eternal." end
+        if old_pip == Sagatro.get_current_pip(die) then
+            die:remove_sticker("sgt_eternal_pip")
+            if G.P_CENTERS[old_pip] then
+                if G.P_CENTERS[old_pip].pip_remove_from_deck and type(G.P_CENTERS[old_pip].pip_remove_from_deck) == "function" then
+                    G.P_CENTERS[old_pip]:pip_remove_from_deck(die)
+                end
+            end
+        end
+        die.ability.pip_list[index] = pip_center.key
+        Sagatro.get_pip_abilities(die, {old_pip})
+        if pip_center.key == Sagatro.get_current_pip(die) then
+            if apply_eternal then
+                die:add_sticker("sgt_eternal_pip", true)
+                die.ability[pip_center.key].sgt_eternal_pip = true
+            end
+            if pip_center.pip_add_to_deck and type(pip_center.pip_add_to_deck) == "function" then
+                pip_center:pip_add_to_deck(die, false)
+            end
+        end
+        Sagatro.update_pip(die, die.ability.current_pip)
+        return "Successfully applied "..pip_center.key.." to index "..index.." of the die."
+    end
+    return "Failed: pip center or die doesn't exist."
+end
+
+---@param key? string
+---@param seed? string
+--- Adds a specified curse, or a random one if key is not provided.
+function Sagatro.add_curse(key, seed)
+    if not key then
+        local pool, pool_key = Sagatro.get_curse_pool(seed)
+        key = pseudorandom_element(pool, pseudoseed(pool_key))
+        local it = 1
+        while key == 'UNAVAILABLE' do
+            key = pseudorandom_element(pool, pseudoseed(pool_key.."_resample"..it))
+            it = it + 1
+        end
+    end
+    if Sagatro.Curses[key] then
+        G.GAME.sgt_curses = G.GAME.sgt_curses or {}
+        local curse_already_exists = false
+        for i = 1, #G.GAME.tags do
+            if G.GAME.tags[i].key == key then
+                curse_already_exists = true
+                break
+            end
+        end
+        if not curse_already_exists then
+            local curse = Tag(key)
+            local pos = 1
+            + (G.GAME.current_storyline ~= "none" and 1 or 0)
+            + (G.GAME.interwoven_storyline and 1 or 0)
+            + (G.GAME.sgt_enchanted_table and table.size(G.GAME.sgt_enchanted_table) or 0)
+            + (G.GAME.sgt_curses and table.size(G.GAME.sgt_curses) or 0)
+            Sagatro.add_tag(curse, pos)
+            G.GAME.sgt_curses[key] = curse
+            if Sagatro.Curses[key].add_to_deck and type(Sagatro.Curses[key].add_to_deck) == "function" then
+                Sagatro.Curses[key]:add_to_deck(curse)
+            end
+        end
+    end
+end
+
+---@param key string
+--- Removes a specified curse.
+function Sagatro.remove_curse(key)
+    if G.GAME.sgt_curses and G.GAME.sgt_curses[key] and G.GAME.sgt_curses[key] ~= "\"MANUAL_REPLACE\"" then
+        G.GAME.sgt_curses[key]:yep('-', G.C.RED, function() return true end)
+        G.GAME.sgt_curses[key].triggered = true
+        G.E_MANAGER:add_event(Event({func = function()
+            if Sagatro.Curses[key].remove_from_deck and type(Sagatro.Curses[key].remove_from_deck) == "function" then
+                Sagatro.Curses[key]:remove_from_deck(curse)
+            end
+        return true end}))
+    end
+end
+
+function Sagatro.get_curse_pool(seed)
+    local pool, pool_size = {}, 0
+    for _, curse in ipairs(Sagatro.Curse.obj_buffer) do
+        local add, options = SMODS.add_to_pool(Sagatro.Curses[curse], {})
+        options = options or {}
+        if (add or options.allow_duplicates --[[or SMODS.showman(curse)]]) and not G.GAME.banned_keys[curse] then
+            table.insert(pool, curse)
+            pool_size = pool_size + 1
+        else
+            table.insert(pool, 'UNAVAILABLE')
+        end
+    end
+    if pool_size == 0 then
+        pool = EMPTY(pool)
+        table.insert(pool, "curse_sgt_fates_toll")
+    end
+    return pool, seed or "curse_pool"
+end
+
+local add_to_pool_ref = SMODS.add_to_pool
+function SMODS.add_to_pool(prototype_obj, args)
+    local add, options = add_to_pool_ref(prototype_obj, args)
+    if G.GAME.dice_rule and prototype_obj.set == "Joker" and prototype_obj.saga_group
+    and prototype_obj.saga_group ~= "one_more_die" and prototype_obj.key ~= "j_sgt_hansels_cheat_dice" then
+        add = false
+    end
+    return add, options
 end
 
 local get_chip_bonus_ref = Card.get_chip_bonus
@@ -4847,10 +5354,6 @@ function Sagatro.backward_compat(beta_vercode)
         return SMODS.version:sub(i + 2) < beta_vercode
     end
     return false
-end
-
-function Sagatro.played_this_ante_compat()
-    return Sagatro.backward_compat "1122a"
 end
 
 -- Wizard of Oz sneak peek (postponed)
@@ -5042,11 +5545,29 @@ function Sagatro.delayed_func()
                     end
                 end
                 if self.area and self.ability.couponed and (self.area == G.shop_jokers or self.area == G.shop_booster) then self.cost = 0 end
-            elseif self.config.center_key == "v_sgt_apprentice" then
-                if G.GAME.sgt_saga_apprentice and not G.GAME.sgt_free_saga_apprentice then
-                    G.GAME.sgt_free_saga_apprentice = true
-                    self.cost = 0
+            elseif self.ability.set == "sgt_Die" then
+                local total_pip_cost = 0
+                for _, pip_key in ipairs(self.ability.pip_list) do
+                    if G.P_CENTERS[pip_key] then
+                        total_pip_cost = total_pip_cost + G.P_CENTERS[pip_key].cost
+                    end
                 end
+                self.cost = math.max(1, math.floor((self.base_cost + self.extra_cost + total_pip_cost + 0.5)*(100-G.GAME.discount_percent)/100))
+                self.sell_cost = math.max(1, math.floor(self.cost/2)) + (self.ability.extra_value or 0)
+                if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_slums_trash
+                and G.GAME.sgt_curses.curse_sgt_slums_trash ~= "\"MANUAL_REPLACE\"" then
+                    self.cost = math.floor(self.cost/2)
+                    self.sell_cost = 0
+                end
+                self.ability.roll_cost = math.max(1, math.floor((self.cost-2)/6))
+                if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_greed_incarnate
+                and G.GAME.sgt_curses.curse_sgt_greed_incarnate ~= "\"MANUAL_REPLACE\"" then
+                    self.ability.roll_cost = self.ability.roll_cost + G.GAME.sgt_curses.curse_sgt_greed_incarnate.config.extra_money
+                end
+                if self.ability.free_roll or G.GAME.all_free_rolls then
+                    self.ability.roll_cost = 0
+                end
+                if self.ability.couponed then self.cost = 0 end
             end
         end
     end
@@ -5295,6 +5816,19 @@ function set_joker_win()
         end
         G.GAME.misc_joker_sticker = nil
     end
+    local pip_list = {}
+    for _, v in ipairs(G.jokers.cards) do
+        if v.ability.set == "sgt_Die" then
+            for _, pip in ipairs(v.ability.pip_list) do
+                if not table.contains(pip_list, pip) then
+                    table.insert(pip_list, pip)
+                end
+            end
+        end
+    end
+    for _, pip in ipairs(pip_list) do
+        set_sticker_run(pip)
+    end
     G:save_settings()
 end
 
@@ -5469,8 +6003,11 @@ function SMODS.calculate_individual_effect(effect, scored_card, key, amount, fro
         end
         return true
     end
-    if key == 'sgt_draw_card' then
+    if key == 'sgt_draw_card' or key == 'sgt_undefined_roll' or key == 'sgt_die_roll' then
         return amount
+    end
+    if key == 'debuff_source' then
+        return { [key] = amount }
     end
 end
 
@@ -5483,8 +6020,16 @@ for _, v in ipairs{'sgt_a_score', 'sgt_ascore', 'sgt_Ascore_mod',
                     'sgt_ee_score', 'sgt_eescore', 'sgt_EEscore_mod',
                     'sgt_eee_score', 'sgt_eeescore', 'sgt_EEEscore_mod',
                     'sgt_hyper_score', 'sgt_hyperscore', 'sgt_hyperscore_mod',
-                    'sgt_draw_card'} do
+                    'sgt_draw_card', 'sgt_undefined_roll', 'sgt_die_roll',
+                    'debuff_source'} do
     table.insert(SMODS.other_calculation_keys, v)
+end
+
+for _, v in ipairs{"check_eternal",
+    "sgt_played_cards", "sgt_mod_undefined_roll",
+    "sgt_mod_undefined_rolls", "sgt_mod_die_roll"} do
+    SMODS.CONTEXT_RETRIGGER_BLACKLIST[v] = true
+    SMODS.CONTEXT_POST_TRIGGER_BLACKLIST[v] = true
 end
 
 if Ortalab then
@@ -5875,6 +6420,19 @@ function Card:click()
     end
 end
 
+local queue_r_cursor_press_ref = Controller.queue_R_cursor_press
+function Controller:queue_R_cursor_press(x, y)
+    queue_r_cursor_press_ref(self, x, y)
+    local target = self.hovering.target
+    if target and target.is and target:is(Card) then
+        if target.ability.set == "sgt_Die" and target.area and not target.area.config.collection
+        and not (love.keyboard.isDown('lshift') or love.keyboard.isDown('rshift'))
+        and not (love.keyboard.isDown('lctrl') or love.keyboard.isDown('rctrl')) then
+            Sagatro.FUNCS.view_die_pips(target)
+        end
+    end
+end
+
 function Sagatro.is_joker_pool(pool)
     return pool == G.P_CENTER_POOLS.Joker or table.contains(Sagatro.StorylinePools, pool)
 end
@@ -5961,12 +6519,6 @@ function Sagatro.menu_cards()
                         end
                         local center = G.P_CENTERS[(swap_chance < 0.125 or Sagatro.debug) and "j_sgt_goldia" or "j_sgt_ecila"]
                         card = Card(G.title_top.T.x, G.title_top.T.y, G.CARD_W*1.1*1.2, G.CARD_H*1.1*1.2, G.P_CARDS.empty, center, { bypass_discovery_center = true })
-                        if swap_chance < 0.25 then
-                            if not (SMODS.Achievements.ach_sgt_pm_normal_end_2.earned
-                            or SMODS.Achievements.ach_sgt_pm_normal_end_3.earned) then
-                                card.displaying_save = true
-                            end
-                        end
                         card.no_ui = true
                         card.states.visible = false
                         card.sticker_run = "NONE" 

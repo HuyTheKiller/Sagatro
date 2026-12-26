@@ -1,5 +1,6 @@
 local talisman = Sagatro.mod_compat.talisman
 
+---@type SMODS.ConsumableType
 local supply = {
     key = "Supply",
     primary_colour = HEX("AFB2B9"),
@@ -18,6 +19,7 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
 local un_supply = {
     key = "Supply",
     atlas = "supply",
@@ -32,6 +34,7 @@ for _, v in ipairs(undiscovered_sprite_table) do
     SMODS.UndiscoveredSprite(v)
 end
 
+---@type SMODS.Consumable
 local streak = {
     key = "streak",
     name = "The Streak",
@@ -39,6 +42,7 @@ local streak = {
     set = "Spectral",
     atlas = "misc",
     pos = {x = 0, y = 0},
+    attributes = {"modify_card", "seals"},
     config = {
         max_highlighted = 1,
         seals = {
@@ -136,6 +140,7 @@ local streak = {
     end
 }
 
+---@type SMODS.Consumable
 local lamp = {
     key = "lamp",
     name = "The Magic Lamp",
@@ -144,6 +149,7 @@ local lamp = {
     atlas = "esoteric",
     no_collection = not Sagatro.mod_compat.talisman,
     pos = {x = 0, y = 1},
+    attributes = {"joker", "generation"},
     config = {},
     cost = 4,
     hidden = true,
@@ -173,6 +179,7 @@ local lamp = {
     end
 }
 
+---@type SMODS.Consumable
 local omniscience = {
     key = "omniscience",
     name = "The Omniscience",
@@ -180,6 +187,7 @@ local omniscience = {
     set = "Spectral",
     atlas = "misc",
     pos = {x = 1, y = 0},
+    attributes = {"modify_card", "enhancements"},
     config = {mod_conv = 'm_sgt_omniscient', max_highlighted = 1},
     cost = 4,
     hidden = true,
@@ -193,6 +201,7 @@ local omniscience = {
     end
 }
 
+---@type SMODS.Consumable
 local smithing = {
     key = "smithing",
     name = "Smithing",
@@ -200,6 +209,7 @@ local smithing = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 0, y = 0},
+    attributes = {},
     config = {target_level = 2},
     cost = 4,
     can_use = function(self, card)
@@ -234,6 +244,7 @@ local smithing = {
     end,
 }
 
+---@type SMODS.Consumable
 local welding = {
     key = "welding",
     name = "Welding",
@@ -241,6 +252,7 @@ local welding = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 1, y = 0},
+    attributes = {"hand_size"},
     config = {target_level = 3, extra = {hand_size = 2}},
     cost = 4,
     can_use = function(self, card)
@@ -278,6 +290,7 @@ local welding = {
     end,
 }
 
+---@type SMODS.Consumable
 local composite = {
     key = "composite",
     name = "Composite",
@@ -285,6 +298,7 @@ local composite = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 2, y = 0},
+    attributes = {"consumable_slot"},
     config = {target_level = 4, extra = {consumable_slot = 1}},
     cost = 4,
     can_use = function(self, card)
@@ -322,6 +336,7 @@ local composite = {
     end,
 }
 
+---@type SMODS.Consumable
 local nanotech = {
     key = "nanotech",
     name = "Nano-tech",
@@ -329,6 +344,7 @@ local nanotech = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 3, y = 0},
+    attributes = {"joker_slot"},
     config = {target_level = 5, extra = {joker_slot = 1}},
     cost = 4,
     can_use = function(self, card)
@@ -366,6 +382,7 @@ local nanotech = {
     end,
 }
 
+---@type SMODS.Consumable
 local small_canned_fish = {
     key = "small_canned_fish",
     name = "Small Canned Fish",
@@ -373,10 +390,11 @@ local small_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 0, y = 1},
+    attributes = {},
     config = {amount = 2},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -398,6 +416,7 @@ local small_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local medium_canned_fish = {
     key = "medium_canned_fish",
     name = "Medium Canned Fish",
@@ -405,10 +424,11 @@ local medium_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 1, y = 1},
+    attributes = {},
     config = {amount = 5},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -433,6 +453,7 @@ local medium_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local large_canned_fish = {
     key = "large_canned_fish",
     name = "Large Canned Fish",
@@ -440,10 +461,11 @@ local large_canned_fish = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 2, y = 1},
+    attributes = {},
     config = {amount = 10},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     use = function(self, card, area, copier)
         local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -468,6 +490,7 @@ local large_canned_fish = {
     end,
 }
 
+---@type SMODS.Consumable
 local fuel_barrel = {
     key = "fuel_barrel",
     name = "Fuel Barrel",
@@ -475,10 +498,11 @@ local fuel_barrel = {
     set = "Supply",
     atlas = "supply",
     pos = {x = 3, y = 1},
+    attributes = {},
     config = {amount = 1.5, uses = 3},
     cost = 4,
     can_use = function(self, card)
-        return next(SMODS.find_card("j_sgt_submarine", true))
+        return not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     keep_on_use = function(self, card)
         return next(SMODS.find_card("j_sgt_submarine", true)) and card.ability.uses > 1
@@ -526,12 +550,14 @@ for _, v in ipairs(consumable_table) do
     SMODS.Consumable(v)
 end
 
+---@type SMODS.Enhancement
 local omniscient = {
     key = "omniscient",
     name = "Omniscient Card",
     effect = "Omniscient",
     atlas = "misc",
     pos = {x = 4, y = 4},
+    attributes = {"chips", "mult", "xmult", "economy", "chance", "destroy_card", "suit"},
     config = {
         bonus = 80,
         mult = 24,
@@ -564,6 +590,7 @@ local omniscient = {
     end,
 }
 
+---@type SMODS.Enhancement
 local mirror = {
     key = "mirror",
     name = "Mirror Card",
@@ -571,10 +598,10 @@ local mirror = {
     atlas = "misc",
     artist_credits = {"huythekiller"},
     pos = {x = 4, y = 2},
+    attributes = {"xmult"},
     config = {
         x_mult = 1.5,
     },
-    no_collection = true, -- Current no plan on letting it appear outside Pocket Mirror
     eternal_compat = true, -- for eternal check
     replace_base_card = true,
     override_base_rank = true,
@@ -594,10 +621,17 @@ local mirror = {
         return false
     end,
     loc_vars = function(self, info_queue, card)
-        return {vars = {card.ability.x_mult}}
+        local ret = {vars = {card.ability.x_mult}}
+        if card.area and card.area.config.collection then
+            ret.main_end = {}
+            localize{type = "other", key = "sgt_storyline_exclusive", nodes = ret.main_end, vars = {localize("ph_pmirror")}}
+            ret.main_end = ret.main_end[1]
+        end
+        return ret
     end,
 }
 
+---@type SMODS.Enhancement
 local door = {
     key = "pm_door",
     name = "Mystery Door",
@@ -648,6 +682,7 @@ for _, v in ipairs(enhancement_table) do
     SMODS.Enhancement(v)
 end
 
+---@type SMODS.Sticker
 local protected = {
     key = "sgt_protected",
     name = "Protected",
@@ -667,6 +702,7 @@ local protected = {
     end,
 }
 
+---@type SMODS.Sticker
 local edible = {
     key = "sgt_edible",
     name = "Edible",
@@ -684,6 +720,7 @@ local edible = {
     end,
 }
 
+---@type SMODS.Sticker
 local inedible = {
     key = "sgt_inedible",
     name = "Inedible",
@@ -701,6 +738,7 @@ local inedible = {
     end,
 }
 
+---@type SMODS.Sticker
 local not_food = {
     key = "sgt_not_food",
     name = "Not Food",
@@ -718,6 +756,7 @@ local not_food = {
     end,
 }
 
+---@type SMODS.Sticker
 local current_depth = {
     key = "sgt_current_depth",
     name = "Current Depth",
@@ -735,6 +774,7 @@ local current_depth = {
     end,
 }
 
+---@type SMODS.Sticker
 local off_depth = {
     key = "sgt_off_depth",
     name = "Off Depth",
@@ -784,6 +824,7 @@ local off_depth = {
     end,
 }
 
+---@type SMODS.Sticker
 local imminent_doom = {
     key = "sgt_imminent_doom",
     name = "Imminent Doom",
@@ -814,6 +855,7 @@ local imminent_doom = {
     end,
 }
 
+---@type SMODS.Sticker
 local easter_egg = {
     key = "sgt_easter_egg",
     name = "Easter Egg",
@@ -827,6 +869,7 @@ local easter_egg = {
     should_apply = false,
 }
 
+---@type SMODS.Sticker
 local mirrored = {
     key = "sgt_mirrored",
     name = "Mirrored",
@@ -844,6 +887,7 @@ local mirrored = {
     end,
 }
 
+---@type SMODS.Sticker
 local butterfly = {
     key = "sgt_butterfly",
     name = "Butterfly",
@@ -878,6 +922,7 @@ for _, v in ipairs(sticker_table) do
     SMODS.Sticker(v)
 end
 
+---@type SMODS.Center
 local alphalice = {
     key = "alphalice",
     name = "Alphalice",

@@ -161,3 +161,59 @@ Sagatro.Storyline{
         return ret
     end,
 }
+
+Sagatro.Storyline{
+    key = "one_more_die",
+    atlas = "storylines",
+    pos = { x = 0, y = 1 },
+    starting_jokers = { "j_sgt_die" },
+    joker_list = {
+        "j_sgt_die"         , "j_sgt_dice_roller"    , "j_sgt_normal_ace"      , "j_sgt_normal_deuce" , "j_sgt_normal_trey"    ,
+        "j_sgt_normal_cater", "j_sgt_normal_five"    , "j_sgt_normal_sice"     , "j_sgt_whimsical_ace", "j_sgt_addictive_deuce",
+        "j_sgt_manic_trey"  , "j_sgt_psychotic_cater", "j_sgt_nightmarish_five", "j_sgt_chaotic_sice" , "j_sgt_resolute_ace"   ,
+
+        "j_sgt_sober_deuce", "j_sgt_serene_trey", "j_sgt_lucid_cater", "j_sgt_enlightened_five", "j_sgt_transcendent_sice",
+        "j_sgt_the_mouth"  , "j_sgt_the_eyes"   , "j_sgt_the_nose"   , "j_sgt_the_lips"        , "j_sgt_the_teeth"        ,
+        "j_sgt_the_tongue" , "j_sgt_the_ears"   , "j_sgt_up_arrow"   , "j_sgt_middle_point"    , "j_sgt_down_arrow"       ,
+
+        "j_sgt_normal_seven", "j_sgt_normal_eight"  , "j_sgt_do_note"      , "j_sgt_re_note"      , "j_sgt_mi_note"       ,
+        "j_sgt_fa_note"     , "j_sgt_sol_note"      , "j_sgt_la_note"      , "j_sgt_si_note"      , "j_sgt_doom_button"   ,
+        "j_sgt_one_up"      , "j_sgt_the_strawberry", "j_sgt_the_blueberry", "j_sgt_the_cranberry", "j_sgt_the_blackberry",
+
+        "j_sgt_the_gooseberry", "j_sgt_the_cloudberry"   , "j_sgt_the_mythicalberry"  , "j_sgt_the_gun", "j_sgt_cracked_gunhole",
+        "j_sgt_bloody_gunhole", "j_sgt_festering_gunhole", "j_sgt_acid_reflux_gunhole",  --[[joker                joker
+                joker                    joker                        joker                  joker                joker]]
+
+        --[[  joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker]]
+
+        --[[  joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker]]
+
+        --[[  joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker
+              joker                   joker                   joker                   joker                    joker]]
+
+        --[[  joker                   joker                   joker                   joker                  joker
+              joker                   joker                   joker]]         "j_sgt_single_star",     "j_sgt_binary_star",
+        "j_sgt_trinary_star", "j_sgt_quadruple_star", "j_sgt_quintuple_star", "j_sgt_sextuple_star",   "j_sgt_the_infinity",
+    },
+    check_for_unlock = function(self, args)
+        if args.type == "win_story_mode" and args.storylines[1] == "one_more_die" then
+            return true
+        end
+    end,
+    loc_vars = function(self, info_queue, card)
+        local ret = {}
+        if card.area and card.area.config.collection then
+            ret.key = self.key.."_collection"
+        elseif not Sagatro.config.DisableOtherJokers then
+            ret.main_end = {}
+            localize{type = "other", key = "sgt_story_mode_off", nodes = ret.main_end, vars = {}}
+            ret.main_end = ret.main_end[1]
+        end
+        return ret
+    end,
+}

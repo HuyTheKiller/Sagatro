@@ -10,6 +10,8 @@ Sagatro.load_table = {
     tags = true,
     misc = true,
     enchantments = true,
+    dice_n_pips = true,
+    curses = true,
     wishes = true,
     boosters = true,
     deckskin = true,
@@ -30,6 +32,8 @@ Sagatro.load_order = {
     "tags",
     "misc",
     "enchantments",
+    "dice_n_pips",
+    "curses",
     "wishes",
     "boosters",
     "deckskin",
@@ -88,6 +92,7 @@ Sagatro.ankh_exclusion_list = {
     "j_sgt_enjel",
     "j_sgt_platinum",
     "j_sgt_ozzy",
+    "j_sgt_dice_roller",
 }
 
 Sagatro.optional_features = {

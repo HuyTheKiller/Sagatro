@@ -1,3 +1,4 @@
+---@type SMODS.Consumable
 local fertility = {
     key = "fertility",
     name = "Fertility",
@@ -6,6 +7,7 @@ local fertility = {
     atlas = "wish",
     discovered = true,
     pos = {x = 1, y = 0},
+    attributes = {"hands", "discard", "hand_size", "consumable_slot", "joker_slot"},
     config = {universal = 1},
     cost = 16,
     hidden = true,
@@ -58,6 +60,7 @@ local fertility = {
     end,
 }
 
+---@type SMODS.Consumable
 local prosperity = {
     key = "prosperity",
     name = "Prosperity",
@@ -66,6 +69,7 @@ local prosperity = {
     atlas = "wish",
     discovered = true,
     pos = {x = 0, y = 0},
+    attributes = {"economy"},
     config = {money = 500},
     cost = 16,
     hidden = true,
@@ -110,6 +114,7 @@ local prosperity = {
     end,
 }
 
+---@type SMODS.Consumable
 local love = {
     key = "love",
     name = "Love",
@@ -118,6 +123,7 @@ local love = {
     atlas = "wish",
     discovered = true,
     pos = {x = 2, y = 0},
+    attributes = {"retrigger", "joker"},
     config = {retriggers = 2},
     cost = 16,
     hidden = true,
@@ -165,6 +171,7 @@ local love = {
     end,
 }
 
+---@type SMODS.Consumable
 local peace = {
     key = "peace",
     name = "Peace",
@@ -173,6 +180,7 @@ local peace = {
     atlas = "wish",
     discovered = true,
     pos = {x = 3, y = 0},
+    attributes = {"boss_blind"},
     config = {},
     cost = 16,
     hidden = true,
@@ -219,6 +227,7 @@ local peace = {
     end,
 }
 
+---@type SMODS.Consumable
 local ease = {
     key = "ease",
     name = "Ease",
@@ -227,6 +236,7 @@ local ease = {
     atlas = "wish",
     discovered = true,
     pos = {x = 4, y = 0},
+    attributes = {"chips", "xmult"},
     config = {chips = 1000, xmult = 10},
     cost = 16,
     hidden = true,
@@ -288,6 +298,7 @@ local ease = {
     end,
 }
 
+---@type SMODS.Consumable
 local asetheticism = {
     key = "aestheticism",
     name = "Aestheticism",
@@ -296,6 +307,7 @@ local asetheticism = {
     atlas = "wish",
     discovered = true,
     pos = {x = 5, y = 0},
+    attributes = {"editions", "modify_card"},
     config = {},
     cost = 16,
     hidden = true,
@@ -356,6 +368,7 @@ local asetheticism = {
     end,
 }
 
+---@type SMODS.Consumable
 local freedom = {
     key = "freedom",
     name = "Freedom",
@@ -364,6 +377,7 @@ local freedom = {
     atlas = "wish",
     discovered = true,
     pos = {x = 6, y = 0},
+    attributes = {"emult"},
     config = {emult = 3},
     cost = 16,
     no_collection = true,
@@ -412,6 +426,7 @@ local freedom = {
     end,
 }
 
+---@type SMODS.ConsumableType
 local wish = {
     key = "Wish",
     no_collection = not Sagatro.mod_compat.talisman,

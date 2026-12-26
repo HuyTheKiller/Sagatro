@@ -228,6 +228,13 @@ return {
                     "times poker hand has been played",
                 },
             },
+            bl_sgt_golden_die = {
+                name = "Golden Die",
+                text = {
+                    "X#1# Blind size when a Die",
+                    "or a played card triggers",
+                },
+            },
         },
         Tag = {
             tag_sgt_progress_pie = {
@@ -548,6 +555,84 @@ return {
                     "existing one at random",
                 },
             },
+            sgt_undefined = {
+                name = "Indeterminate",
+                text = {
+                    "Unknown rank and suit",
+                    "{C:blue}Play{} this card to reveal",
+                },
+            },
+            sgt_automatic_roll = { -- Used to be automatic, but was scrapped, the key remains tho
+                name = "Rolling Die",
+                text = {
+                    "You may {C:attention}roll{} this die",
+                    "to get a random pip",
+                    "The first roll in",
+                    "each {C:attention}shop{} is {C:green}free{}",
+                    "{C:attention}Right-click{} to view",
+                    "all pips on this die",
+                },
+            },
+            sgt_mending_pips = {
+                name = "Applying Pips",
+                text = {
+                    "Press {C:attention}APPLY{} on this card",
+                    "to apply the pip to",
+                    "its {C:attention}respective{} index",
+                    "on the {C:attention}leftmost{} die",
+                },
+            },
+            sgt_mending_pips_any = {
+                name = "Applying Pips",
+                text = {
+                    "Press {C:attention}APPLY{} on this card",
+                    "to apply the pip to",
+                    "{C:attention}any{} pip index on",
+                    "the {C:attention}leftmost{} die",
+                },
+            },
+            sgt_sanity_meter = {
+                name = "Sanity Meter",
+                text = {
+                    "{C:green}#1# in #2#{} chance for each card",
+                    "rolled by {C:attention}Dice Machine{} to become",
+                    "{C:dark_edition}Detrimental{} and {C:red}-1{} Sanity",
+                    "{C:dark_edition}Detrimental{} is removed on rerolling",
+                    "If Sanity reaches 0, {C:red}-1{} hand",
+                    "then reset Sanity",
+                },
+            },
+            sgt_gun_holes = {
+                name = "Gun Holes",
+                text = {
+                    "Pips with powerful effects",
+                    "involving {C:attention}face{} cards",
+                    "{C:green}Chance{} to debuff die containing",
+                    "it at end of round",
+                },
+            },
+            sgt_eternal_pip = {
+                name = "Eternal",
+                text = {
+                    "While on a {C:green}die{}, this pip",
+                    "cannot be {C:attention}replaced{} by a",
+                    "non-curse effect outside",
+                },
+            },
+            sgt_rolls_this_ante = {
+                name = "n",
+                text = {
+                    "{C:inactive}Rolls this Ante: {C:attention}#1#",
+                },
+            },
+            sgt_pinned_left_die = {
+                name = "Pinned",
+                text = {
+                    "This {C:green}die{} stays",
+                    "pinned to the",
+                    "{C:attention}leftmost{} position",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Not Discovered",
                 text = {
@@ -582,6 +667,23 @@ return {
                     "card in an unseeded",
                     "{C:sgt_sagadition}story mode{} run to",
                     "learn what it does",
+                },
+            },
+            undiscovered_sgt_enchantment = {
+                name = "Not Discovered",
+                text = {
+                    "Purchase or use",
+                    "this card in an",
+                    "unseeded run to",
+                    "learn what it does",
+                },
+            },
+            undiscovered_sgt_curse = {
+                name = "Not Discovered",
+                text = {
+                    "Obtain this curse in an",
+                    "unseeded {C:sgt_sagadition}story mode{} run",
+                    "to learn what it does",
                 },
             },
             p_sgt_divinatio_normal = {
@@ -1015,6 +1117,12 @@ return {
                     "to learn what it does",
                 },
             },
+            sgt_storyline_exclusive = {
+                name = "n",
+                text = {
+                    "{C:sgt_sagadition}#1#{} exclusive item"
+                },
+            },
         },
         Voucher = {
             v_sgt_oculus_divina = {
@@ -1079,6 +1187,24 @@ return {
                     "purchased from the shop",
                     "Increase {C:sgt_enchantment}Enchantment{} slot",
                     "to {C:attention}#1#",
+                },
+            },
+            v_sgt_dice_rule = {
+                name = "Dice Rule",
+                text = {
+                    "{C:green}Dice{} can be purchased",
+                    "from the shop {C:attention}once{} per Ante",
+                    "{C:attention}Die pips{} can be purchased",
+                    "from the shop",
+                },
+            },
+            v_sgt_dice_mastery = {
+                name = "Dice Mastery",
+                text = {
+                    "{C:attention}Die pips{} can be applied",
+                    "to any indices on a die",
+                    "{C:green}Dice{} with non-default pips",
+                    "may appear in the shop",
                 },
             },
         },
@@ -2648,7 +2774,8 @@ return {
                 text = {
                     "{C:attention}Retrigger{} all played",
                     "and held in hand",
-                    "{C:attention}10{}, {C:attention}#1#{} or {C:attention}#2#",
+                    "{C:attention}10{}, {C:attention}#1#{}, {C:attention}#2#{},",
+                    "{C:attention}#3#{}, or {C:attention}#4#",
                 },
             },
             j_sgt_chimaera = {
@@ -3342,6 +3469,616 @@ return {
                     "in the shop",
                 },
             },
+            j_sgt_die = {
+                name = "Die",
+                text = {
+                    "{C:green}#1# in #2#{} chance for each drawn",
+                    "card to become {C:default}Indeterminate{}",
+                    "{C:mult}+#3#{} Mult if played",
+                    "hand contains an",
+                    "{C:default}Indeterminate{} card",
+                },
+            },
+            j_sgt_dice_roller = {
+                name = "Dice Machine",
+                text = {
+                    "{C:attention}Discarded{} cards",
+                    "become {C:default}Indeterminate{}",
+                    "You may {C:attention}reveal{} selected",
+                    "{C:default}Indeterminate{} cards immediately",
+                    "via a {C:attention}button{} on this joker",
+                    "{s:0.8,C:inactive}Different effect in story mode!",
+                },
+            },
+            j_sgt_dice_roller_storymode = {
+                name = "Dice Machine",
+                text = {
+                    "At end of Ante, all playing cards become {C:default}Indeterminate{}",
+                    "{C:default}Indeterminate{} cards are {C:attention}returned{} to deck after scoring",
+                    "You may {C:attention}reroll{} the rank and suit of selected",
+                    "cards immediately via a {C:attention}button{} on this joker",
+                    "Sanity: {V:1}#1#{}/#2#",
+                },
+            },
+            j_sgt_normal_ace = {
+                name = "Normal Ace",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains {C:attention}#2#{}",
+                    "{C:default}Indeterminate{} card",
+                },
+            },
+            j_sgt_normal_deuce = {
+                name = "Normal Deuce",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains {C:attention}#2#{}",
+                    "{C:default}Indeterminate{} cards",
+                },
+            },
+            j_sgt_normal_trey = {
+                name = "Normal Trey",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains {C:attention}#2#{}",
+                    "{C:default}Indeterminate{} cards",
+                },
+            },
+            j_sgt_normal_cater = {
+                name = "Normal Cater",
+                text = {
+                    "{C:mult}+#1#{} Mult if played hand",
+                    "contains {C:attention}#2# {C:default}Indeterminate{}",
+                    "cards and {C:attention}#3#{} rolled cards",
+                },
+            },
+            j_sgt_normal_five = {
+                name = "Normal Five",
+                text = {
+                    "{C:mult}+#1#{} Mult if played hand",
+                    "contains {C:attention}#2# {C:default}Indeterminate{}",
+                    "card and {C:attention}#3#{} rolled cards",
+                },
+            },
+            j_sgt_normal_sice = {
+                name = "Normal Sice",
+                text = {
+                    "{X:mult,C:white}X#1#{} Mult if played",
+                    "hand contains {C:attention}#2#{}",
+                    "rolled cards",
+                },
+            },
+            j_sgt_whimsical_ace = {
+                name = "Whimsical Ace",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult every {C:attention}#3# {C:inactive}[#4#]",
+                    "time an {C:default}Indeterminate{} card",
+                    "is rolled",
+                },
+            },
+            j_sgt_whimsical_ace_storymode = {
+                name = "Whimsical Ace",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult when",
+                    "exactly {C:attention}#3#{} card is rolled",
+                    "Resets if a roll",
+                    "hits {C:dark_edition}Detrimental{}",
+                },
+            },
+            j_sgt_addictive_deuce = {
+                name = "Addictive Deuce",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult every {C:attention}#3# {C:inactive}[#4#]",
+                    "times an {C:default}Indeterminate{} card",
+                    "is rolled",
+                },
+            },
+            j_sgt_addictive_deuce_storymode = {
+                name = "Addictive Deuce",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult when",
+                    "exactly {C:attention}#3#{} cards are rolled",
+                    "Resets if a roll",
+                    "hits {C:dark_edition}Detrimental{}",
+                },
+            },
+            j_sgt_manic_trey = {
+                name = "Manic Trey",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult every {C:attention}#3# {C:inactive}[#4#]",
+                    "times an {C:default}Indeterminate{} card",
+                    "is rolled",
+                },
+            },
+            j_sgt_manic_trey_storymode = {
+                name = "Manic Trey",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "Gain {C:mult}+#2#{} Mult when",
+                    "exactly {C:attention}#3#{} cards are rolled",
+                    "Resets if a roll",
+                    "hits {C:dark_edition}Detrimental{}",
+                },
+            },
+            j_sgt_psychotic_cater = {
+                name = "Psychotic Cater",
+                text = {
+                    "{X:mult,C:white}X#1#{} Mult for each",
+                    "{C:default}Indeterminate{} card played",
+                    "{C:inactive}(Max of {X:mult,C:white}X#2#{C:inactive})",
+                },
+            },
+            j_sgt_nightmarish_five = {
+                name = "Nightmarish Five",
+                text = {
+                    "{X:mult,C:white}X#1#{} Mult for each",
+                    "card played if {C:blue}hands",
+                    "and {C:red}discards{} sums up to {C:attention}#3#{}",
+                },
+            },
+            j_sgt_nightmarish_five_storymode = {
+                name = "Nightmarish Five",
+                text = {
+                    "{X:mult,C:white}X#1#{} Mult for each",
+                    "card played if there is",
+                    "only {C:attention}#2#{} Sanity left",
+                },
+            },
+            j_sgt_chaotic_sice = {
+                name = "Chaotic Sice",
+                text = {
+                    "{X:mult,C:white}X#2#{} Mult for each",
+                    "{C:attention}modified{} card played",
+                },
+            },
+            j_sgt_chaotic_sice_storymode = {
+                name = "Chaotic Sice",
+                text = {
+                    "{X:mult,C:white}X#1#{} Mult for each",
+                    "{C:dark_edition}Detrimental{} card played",
+                },
+            },
+            j_sgt_resolute_ace = {
+                name = "Resolute Ace",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains exactly",
+                    "{C:attention}#2#{} scoring card",
+                },
+            },
+            j_sgt_sober_deuce = {
+                name = "Sober Deuce",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains exactly",
+                    "{C:attention}#2#{} scoring cards",
+                },
+            },
+            j_sgt_serene_trey = {
+                name = "Serene Trey",
+                text = {
+                    "{C:chips}+#1#{} Chips if played",
+                    "hand contains exactly",
+                    "{C:attention}#2#{} scoring cards",
+                },
+            },
+            j_sgt_lucid_cater = {
+                name = "Lucid Cater",
+                text = {
+                    "At end of round, {C:attention}#1#{} random",
+                    "cards in hand permanently",
+                    "gain {X:chips,C:white}X#2#{} Chips",
+                },
+            },
+            j_sgt_enlightened_five = {
+                name = "Enlightened Five",
+                text = {
+                    "Retrigger each",
+                    "played {C:attention}5 #1#{} times",
+                },
+            },
+            j_sgt_transcendent_sice = {
+                name = "Transcendent Sice",
+                text = {
+                    "{C:green}#1# in #2#{} chance to create",
+                    "a {C:tarot}Tarot{} card when a",
+                    "playing card is {C:attention}rolled",
+                    "into {C:attention}6{C:inactive} (Must have room)",
+                },
+            },
+            j_sgt_the_mouth = {
+                name = "The Mouth",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "If {C:attention}first hand{} of round",
+                    "has only {C:attention}1{} card, destroy",
+                    "it and earn {C:money}$#1#{}",
+                },
+            },
+            j_sgt_the_eyes = {
+                name = "The Eyes",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "If {C:attention}first hand{} of round has",
+                    "only {C:attention}1{} card, {C:green}#1# in #2#{} chance",
+                    "to set all {C:default}Indeterminate{}",
+                    "cards into its {C:attention}rank{} and {C:attention}suit",
+                },
+            },
+            j_sgt_the_nose = {
+                name = "The Nose",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{C:dark_edition}Detrimental{} no longer",
+                    "modifies Blind size",
+                },
+            },
+            j_sgt_the_nose_storymode = {
+                name = "The Nose",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{C:attention}Halves{} the {C:green}chance{} of",
+                    "a playing card rolled",
+                    "by {C:attention}Dice Machine{} to",
+                    "become {C:dark_edition}Detrimental{}",
+                },
+            },
+            j_sgt_the_lips = {
+                name = "The Lips",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "Gain {X:mult,C:white}X#2#{} Mult every time",
+                    "{C:attention}#3#{} is used",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_the_teeth = {
+                name = "The Teeth",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "{C:green}#1# in #2#{} chance for",
+                    "each {C:attention}bulk-roll{} attempt to",
+                    "result in the same {C:attention}rank{}",
+                },
+            },
+            j_sgt_the_tongue = {
+                name = "The Tongue",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{C:green}#1# in #2#{} chance for",
+                    "each {C:attention}bulk-roll{} attempt to",
+                    "result in the same {C:attention}suit{}",
+                },
+            },
+            j_sgt_the_ears = {
+                name = "The Ears",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "Retrigger all played",
+                    "{C:attention}face{} cards {C:attention}#1#{} times",
+                    "if scoring hand contains",
+                    "{C:attention}2{} or more {C:attention}face{} cards",
+                },
+            },
+            j_sgt_up_arrow = {
+                name = "Up Arrow",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Limit the random {C:attention}rank",
+                    "options of rolled cards",
+                    "to {C:attention}Ace{}, {C:attention}King{}, {C:attention}Queen{} and {C:attention}Jack",
+                },
+            },
+            j_sgt_middle_point = {
+                name = "Middle Point",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Limit the random {C:attention}rank",
+                    "options of rolled cards",
+                    "to {C:attention}10{}, {C:attention}9{}, {C:attention}8{}, {C:attention}7{} and {C:attention}6",
+                },
+            },
+            j_sgt_down_arrow = {
+                name = "Down Arrow",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Limit the random {C:attention}rank",
+                    "options of rolled cards",
+                    "to {C:attention}5{}, {C:attention}4{}, {C:attention}3{} and {C:attention}2",
+                },
+            },
+            j_sgt_normal_seven = {
+                name = "Normal Seven?",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "If played hand contains",
+                    "a {C:attention}7{}, convert a random",
+                    "card in hand into {C:attention}7",
+                },
+            },
+            j_sgt_normal_eight = {
+                name = "Normal Eight?",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "When a playing card",
+                    "is {C:attention}rolled{} into {C:attention}8{}, apply",
+                    "{C:dark_edition}Detrimental{} to it and",
+                    "create a {C:spectral}Spectral{} card",
+                    "{C:inactive}(Must have room)",
+                },
+            },
+            j_sgt_do_note = {
+                name = "Do",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{C:mult}+#1#{} Mult if played",
+                    "hand contains exactly",
+                    "{C:attention}1{} scoring card",
+                },
+            },
+            j_sgt_re_note = {
+                name = "Re",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "Earn {C:money}$#1#{} if scoring",
+                    "hand contains exactly",
+                    "{C:attention}2 {C:default}Indeterminate{} cards",
+                },
+            },
+            j_sgt_mi_note = {
+                name = "Mi",
+                text = {
+                    "{B:1,C:white}Special Trey{}",
+                    "Each played {C:attention}3{} gives",
+                    "{X:mult,C:white}X#1#{} Mult when scored",
+                },
+            },
+            j_sgt_fa_note = {
+                name = "Fa",
+                text = {
+                    "{B:1,C:white}Special Cater{}",
+                    "{X:mult,C:white}X#1#{} Mult if scoring",
+                    "hand contains exactly",
+                    "{C:attention}4 numbered{} cards",
+                },
+            },
+            j_sgt_sol_note = {
+                name = "Sol",
+                text = {
+                    "{B:1,C:white}Special Five{}",
+                    "{X:chips,C:white}X#1#{} Chips if played",
+                    "hand contains exactly",
+                    "{C:attention}5 face{} cards",
+                },
+            },
+            j_sgt_la_note = {
+                name = "La",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "Each played {C:attention}6{} has",
+                    "{C:green}#1# in #2#{} chance to create",
+                    "a {C:spectral}Spectral{} card when scored",
+                    "{C:inactive}(Must have room)",
+                },
+            },
+            j_sgt_si_note = {
+                name = "Si",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "Played hand gives {X:mult,C:white}X1{} Mult",
+                    "plus an additional {X:mult,C:white}X#1#{} Mult",
+                    "each time the poker hand",
+                    "is played this run",
+                },
+            },
+            j_sgt_doom_button = {
+                name = "Doom Button",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{X:mult,C:white}X#1#{} Mult",
+                    "{S:1.1,C:red,E:2}self destructs{}",
+                },
+            },
+            j_sgt_one_up = {
+                name = "1 Up!",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Prevents Death, then",
+                    "transforms into {C:attention}#1#{}",
+                },
+            },
+            j_sgt_the_strawberry = {
+                name = "The Strawberry",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "{C:mult}+#1#{} Mult",
+                    "{C:green}#2# in #3#{} chance to transform",
+                    "into {C:attention}#4#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_blueberry = {
+                name = "The Blueberry",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "{C:chips}+#1#{} Chips",
+                    "{C:green}#2# in #3#{} chance to transform",
+                    "into {C:attention}#4#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_cranberry = {
+                name = "The Cranberry",
+                text = {
+                    "{B:1,C:white}Special Trey{}",
+                    "{X:mult,C:white}X#1#{} Mult",
+                    "{C:green}#2# in #3#{} chance to transform",
+                    "into {C:attention}#4#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_blackberry = {
+                name = "The Blackberry",
+                text = {
+                    "{B:1,C:white}Special Cater{}",
+                    "{C:attention}Retrigger{} all held in hand",
+                    "{C:attention}metallic enhancements",
+                    "{C:green}#1# in #2#{} chance to transform",
+                    "into {C:attention}#3#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_gooseberry = {
+                name = "The Gooseberry",
+                text = {
+                    "{B:1,C:white}Special Five{}",
+                    "Earn {C:money}$#1#{} every hand played",
+                    "{C:green}#2# in #3#{} chance to transform",
+                    "into {C:attention}#4#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_cloudberry = {
+                name = "The Cloudberry",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "When {C:attention}Blind{} is selected, create a",
+                    "random {C:tarot}Tarot{} card {C:inactive}(Must have room)",
+                    "{C:green}#1# in #2#{} chance to transform",
+                    "into {C:attention}#3#{} at",
+                    "round evaluation",
+                },
+            },
+            j_sgt_the_mythicalberry = {
+                name = "The Mythicalberry",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "{X:mult,C:white}X#1#{} Mult whenever",
+                    "another {C:green}Die{} triggers",
+                },
+            },
+            j_sgt_the_gun = {
+                name = "The Gun",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "When {C:attention}Blind{} is selected, {C:attention}shoot{} the",
+                    "leftmost {C:green}Die{} and replace its current",
+                    "pip with a random Eternal {C:attention}Gun Hole",
+                    "{C:attention}Destroy{} it instead if it",
+                    "already has a {C:attention}Gun Hole",
+                },
+            },
+            j_sgt_cracked_gunhole = {
+                name = "Cracked Gun Hole",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Retrigger all played",
+                    "{C:attention}face{} cards {C:attention}#1#{} times",
+                    "{C:green}#2# in #3#{} chance to",
+                    "become {C:attention}debuffed{} at",
+                    "end of round",
+                },
+            },
+            j_sgt_bloody_gunhole = {
+                name = "Bloody Gun Hole",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Each played {C:attention}face{} card",
+                    "gives {X:mult,C:white}X#1#{} Mult when scored",
+                    "{C:green}#2# in #3#{} chance to",
+                    "become {C:attention}debuffed{} at",
+                    "end of round",
+                },
+            },
+            j_sgt_festering_gunhole = {
+                name = "Festering Gun Hole",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Each played {C:attention}face{} card",
+                    "gives {C:money}$#1#{} when scored",
+                    "{C:green}#2# in #3#{} chance to",
+                    "become {C:attention}debuffed{} at",
+                    "end of round",
+                },
+            },
+            j_sgt_acid_reflux_gunhole = {
+                name = "Acid Reflux Gun Hole",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Played {C:attention}face{} cards get",
+                    "a random {C:attention}enhancement",
+                    "{C:green}#1# in #2#{} chance to",
+                    "become {C:attention}debuffed{} at",
+                    "end of round",
+                },
+            },
+            j_sgt_single_star = {
+                name = "Single Star",
+                text = {
+                    "{B:1,C:white}Special Ace{}",
+                    "Give {X:mult,C:white}XMult{} equal to",
+                    "current level of {C:attention}#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_binary_star = {
+                name = "Binary Star",
+                text = {
+                    "{B:1,C:white}Special Deuce{}",
+                    "Give {X:mult,C:white}XMult{} equal to",
+                    "current level of {C:attention}#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_trinary_star = {
+                name = "Trinary Star",
+                text = {
+                    "{B:1,C:white}Special Trey{}",
+                    "Give {X:mult,C:white}XMult{} equal to",
+                    "current level of {C:attention}#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_quadruple_star = {
+                name = "Quadruple Star",
+                text = {
+                    "{B:1,C:white}Special Cater{}",
+                    "Give {X:mult,C:white}XMult{} equal to",
+                    "current level of {C:attention}#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_quintuple_star = {
+                name = "Quintuple Star",
+                text = {
+                    "{B:1,C:white}Special Five{}",
+                    "Give {X:mult,C:white}XMult{} equal to",
+                    "current level of {C:attention}#2#",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_sextuple_star = {
+                name = "Sextuple Star",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "Give {X:mult,C:white}XMult{} equal to the amount",
+                    "of poker hand {C:attention}level-ups{} since",
+                    "{C:attention}applying{} this pip",
+                    "{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)",
+                },
+            },
+            j_sgt_the_infinity = {
+                name = "The Infinity",
+                text = {
+                    "{C:green}Dice{} now cost",
+                    "{C:money}$0{} to roll",
+                },
+            },
             j_sgt_shub = {
                 name = "Shub-Niggurath",
                 text = {
@@ -3493,6 +4230,11 @@ return {
                 },
             },
         },
+        Default = {
+            c_base = {
+                text = {},
+            },
+        },
         Enhanced = {
             m_sgt_omniscient = {
                 name = "Omniscient Card",
@@ -3556,8 +4298,10 @@ return {
             m_sgt_platinum = {
                 name = "Platinum Card",
                 text = {
-                    "Earn {C:money}$#1#",
-                    "when {C:attention}discarded",
+                    "Earn {C:money}$#1#{} when",
+                    "{C:attention}discarded{} or",
+                    "held in hand at",
+                    "end of round",
                 },
             },
             m_sgt_ancient_lucky = {
@@ -3605,6 +4349,22 @@ return {
                 text = {
                     "HEY! What are you doing here?",
                     "This door isn't initialized properly.",
+                },
+            },
+        },
+        Edition = {
+            e_sgt_detrimental = {
+                name = "Detrimental",
+                text = {
+                    "{X:blindsize,C:white}X#1#{} Blind size",
+                },
+            },
+            e_sgt_detrimental_neutralized = {
+                name = "Detrimental",
+                text = {
+                    "{X:inactive,C:white}X#1#{C:inactive} Blind size",
+                    "Effect neutralized",
+                    "by {C:attention}The Nose",
                 },
             },
         },
@@ -3704,6 +4464,25 @@ return {
             },
             strl_sgt_pocket_mirror_collection = {
                 name = "Pocket Mirror",
+                text = {
+                    "View jokers from",
+                    "this {C:sgt_sagadition}storyline",
+                },
+            },
+            strl_sgt_one_more_die = {
+                name = "One More Die",
+                text = {
+                    "Begin this {C:sgt_sagadition}storyline",
+                    "instantly when run starts",
+                },
+                unlock = {
+                    "Win a run with",
+                    "the following storyline:",
+                    "{C:sgt_sagadition}One More Die{}",
+                },
+            },
+            strl_sgt_one_more_die_collection = {
+                name = "One More Die",
                 text = {
                     "View jokers from",
                     "this {C:sgt_sagadition}storyline",
@@ -4254,6 +5033,150 @@ return {
                 },
             },
         },
+        sgt_Die = {
+            die_sgt_default = {
+                name = "Default Die",
+                text = {
+                    "No special abilities",
+                    "Holds {C:attention}6{} faces of {C:attention}default{} pips",
+                },
+            },
+            die_sgt_default_mastery = {
+                name = "Default Die",
+                text = {
+                    "No special abilities",
+                    "Holds {C:attention}6{} faces of {C:attention}default{} pips",
+                    "Small chance to spawn",
+                    "with {C:attention}non-default{} pips",
+                },
+            },
+        },
+        sgt_Curse = {
+            curse_sgt_fates_toll = {
+                name = "Fate's Toll",
+                text = {
+                    "Lose {C:money}$#1#{} at",
+                    "end of round",
+                },
+            },
+            curse_sgt_overstimulation = {
+                name = "Overstimulation",
+                text = {
+                    "All {C:green}dice{} are automatically",
+                    "{C:attention}rolled{} at end of Ante",
+                },
+            },
+            curse_sgt_utter_exhaustion = {
+                name = "Utter Exhaustion",
+                text = {
+                    "When a {C:green}die{} is rolled,",
+                    "{C:green}#1# in #2#{} chance to apply",
+                    "{C:dark_edition}Detrimental{}",
+                    "{C:dark_edition}Detrimental{} is removed",
+                    "on rerolling",
+                },
+            },
+            curse_sgt_utter_exhaustion_w_sanity = {
+                name = "Utter Exhaustion",
+                text = {
+                    "When a {C:green}die{} is rolled,",
+                    "{C:green}#1# in #2#{} chance to apply",
+                    "{C:dark_edition}Detrimental{} and {C:red}-1{} Sanity",
+                    "{C:dark_edition}Detrimental{} is removed",
+                    "on rerolling",
+                },
+            },
+            curse_sgt_unending_mayhem = {
+                name = "Unending Mayhem",
+                text = {
+                    "When {C:attention}Dice Machine{} is used to",
+                    "roll playing cards, all {C:green}dice",
+                    "are also automatically {C:attention}rolled",
+                },
+            },
+            curse_sgt_phantom_shot = {
+                name = "Phantom Shot",
+                text = {
+                    "At end of Ante, {C:green}#1# in #2#{} chance to {C:attention}shoot",
+                    "a random {C:green}Die{} and replace its current pip",
+                    "with a random Eternal {C:attention}Gun Hole",
+                    "{C:attention}Destroy{} it instead if it",
+                    "already has a {C:attention}Gun Hole",
+                },
+            },
+            curse_sgt_achilles_heel = {
+                name = "Achilles' Heel",
+                text = {
+                    "{C:attention}Debuff{} a random {C:green}die",
+                    "every round",
+                },
+            },
+            curse_sgt_self_destruction = {
+                name = "Self-destruction",
+                text = {
+                    "Each {C:green}die{} may only be {C:attention}manually",
+                    "rolled up to {C:attention}#1#{} times per Ante",
+                    "{C:red,E:2}Self destructs{} if exceeds",
+                },
+            },
+            curse_sgt_greed_incarnate = {
+                name = "Greed Incarnate",
+                text = {
+                    "Increase the roll cost",
+                    "of {C:green}dice{} by {C:money}$#1#{}",
+                },
+            },
+            curse_sgt_dance_with_death = {
+                name = "Dance With Death",
+                text = {
+                    "Played hand must contain",
+                    "a {C:dark_edition}Detrimental{} card",
+                },
+            },
+            curse_sgt_eternal_presence = {
+                name = "Eternal Presence",
+                text = {
+                    "All {C:attention}pips{} in shop",
+                    "become {C:attention}Eternal",
+                },
+            },
+            curse_sgt_oppressive_hierarchy = {
+                name = "Oppressive Hierarchy",
+                text = {
+                    "All {C:green}dice{} in shop",
+                    "become {C:attention}Pinned",
+                },
+            },
+            curse_sgt_gambling_addiction = {
+                name = "Gambling Addiction",
+                text = {
+                    "When a {C:green}die{} is {C:attention}manually{} rolled,",
+                    "automatically {C:attention}roll{} adjacent dice",
+                },
+            },
+            curse_sgt_contagious_disease = {
+                name = "Contagious Disease",
+                text = {
+                    "Played {C:dark_edition}Detrimental{} cards spread",
+                    "its edition to {C:attention}adjacent{} cards",
+                },
+            },
+            curse_sgt_the_cowardice = {
+                name = "The Cowardice",
+                text = {
+                    "If a {C:dark_edition}Detrimental{} card isn't played,",
+                    "discarded or rolled into this hand,",
+                    "{C:attention}debuff{} all played cards next hand",
+                },
+            },
+            curse_sgt_slums_trash = {
+                name = "Slum's Trash",
+                text = {
+                    "{C:attention}Halves{} the buy cost of all dice",
+                    "Set all dice's sell cost to {C:money}$0",
+                },
+            },
+        },
         ["Saga Tooltip"] = {
             fusion_hint = {
                 text = {
@@ -4289,6 +5212,12 @@ return {
                 text = {
                     "Complete tasks on each",
                     "storyline joker to progress.",
+                },
+            },
+            one_more_die_mech = {
+                text = {
+                    "Find order in chaos",
+                    "with the help of dice.",
                 },
             },
             wond_hint_to_progress = {
@@ -4743,6 +5672,23 @@ return {
                     "intentions so be careful...",
                 },
             },
+            die = {
+                text = {
+                    "May your fate be decided",
+                    "by {C:sgt_sagadition}dice rolls{}. Finding the",
+                    "exact {C:sgt_sagadition}device{} will let you",
+                    "manipulate it to your will.",
+                },
+            },
+            dice_machine = {
+                text = {
+                    "Receive a curse when {C:sgt_sagadition}Dice Machine{} is smashed",
+                    "It is automatically smashed at end of Ante",
+                    "Smash manually to earn {C:money}$#1#{} and",
+                    "{X:blindsize,C:white}X#2#{} Blind size this Ante",
+                    "Face the final boss after {C:sgt_sagadition}10{} smashes",
+                },
+            },
         },
         fish_effect = {
             pending_swallow = {
@@ -5066,6 +6012,7 @@ return {
             k_sgt_trivial = "Trivial",
             k_sgt_obscure = "Obscure",
             k_sgt_esoteric = "Esoteric",
+            k_sgt_unknown = "Unknown",
             sgt_blue_streak_seal = "Blue Streak",
             sgt_red_streak_seal = "Red Streak",
             sgt_gold_streak_seal = "Gold Streak",
@@ -5084,6 +6031,9 @@ return {
             sgt_off_depth = "Off Depth",
             sgt_easter_egg = "Easter Egg",
             sgt_mirrored = "Mirrored",
+            sgt_detrimental = "Detrimental",
+            sgt_eternal_pip = "Eternal",
+            sgt_pinned_left_die = "Pinned",
             delayed_selling = "Delayed Selling",
         },
         challenge_names = {
@@ -5115,6 +6065,7 @@ return {
             k_sgt_trivial = "Trivial",
             k_sgt_obscure = "Obscure",
             k_sgt_esoteric = "Esoteric",
+            k_sgt_unknown = "Unknown",
             k_wish = "Wish",
             b_wish_cards = "Wish Cards",
             sgt_wish_pack = "Wish Pack",
@@ -5164,6 +6115,18 @@ return {
             ml_sgt_switch = {"Switch"},
             b_sgt_transform = "TRANSFORM",
             ml_sgt_transform = {"Trans","form"},
+            b_sgt_roll = "ROLL",
+            ml_sgt_roll = {"Roll"},
+            b_sgt_reveal = "REVEAL",
+            ml_sgt_reveal = {"Reveal"},
+            b_sgt_apply = "APPLY",
+            ml_sgt_apply = {"Apply"},
+            b_sgt_and_apply = "& APPLY",
+            ml_sgt_buy_and_apply = {"Buy", "and Apply"},
+            b_sgt_smash = "SMASH",
+            ml_sgt_smash = {"Smash"},
+            b_sgt_break = "BREAK",
+            ml_sgt_break = {"Break"},
             b_delete_ace = "Delete Ace",
             b_dont_even_try = "Don't even try",
             b_from_save = "From Save",
@@ -5173,6 +6136,7 @@ return {
             b_delete = "Delete",
             b_saveload_list = "Save/load list",
             b_wipe_all_saves = "Wipe all saves",
+            b_cancel = "Cancel",
             k_in_a_hurry_ex = "In a hurry!",
             k_too_late_ex = "Too late!",
             k_shrunk_ex = "Shrunk!",
@@ -5249,6 +6213,11 @@ return {
             k_down_ex = "Down!",
             k_calm_down_ex = "Calm Down!",
             k_progress_ex = "Progress!",
+            k_gaze_ex = "Gaze!",
+            k_hit_ex = "Hit!",
+            k_bang_ex = "Bang!",
+            k_infected_ex = "Infected!",
+            k_broken_ex = "Broken!",
             k_plus_divinatio = "+1 Divinatio",
             k_plus_celestara = "+1 Celestara",
             k_empty = "Empty",
@@ -5263,6 +6232,8 @@ return {
             k_smods_version = "SMODS ver.",
             k_blind = "Blind",
             k_difficulty = "Difficulty",
+            k_indeterminate = "Indeterminate",
+            k_sgt_die = "Die",
             sgt_state_blind_select = "Blind select",
             sgt_state_selecting_hand = "Selecting hand",
             sgt_state_shop = "Shop",
@@ -5306,6 +6277,10 @@ return {
             ph_out_of_fuel = {"Running out", "of fuel"},
             ph_out_of_food = {"Running out", "of food"},
             ph_mismatch_warning = "Warning: version mismatch!",
+            ph_omd = "One More Die",
+            ph_choose_pip = "Choose pip to replace:",
+            ph_one_up_saved = "Saved by 1 Up!",
+            ph_contains_detrimental = "Hand must contain a Detrimental card",
             sgt_swap = "Swap!",
             sgt_art_credit = "Art by ",
             sgt_and = " and ",

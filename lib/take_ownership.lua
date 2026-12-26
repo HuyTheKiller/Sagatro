@@ -26,17 +26,8 @@ SMODS.Booster:take_ownership_by_kind('Buffoon', {
                 _card.key = "j_sgt_sub_engineer"
             elseif Sagatro.event_check("the_pocket_mirror") and i == 1 then
                 _card.key = "j_sgt_pocket_mirror"
-            end
-        end
-        if Sagatro.backward_compat "1522a" then
-            _card = SMODS.create_card(_card)
-            if G.GAME.story_mode and (os.date"%d%m" == "0104" or Sagatro.config.ForceAprilFools) then
-                if _card.config.center.saga_group
-                and _card.config.center.saga_group ~= "pocket_mirror"
-                and not _card:is_rarity(4) and _card.config.center_key ~= "j_sgt_submarine" then
-                    _card.ability.april_fools_hidden = true
-                    _card:set_sprites(_card.config.center)
-                end
+            elseif Sagatro.event_check("the_dice_machine") and i == 1 then
+                _card.key = "j_sgt_dice_roller"
             end
         end
         return _card
@@ -215,6 +206,45 @@ SMODS.Consumable:take_ownership('ankh',
     true
 )
 
+-- Temperance also counts Dice towards total sell cost (for balancing only, other objects that specifically mentions "Joker" won't be affected)
+SMODS.Consumable:take_ownership('temperance',
+    {
+        name = "Temperance (Sagatro)",
+        update = function(self, card, dt)
+            card.ability.money = 0
+            for i = 1, #G.jokers.cards do
+                if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
+                    card.ability.money = card.ability.money + G.jokers.cards[i].sell_cost
+                end
+            end
+            card.ability.money = math.min(card.ability.money, card.ability.extra)
+        end,
+        can_use = function(self, card)
+            return true
+        end,
+        use = function(self, card, area, copier)
+            G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
+                play_sound('timpani')
+                card:juice_up(0.3, 0.5)
+                ease_dollars(card.ability.money, true)
+                return true end }))
+            delay(0.6)
+        end,
+        loc_vars = function(self, info_queue, card)
+            local _money = 0
+            if G.jokers then
+                for i = 1, #G.jokers.cards do
+                    if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
+                        _money = _money + G.jokers.cards[i].sell_cost
+                    end
+                end
+            end
+            return {vars = {card.ability.extra, math.min(card.ability.extra, _money)}}
+        end,
+    },
+    true
+)
+
 -- Story mode stakes
 local gold_modifiers = SMODS.Stakes.stake_gold.modifiers
 SMODS.Stake:take_ownership("gold",
@@ -381,6 +411,96 @@ SMODS.Stake:take_ownership("white",
                 return {key = "stake_white_story_mode"}
             end
         end
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("bonus",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.bonus) } }
+        end,
+        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            local always_show = self.config and self.config.always_show or {}
+            if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
+                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+            end
+            if not self.replace_base_card and card and card.ability.sgt_undefined then
+                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+            end
+            SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            if specific_vars and specific_vars.bonus_chips then
+                localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(specific_vars.bonus_chips) } }
+            end
+            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+        end,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("mult",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.mult) } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("wild",
+    {
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("glass",
+{
+        loc_vars = function(self, info_queue, card)
+            return { vars = { card.ability.Xmult, SMODS.get_probability_vars(card, 1, card.ability.extra, 'glass') } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("steel",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { card.ability.h_x_mult } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("stone",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed(card.ability.bonus + (card.ability.perma_bonus or 0)) } }
+        end,
+        generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            local always_show = self.config and self.config.always_show or {}
+            if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
+                localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+            end
+            if not self.replace_base_card and card and card.ability.sgt_undefined then
+                localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
+            end
+            SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
+            SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
+        end,
+    },
+    true
+)
+
+SMODS.Enhancement:take_ownership("gold",
+    {
+        loc_vars = function(self, info_queue, card)
+            return { vars = { SMODS.signed_dollars(card.ability.h_dollars) } }
+        end,
+        generate_ui = SMODS.Enhancement.generate_ui,
     },
     true
 )

@@ -1,3 +1,4 @@
+---@type SMODS.Booster
 local wish_ipairs = {
     "c_sgt_prosperity",
     "c_sgt_fertility",
@@ -8,6 +9,7 @@ local wish_ipairs = {
     "c_sgt_freedom",
 }
 
+---@type SMODS.Booster
 local wish_primary = {
     key = "wish_primary",
     artist_credits = {"huycorn"},
@@ -19,6 +21,7 @@ local wish_primary = {
     group_key = "sgt_wish_pack",
     cost = 50,
     weight = 0,
+    attributes = {"wish"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_WISH)
         ease_background_colour{new_colour = G.C.SGT_WISH, special_colour = G.C.BLACK, contrast = 2}
@@ -51,6 +54,7 @@ local wish_primary = {
     end,
 }
 
+---@type SMODS.Booster
 local wish_secondary = {
     key = "wish_secondary",
     artist_credits = {"huycorn"},
@@ -62,6 +66,7 @@ local wish_secondary = {
     group_key = "sgt_wish_pack",
     cost = 50,
     weight = 0,
+    attributes = {"wish"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_WISH)
         ease_background_colour{new_colour = G.C.SGT_WISH, special_colour = G.C.BLACK, contrast = 2}
@@ -94,6 +99,7 @@ local wish_secondary = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_normal_1 = {
     key = "divinatio_normal_1",
     artist_credits = {"amy"},
@@ -105,6 +111,7 @@ local divinatio_normal_1 = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -135,6 +142,7 @@ local divinatio_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_normal_2 = {
     key = "divinatio_normal_2",
     artist_credits = {"huycorn"},
@@ -146,6 +154,7 @@ local divinatio_normal_2 = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -176,6 +185,7 @@ local divinatio_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_jumbo = {
     key = "divinatio_jumbo",
     artist_credits = {"huycorn"},
@@ -187,6 +197,7 @@ local divinatio_jumbo = {
     weight = 1,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -217,6 +228,7 @@ local divinatio_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local divinatio_mega = {
     key = "divinatio_mega",
     artist_credits = {"huycorn"},
@@ -228,6 +240,7 @@ local divinatio_mega = {
     weight = 0.25,
     kind = "Divinatio",
     draw_hand = true,
+    attributes = {"divinatio"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_DIVINATIO)
         ease_background_colour{new_colour = G.C.SGT_DIVINATIO, special_colour = G.C.BLACK, contrast = 2}
@@ -258,6 +271,7 @@ local divinatio_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_normal_1 = {
     key = "celestara_normal_1",
     artist_credits = {"amy"},
@@ -270,6 +284,7 @@ local celestara_normal_1 = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -311,6 +326,7 @@ local celestara_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_normal_2 = {
     key = "celestara_normal_2",
     artist_credits = {"amy"},
@@ -323,6 +339,7 @@ local celestara_normal_2 = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -364,6 +381,7 @@ local celestara_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_jumbo = {
     key = "celestara_jumbo",
     artist_credits = {"amy"},
@@ -376,6 +394,7 @@ local celestara_jumbo = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -417,6 +436,7 @@ local celestara_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local celestara_mega = {
     key = "celestara_mega",
     artist_credits = {"amy"},
@@ -429,6 +449,7 @@ local celestara_mega = {
     kind = "Celestara",
     select_card = "consumeables",
     select_exclusions = {"c_sgt_soltera"},
+    attributes = {"celestara"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, mix_colours(G.C.SGT_CELESTARA, G.C.BLACK, 0.9))
         ease_background_colour{new_colour = G.C.BLACK, contrast = 3}
@@ -470,6 +491,7 @@ local celestara_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_normal_1 = {
     key = "eldritch_normal_1",
     artist_credits = {"amy"},
@@ -481,6 +503,7 @@ local eldritch_normal_1 = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -511,6 +534,7 @@ local eldritch_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_normal_2 = {
     key = "eldritch_normal_2",
     artist_credits = {"huycorn"},
@@ -522,6 +546,7 @@ local eldritch_normal_2 = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -551,6 +576,8 @@ local eldritch_normal_2 = {
         return {key = "p_sgt_eldritch_normal", vars = {card and card.ability.choose or self.config.choose, card and card.ability.extra or self.config.extra}}
     end,
 }
+
+---@type SMODS.Booster
 local eldritch_jumbo = {
     key = "eldritch_jumbo",
     artist_credits = {"huycorn"},
@@ -562,6 +589,7 @@ local eldritch_jumbo = {
     weight = 0.3,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -592,6 +620,7 @@ local eldritch_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local eldritch_mega = {
     key = "eldritch_mega",
     artist_credits = {"huycorn"},
@@ -603,6 +632,7 @@ local eldritch_mega = {
     weight = 0.07,
     kind = "Eldritch",
     draw_hand = true,
+    attributes = {"eldritch"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ELDRITCH)
         ease_background_colour{new_colour = G.C.SGT_ELDRITCH, special_colour = G.C.BLACK, contrast = 2}
@@ -633,6 +663,7 @@ local eldritch_mega = {
     end,
 }
 
+---@type SMODS.Booster
 local supply = {
     key = "supply",
     artist_credits = {"huycorn"},
@@ -646,6 +677,7 @@ local supply = {
     weight = 1.25,
     kind = "Supply",
     select_card = "consumeables",
+    attributes = {"supply"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_SUPPLY)
         ease_background_colour{new_colour = G.C.SGT_SUPPLY, special_colour = G.C.BLACK, contrast = 2}
@@ -669,13 +701,14 @@ local supply = {
         return {set = "Supply", area = G.pack_cards, skip_materialize = true, soulable = true, key_append = "spl"}
     end,
     in_pool = function(self, args)
-        return Sagatro.storyline_check("20k_miles_under_the_sea") and next(SMODS.find_card("j_sgt_submarine", true))
+        return Sagatro.storyline_check("20k_miles_under_the_sea") and not not next(SMODS.find_card("j_sgt_submarine", true))
     end,
     loc_vars = function(self, info_queue, card)
         return {vars = {card and card.ability.choose or self.config.choose, card and card.ability.extra or self.config.extra}}
     end,
 }
 
+---@type SMODS.Booster
 local magic_normal_1 = {
     key = "magic_normal_1",
     artist_credits = {"amy"},
@@ -686,6 +719,7 @@ local magic_normal_1 = {
     cost = 2,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -716,6 +750,7 @@ local magic_normal_1 = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_normal_2 = {
     key = "magic_normal_2",
     artist_credits = {"amy"},
@@ -726,6 +761,7 @@ local magic_normal_2 = {
     cost = 2,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -756,6 +792,7 @@ local magic_normal_2 = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_jumbo = {
     key = "magic_jumbo",
     artist_credits = {"amy"},
@@ -766,6 +803,7 @@ local magic_jumbo = {
     cost = 3,
     weight = 1,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}
@@ -796,6 +834,7 @@ local magic_jumbo = {
     end,
 }
 
+---@type SMODS.Booster
 local magic_mega = {
     key = "magic_mega",
     artist_credits = {"amy", "huycorn"},
@@ -806,6 +845,7 @@ local magic_mega = {
     cost = 4,
     weight = 0.25,
     kind = "Magic",
+    attributes = {"sgt_enchantment"},
     ease_background_colour = function(self)
         ease_colour(G.C.DYN_UI.MAIN, G.C.SGT_ENCHANTMENT)
         ease_background_colour{new_colour = G.C.SGT_ENCHANTMENT, special_colour = G.C.BLACK, contrast = 2}

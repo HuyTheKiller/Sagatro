@@ -1,3 +1,4 @@
+---@type SMODS.Blind
 local red_queen = {
     key = "red_queen",
     name = "Queen Of Hearts",
@@ -12,6 +13,7 @@ local red_queen = {
         showdown = true,
     },
     boss_colour = HEX("AA0000"),
+    attributes = {"large_blind", "debuff"},
     recalc_debuff = function(self, card, from_blind)
         if card.area ~= G.jokers and not G.GAME.blind.disabled then
             return true
@@ -36,6 +38,7 @@ local red_queen = {
     end,
 }
 
+---@type SMODS.Blind
 local turquoise_jellyfish = {
     key = "turquoise_jellyfish",
     name = "Turquoise Jellyfish",
@@ -50,6 +53,7 @@ local turquoise_jellyfish = {
         showdown = true,
     },
     boss_colour = HEX("31CFB2"),
+    attributes = {"debuff"},
     press_play = function(self)
         G.E_MANAGER:add_event(Event({func = function()
             local selected_cards = Sagatro.random_select("turquoise_jellyfish", G.play, 2)
@@ -95,6 +99,7 @@ local turquoise_jellyfish = {
     end,
 }
 
+---@type SMODS.Blind
 local aqua_eyeshard = {
     key = "aqua_eyeshard",
     name = "Aqua Eyeshard",
@@ -109,7 +114,8 @@ local aqua_eyeshard = {
         showdown = true,
     },
     boss_colour = HEX("24B2CE"),
-    set_blind = function(self, reset, silent)
+    attributes = {"hand_type"},
+    set_blind = function(self)
         if not reset then
             G.GAME.blind.hands = {}
             for _, v in ipairs(G.handlist) do
@@ -139,6 +145,7 @@ local aqua_eyeshard = {
     end,
 }
 
+---@type SMODS.Blind
 local black_oil = {
     key = "black_oil",
     name = "Black Oil",
@@ -153,6 +160,7 @@ local black_oil = {
         showdown = true,
     },
     boss_colour = HEX("2F6771"),
+    attributes = {"retrigger"},
     defeat = function(self)
         if G.GAME.story_mode then
             Sagatro.progress_storyline("black_oil", "finish", "20k_miles_under_the_sea")
@@ -168,6 +176,7 @@ local black_oil = {
     end,
 }
 
+---@type SMODS.Blind
 local shadow_seamine = {
     key = "shadow_seamine",
     name = "Shadow Seamine",
@@ -182,6 +191,7 @@ local shadow_seamine = {
         showdown = true,
     },
     boss_colour = HEX("086F84"),
+    attributes = {"chance", "destroy_card"},
     calculate = function(self, blind, context)
         if context.after and not (blind.disabled or context.retrigger_joker) then --???
             if SMODS.pseudorandom_probability(self, "shadow_seamine", 1, 6) then
@@ -226,6 +236,7 @@ local shadow_seamine = {
     end,
 }
 
+---@type SMODS.Blind
 local nyx_abyss = {
     key = "nyx_abyss",
     name = "Nyx Abyss",
@@ -240,6 +251,7 @@ local nyx_abyss = {
         showdown = true,
     },
     boss_colour = HEX("430D44"),
+    attributes = {"hand_size"},
     config = {extra = {hands_removed = 0, hand_size = 1}},
     calculate = function(self, blind, context)
         if context.after or context.pre_discard then
@@ -275,6 +287,7 @@ local nyx_abyss = {
     end,
 }
 
+---@type SMODS.Blind
 local the_pawn = {
     key = "pawn",
     name = "The Pawn",
@@ -288,6 +301,7 @@ local the_pawn = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"chips"},
     config = {extra = {chips = 75}},
     modify_hand = function(self, cards, poker_hands, text, mult, hand_chips)
         G.GAME.blind.triggered = true
@@ -309,11 +323,11 @@ local the_pawn = {
         and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.chips or self.config.extra.chips) } }
     end,
     collection_loc_vars = function(self)
-        return { vars = { (G.GAME.inversed_scaling and '+' or '-')..(G.GAME.blind and G.GAME.blind.effect
-        and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.chips or self.config.extra.chips) } }
+        return { vars = { (G.GAME.inversed_scaling and '+' or '-')..(self.config.extra.chips) } }
     end,
 }
 
+---@type SMODS.Blind
 local the_rook = {
     key = "rook",
     name = "The Rook",
@@ -327,6 +341,7 @@ local the_rook = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"enhancements"},
     press_play = function(self)
         for _, v in ipairs(G.hand.cards) do
             if not v.highlighted then
@@ -349,6 +364,7 @@ local the_rook = {
     end,
 }
 
+---@type SMODS.Blind
 local the_knight = {
     key = "knight",
     name = "The Knight",
@@ -362,6 +378,7 @@ local the_knight = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {},
     calculate = function(self, blind, context)
         if context.before then
             for i, v in pairs(context.full_hand) do
@@ -381,6 +398,7 @@ local the_knight = {
     end,
 }
 
+---@type SMODS.Blind
 local the_bishop = {
     key = "bishop",
     name = "The Bishop",
@@ -394,6 +412,7 @@ local the_bishop = {
         max = 10,
     },
     boss_colour = HEX("901a1a"),
+    attributes = {"debuff", "suit", "spades", "clubs"},
     recalc_debuff = function(self, card, from_blind)
         if card.ability.set == "Default" or card.ability.set == "Enhanced" then
             return card:is_suit("Spades", true) or card:is_suit("Clubs", true)
@@ -410,6 +429,7 @@ local the_bishop = {
     end,
 }
 
+---@type SMODS.Blind
 local true_red_queen = {
     key = "true_red_queen",
     name = "Red Queen",
@@ -424,6 +444,7 @@ local true_red_queen = {
         showdown = true,
     },
     boss_colour = HEX("be0606"),
+    attributes = {"xblindsize"},
     config = {extra = {cume_modifier = 1}},
     calculate = function(self, blind, context)
         if context.after and not (blind.disabled or context.retrigger_joker) then --???
@@ -476,6 +497,7 @@ local true_red_queen = {
     end,
 }
 
+---@type SMODS.Blind
 local red_king = {
     key = "red_king",
     name = "Red King",
@@ -490,6 +512,7 @@ local red_king = {
         showdown = true,
     },
     boss_colour = HEX("be0606"),
+    attributes = {"xblindsize", "hand_type"},
     config = {extra = {cume_modifier = 1}},
     calculate = function(self, blind, context)
         if context.before and not (blind.disabled or context.retrigger_joker) then --???
@@ -540,6 +563,75 @@ local red_king = {
     end,
 }
 
+---@type SMODS.Blind
+local golden_die = {
+    key = "golden_die",
+    name = "Golden Die",
+    -- artist_credits = {"huycorn"},
+    atlas = "blinds",
+    pos = { x = 0, y = 12 },
+    mult = 1.25,
+    dollars = 8,
+    boss = {
+        min = 1,
+        max = 10,
+        showdown = true,
+    },
+    boss_colour = HEX("ffe600"),
+    attributes = {"xblindsize"},
+    config = {extra = {cume_modifier = 1, xblindsize = 1.1, xblindsize_inv = 0.9}},
+    calculate = function(self, blind, context)
+        if (context.post_trigger and not context.blueprint and not context.retrigger_joker
+        and context.other_card.ability and context.other_card.ability.set == "sgt_Die")
+        and G.STATE == G.STATES.HAND_PLAYED then
+            if G.GAME.inversed_scaling then
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize_inv
+                return {
+                    xblindsize = blind.effect.extra.xblindsize_inv,
+                }
+            else
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize
+                return {
+                    xblindsize = blind.effect.extra.xblindsize,
+                }
+            end
+        end
+        if context.individual and context.cardarea == G.play then
+            if G.GAME.inversed_scaling then
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize_inv
+                return {
+                    xblindsize = blind.effect.extra.xblindsize_inv,
+                }
+            else
+                blind.effect.extra.cume_modifier = blind.effect.extra.cume_modifier * blind.effect.extra.xblindsize
+                return {
+                    xblindsize = blind.effect.extra.xblindsize,
+                }
+            end
+        end
+    end,
+    disable = function(self)
+        G.GAME.blind.chips = G.GAME.blind.chips/G.GAME.blind.effect.extra.cume_modifier
+        G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+    end,
+    defeat = function(self)
+        if G.GAME.story_mode then
+            Sagatro.progress_storyline("golden_die", "finish", "one_more_die")
+        end
+    end,
+    in_pool = function(self)
+        return not (G.GAME.story_mode or G.GAME.modifiers.sgt_disable_sagatro_items)
+    end,
+    loc_vars = function(self)
+        return { vars = { G.GAME.blind and G.GAME.blind.effect and G.GAME.blind.effect.extra and G.GAME.blind.effect.extra.xblindsize
+        and (G.GAME.inversed_scaling and G.GAME.blind.effect.extra.xblindsize_inv or G.GAME.blind.effect.extra.xblindsize)
+        or (G.GAME.inversed_scaling and self.config.extra.xblindsize_inv or self.config.extra.xblindsize) } }
+    end,
+    collection_loc_vars = function(self)
+        return { vars = { G.GAME.inversed_scaling and self.config.extra.xblindsize_inv or self.config.extra.xblindsize } }
+    end,
+}
+
 local blind_table = {
     red_queen,
     turquoise_jellyfish,
@@ -553,6 +645,7 @@ local blind_table = {
     the_bishop,
     true_red_queen,
     red_king,
+    golden_die,
 }
 
 for _, v in ipairs(blind_table) do

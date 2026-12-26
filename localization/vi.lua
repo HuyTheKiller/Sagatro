@@ -228,6 +228,13 @@ return {
                     "đã chơi tay poker",
                 },
             },
+            bl_sgt_golden_die = {
+                name = "Golden Die",
+                text = {
+                    "X#1# điểm Blind khi Xúc Sắc",
+                    "hoặc lá đã chơi kích hoạt",
+                },
+            },
         },
         Tag = {
             tag_sgt_progress_pie = {
@@ -547,6 +554,84 @@ return {
                     "một cái ngẫu nhiên đang sở hữu",
                 },
             },
+            sgt_undefined = {
+                name = "Vô Định",
+                text = {
+                    "Bậc và chất không rõ",
+                    "{C:blue}Chơi{} lá bài này để tiết lộ",
+                },
+            },
+            sgt_automatic_roll = {
+                name = "Gieo Xúc Sắc",
+                text = {
+                    "Bạn có thể {C:attention}gieo{} xúc xắc này",
+                    "để nhận một nút ngẫu nhiên",
+                    "Lượt gieo đầu tiên ở",
+                    "mỗi {C:attention}shop{} là {C:green}miễn phí{}",
+                    "{C:attention}Nhấp chuột phải{} để xem",
+                    "toàn bộ nút trên xúc sắc này",
+                },
+            },
+            sgt_mending_pips = {
+                name = "Gắn Nút",
+                text = {
+                    "Nhấn {C:attention}GẮN{} trên lá bài này",
+                    "để áp dụng nút lên",
+                    "mặt {C:attention}tương ứng{} của nó",
+                    "trên xúc sắc ở {C:attention}tít bên trái{}",
+                },
+            },
+            sgt_mending_pips_any = {
+                name = "Gắn Nút",
+                text = {
+                    "Nhấn {C:attention}GẮN{} trên lá bài này",
+                    "để áp dụng nút lên",
+                    "{C:attention}bất kì{} mặt nào trên",
+                    "xúc sắc ở {C:attention}tít bên trái{}",
+                },
+            },
+            sgt_sanity_meter = {
+                name = "Thanh Tỉnh Táo",
+                text = {
+                    "Xác suất {C:green}#1# trên #2#{} để mỗi lá",
+                    "được gieo bởi {C:attention}Máy Gieo Xúc Sắc{}",
+                    "trở thành {C:dark_edition}Bất Lợi{} và {C:red}-1{} Tỉnh Táo",
+                    "{C:dark_edition}Bất Lợi{} bị loại bỏ khi gieo lại",
+                    "Nếu Tỉnh Táo chạm mốc 0, {C:red}-1{} tay bài",
+                    "rồi đặt lại Tỉnh Táo",
+                },
+            },
+            sgt_gun_holes = {
+                name = "Lỗ Đạn",
+                text = {
+                    "Các nút với hiệu ứng mạnh mẽ",
+                    "liên quan đến lá {C:attention}mặt{}",
+                    "{C:green}Xác suất{} để vô hiệu xúc sắc",
+                    "chứa nó ở cuối ván",
+                },
+            },
+            sgt_eternal_pip = {
+                name = "Vĩnh Hằng",
+                text = {
+                    "Khi ở trên {C:green}xúc sắc{}, nút này không",
+                    "thể bị {C:attention}thay thế{} bởi hiệu ứng",
+                    "không-phải-nguyền bên ngoài",
+                },
+            },
+            sgt_rolls_this_ante = {
+                name = "n",
+                text = {
+                    "{C:inactive}Lượt gieo Ante này: {C:attention}#1#",
+                },
+            },
+            sgt_pinned_left_die = {
+                name = "Bị Ghim",
+                text = {
+                    "{C:green}Xúc sắc{} này bị ghim",
+                    "ở ô {C:attention}tận cùng",
+                    "{C:attention}bên trái",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Chưa Khám Phá",
                 text = {
@@ -581,6 +666,23 @@ return {
                     "trong một trận ngẫu nhiên",
                     "ở {C:sgt_sagadition}chế độ cốt truyện{}",
                     "để biết tác dụng của nó",
+                },
+            },
+            undiscovered_sgt_enchantment = {
+                name = "Chưa Khám Phá",
+                text = {
+                    "Mua hoặc dùng",
+                    "lá này trong một",
+                    "trận ngẫu nhiên",
+                    "để biết tác dụng của nó",
+                },
+            },
+            undiscovered_sgt_curse = {
+                name = "Chưa Khám Phá",
+                text = {
+                    "Nhận lời nguyền này trong một",
+                    "trận ngẫu nhiên ở {C:sgt_sagadition}chế độ cốt",
+                    "{C:sgt_sagadition}truyện{} để biết tác dụng của nó",
                 },
             },
             p_sgt_divinatio_normal = {
@@ -1014,6 +1116,12 @@ return {
                     "để biết nó làm gì",
                 },
             },
+            sgt_storyline_exclusive = {
+                name = "n",
+                text = {
+                    "Vật phẩm độc quyền {C:sgt_sagadition}#1#{}"
+                },
+            },
         },
         Voucher = {
             v_sgt_oculus_divina = {
@@ -1078,6 +1186,24 @@ return {
                     "dược mua trong shop",
                     "Tăng số ô {C:sgt_enchantment}Phù Phép",
                     "lên {C:attention}#1#",
+                },
+            },
+            v_sgt_dice_rule = {
+                name = "Luật Xúc Sắc",
+                text = {
+                    "{C:green}Xúc Sắc{} có thể được mua",
+                    "trong shop {C:attention}một lần{} mỗi Ante",
+                    "{C:attention}Nút xúc sắc{} có thể được",
+                    "mua trong shop",
+                },
+            },
+            v_sgt_dice_mastery = {
+                name = "Tinh Thông Xúc Sắc",
+                text = {
+                    "{C:attention}Nút xúc sắc{} có thể được áp dụng",
+                    "lên bất kì mặt nào trên xúc sắc",
+                    "{C:green}Xùc Sắc{} với nút không mặc định",
+                    "có thể xuất hiện trong shop",
                 },
             },
         },
@@ -2643,7 +2769,8 @@ return {
                 name = "Mực Khổng Lồ Nam Cực",
                 text = {
                     "{C:attention}Tái kích{} mọi lá",
-                    "{C:attention}10{}, {C:attention}#1#{} hoặc {C:attention}#2#",
+                    "{C:attention}10{}, {C:attention}#1#{}, {C:attention}#2#{},",
+                    "{C:attention}#3#{}, hoặc {C:attention}#4#",
                     "đã chơi hoặc giữ trên tay",
                 },
             },
@@ -2933,7 +3060,7 @@ return {
             j_sgt_jabberwock = {
                 name = "Jabberwock",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "Thêm {C:attention}tổng giá trị chip{} của",
                     "lá ghi điểm {C:attention}chia{} cho {C:attention}bình phương",
                     "số lá ghi điểm vào {X:mult,C:white}XNhân{}",
@@ -2943,7 +3070,7 @@ return {
             j_sgt_bandersnatch = {
                 name = "Bandersnatch",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "Khi {C:attention}Blind{} được chọn, thêm",
                     "{C:dark_edition}Âm Bản{} và {C:attention}Ngắn Hạn",
                     "cho joker liền phải",
@@ -2952,7 +3079,7 @@ return {
             j_sgt_jubjub_bird = {
                 name = "Chim Điên Jubjub",
                 text = {
-                    "{B:1,C:white}Quái Vật Mù Mịt{}",
+                    "{B:1,C:white}Huyễn Thú{}",
                     "{C:attention}Boss Blind{} không có tiền thưởng",
                     "Quay trở về {C:attention}Boss Blind{} vừa",
                     "đánh bại sau khi nhận tiền",
@@ -3018,7 +3145,7 @@ return {
                     "liền phải và vĩnh viễn thêm {C:attention}8 lần",
                     "giá bán của nó vào hệ số {C:red}Nhân",
                     "{C:inactive}(Hiện tại là {C:mult}+#1#{C:inactive} Nhân)"},
-                    {"{C:inactive}Phá huỷ một {B:1,C:white}Quái Vật Mù Mịt{}",
+                    {"{C:inactive}Phá huỷ một {B:1,C:white}Huyễn Thú{}",
                     "{C:inactive}để nhận một khả năng độc nhất"},
                 },
             },
@@ -3028,7 +3155,7 @@ return {
                     {"Cho khả năng {C:attention}độc nhất{} dựa trên",
                     "{C:attention}quái vật{} đã phá huỷ trước đó"},
                     {"Khi {C:attention}Blind{} được chọn, phá huỷ",
-                    "{B:1,C:white}Quái Vật Mù Mịt{} liền phải và làm mới",
+                    "{B:1,C:white}Huyễn Thú{} liền phải và làm mới",
                     "khả năng độc nhất của joker này"},
                 },
             },
@@ -3337,6 +3464,616 @@ return {
                     "ở trong shop",
                 },
             },
+            j_sgt_die = {
+                name = "Xúc Sắc",
+                text = {
+                    "Xác suất {C:green}#1# trên #2#{} để mỗi lá",
+                    "được bốc trở thành {C:default}Vô Định{}",
+                    "{C:mult}+#3#{} Nhân nếu",
+                    "tay bài đã chơi",
+                    "chứa lá {C:default}Vô Định{}",
+                },
+            },
+            j_sgt_dice_roller = {
+                name = "Máy Gieo Xúc Sắc",
+                text = {
+                    "Những lá {C:attention}bị bỏ{}",
+                    "trở thành {C:default}Vô Định{}",
+                    "Bạn có thể {C:attention}tiết lộ{} lá",
+                    "{C:default}Vô Định{} đã chọn tức thì",
+                    "bằng một {C:attention}nút{} trên joker này",
+                    "{s:0.8,C:inactive}Hiệu ứng khác trong",
+                    "{s:0.8,C:inactive}chế độ cốt truyện!",
+                },
+            },
+            j_sgt_dice_roller_storymode = {
+                name = "Máy Gieo Xúc Sắc",
+                text = {
+                    "Ở cuối Ante, mọi lá bài thường trở thành {C:default}Vô Định{}",
+                    "Lá {C:default}Vô Định{} được {C:attention}trả{} về bộ bài sau khi ghi điểm",
+                    "Bạn có thể {C:attention}gieo lại{} bậc và chất của lá đã chọn",
+                    "tức thì bằng một {C:attention}nút{} trên joker này",
+                    "Tỉnh táo: {V:1}#1#{}/#2#",
+                },
+            },
+            j_sgt_normal_ace = {
+                name = "Mặt Số Một",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chưa {C:attention}#2#{}",
+                    "lá {C:default}Vô Định{}",
+                },
+            },
+            j_sgt_normal_deuce = {
+                name = "Mặt Số Hai",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chưa {C:attention}#2#{}",
+                    "lá {C:default}Vô Định{}",
+                },
+            },
+            j_sgt_normal_trey = {
+                name = "Mặt Số Ba",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chưa {C:attention}#2#{}",
+                    "lá {C:default}Vô Định{}",
+                },
+            },
+            j_sgt_normal_cater = {
+                name = "Mặt Số Bốn",
+                text = {
+                    "{C:mult}+#1#{} Nhân nếu tay bài đã chơi",
+                    "chứa {C:attention}#2#{} lá {C:default}Vô Định{}",
+                    "và {C:attention}#3#{} lá đã gieo",
+                },
+            },
+            j_sgt_normal_five = {
+                name = "Mặt Số Năm",
+                text = {
+                    "{C:mult}+#1#{} Nhân nếu tay bài đã chơi",
+                    "chứa {C:attention}#2#{} lá {C:default}Vô Định{}",
+                    "và {C:attention}#3#{} lá đã gieo",
+                },
+            },
+            j_sgt_normal_sice = {
+                name = "Mặt Số Sáu",
+                text = {
+                    "{X:mult,C:white}X#1#{} Nhân nếu tay bài",
+                    "đã chơi chứa {C:attention}#2#{}",
+                    "{C:attention}#2#{} lá đã gieo",
+                },
+            },
+            j_sgt_whimsical_ace = {
+                name = "Một Bốc Đồng",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân mỗi {C:attention}#3# {C:inactive}[#4#]",
+                    "lần một lá {C:default}Vô Định",
+                    "được gieo",
+                },
+            },
+            j_sgt_whimsical_ace_storymode = {
+                name = "Một Bốc Đồng",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân khi gieo",
+                    "đúng {C:attention}#3#{} lá bài",
+                    "Đặt lại nếu lượt gieo",
+                    "dính {C:dark_edition}Bất Lợi{}",
+                },
+            },
+            j_sgt_addictive_deuce = {
+                name = "Hai Nghiện Ngập",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân mỗi {C:attention}#3# {C:inactive}[#4#]",
+                    "lần một lá {C:default}Vô Định",
+                    "được gieo",
+                },
+            },
+            j_sgt_addictive_deuce_storymode = {
+                name = "Hai Nghiện Ngập",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân khi gieo",
+                    "đúng {C:attention}#3#{} lá bài",
+                    "Đặt lại nếu lượt gieo",
+                    "dính {C:dark_edition}Bất Lợi{}",
+                },
+            },
+            j_sgt_manic_trey = {
+                name = "Ba Cuồng Loạn",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân mỗi {C:attention}#3# {C:inactive}[#4#]",
+                    "lần một lá {C:default}Vô Định",
+                    "được gieo",
+                },
+            },
+            j_sgt_manic_trey_storymode = {
+                name = "Ba Cuồng Loạn",
+                text = {
+                    "{C:mult}+#1#{} Nhân",
+                    "Thêm {C:mult}+#2#{} Nhân khi gieo",
+                    "đúng {C:attention}#3#{} lá bài",
+                    "Đặt lại nếu lượt gieo",
+                    "dính {C:dark_edition}Bất Lợi{}",
+                },
+            },
+            j_sgt_psychotic_cater = {
+                name = "Bốn Loạn Thần",
+                text = {
+                    "{X:mult,C:white}X#1#{} Nhân cho mỗi",
+                    "lá {C:default}Vô Định{} đã chơi",
+                    "{C:inactive}(Tối đa {X:mult,C:white}X#2#{C:inactive})",
+                },
+            },
+            j_sgt_nightmarish_five = {
+                name = "Năm Ác Mộng",
+                text = {
+                    "{X:mult,C:white}X#1#{} Nhân cho mỗi",
+                    "lá đã chơi nếu tổng số",
+                    "{C:blue}tay bài{} và {C:red}lượt bỏ{} là {C:attention}#3#{}",
+                },
+            },
+            j_sgt_nightmarish_five_storymode = {
+                name = "Năm Ác Mộng",
+                text = {
+                    "{X:mult,C:white}X#1#{} Nhân cho mỗi",
+                    "lá đã chơi nếu chỉ còn lại",
+                    "đúng {C:attention}#2#{} Tỉnh Táo",
+                },
+            },
+            j_sgt_chaotic_sice = {
+                name = "Sáu Hỗn Mang",
+                text = {
+                    "{X:mult,C:white}X#2#{} Nhân cho mỗi",
+                    "lá {C:attention}có chỉnh sửa{} đã chơi",
+                },
+            },
+            j_sgt_chaotic_sice_storymode = {
+                name = "Sáu Hỗn Mang",
+                text = {
+                    "{X:mult,C:white}X#1#{} Nhân cho mỗi",
+                    "lá {C:dark_edition}Bất Lợi{} đã chơi",
+                },
+            },
+            j_sgt_resolute_ace = {
+                name = "Một Ý Chí",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chứa đúng",
+                    "{C:attention}#2#{} lá ghi điểm",
+                },
+            },
+            j_sgt_sober_deuce = {
+                name = "Hai Tỉnh Táo",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chứa đúng",
+                    "{C:attention}#2#{} lá ghi điểm",
+                },
+            },
+            j_sgt_serene_trey = {
+                name = "Ba Thanh Thản",
+                text = {
+                    "{C:chips}+#1#{} Chip nếu tay bài",
+                    "đã chơi chứa đúng",
+                    "{C:attention}#2#{} lá ghi điểm",
+                },
+            },
+            j_sgt_lucid_cater = {
+                name = "Bốn Minh Mẫn",
+                text = {
+                    "Ở cuối ván, {C:attention}#1#{} lá ngẫu",
+                    "nhiên trên tay vĩnh viễn",
+                    "thêm {X:chips,C:white}X#2#{} Chip",
+                },
+            },
+            j_sgt_enlightened_five = {
+                name = "Năm Giác Ngộ",
+                text = {
+                    "Tái kích mỗi lá {C:attention}5",
+                    "đã chơi {C:attention}#1#{} lần",
+                },
+            },
+            j_sgt_transcendent_sice = {
+                name = "Sáu Siêu Việt",
+                text = {
+                    "Xác suất {C:green}#1# trên #2#{} để tạo ra",
+                    "một lá {C:tarot}Tarot{} khi một lá bài",
+                    "thường được {C:attention}gieo{} thành {C:attention}6",
+                    "{C:inactive}(Phải có ô trống)",
+                },
+            },
+            j_sgt_the_mouth = {
+                name = "Cái Mồm",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Nếu {C:attention}tay đầu tiên{} của ván",
+                    "chỉ có {C:attention}1{} lá, phá huỷ",
+                    "nó và nhận {C:money}$#1#{}",
+                },
+            },
+            j_sgt_the_eyes = {
+                name = "Đôi Mắt",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "Nếu {C:attention}tay đầu tiên{} của ván chỉ",
+                    "có {C:attention}1{} lá, xác suất {C:green}#1# trên #2#{}",
+                    "để biến mọi lá {C:default}Vô Định{}",
+                    "thành {C:attention}bậc{} và {C:attention}chất{} của nó",
+                },
+            },
+            j_sgt_the_nose = {
+                name = "Cái Mũi",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "{C:dark_edition}Bất Lợi{} không còn",
+                    "tác động lên điểm Blind",
+                },
+            },
+            j_sgt_the_nose_storymode = {
+                name = "Cái Mũi",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "{C:attention}Giảm nửa {C:green}xác suất{} gieo",
+                    "lá bài thường bằng",
+                    "{C:attention}Máy Gieo Xúc Sắc{}",
+                    "bị dính {C:dark_edition}Bất Lợi{}",
+                },
+            },
+            j_sgt_the_lips = {
+                name = "Đôi Môi",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "Thêm {X:mult,C:white}X#2#{} Nhân mỗi khi",
+                    "lá {C:attention}#3#{} được dùng",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_the_teeth = {
+                name = "Bộ Răng",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Xác suất {C:green}#1# trên #2#{} để",
+                    "lượt {C:attention}gieo hàng loạt{}",
+                    "cho ra lá bài cùng {C:attention}bậc{}",
+                },
+            },
+            j_sgt_the_tongue = {
+                name = "Cái Lưỡi",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Xác suất {C:green}#1# trên #2#{} để",
+                    "lượt {C:attention}gieo hàng loạt{}",
+                    "cho ra lá bài cùng {C:attention}chất{}",
+                },
+            },
+            j_sgt_the_ears = {
+                name = "Đôi Tai",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "Tái kích mọi lá {C:attention}mặt{}",
+                    "đã chơi {C:attention}#1#{} lần nếu",
+                    "tay bài ghi điểm chứa {C:attention}2{}",
+                    "lá {C:attention}mặt{} hoặc nhiều hơn",
+                },
+            },
+            j_sgt_up_arrow = {
+                name = "Mũi Tên Lên",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Giới hạn lựa chọn {C:attention}bậc",
+                    "ngẫu nhiên của lá đã gieo",
+                    "xuống {C:attention}Át{}, {C:attention}Già{}, {C:attention}Đầm{} và {C:attention}Bồi",
+                },
+            },
+            j_sgt_middle_point = {
+                name = "Điểm Thẳng",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Giới hạn lựa chọn {C:attention}bậc",
+                    "ngẫu nhiên của lá đã gieo",
+                    "xuống {C:attention}10{}, {C:attention}9{}, {C:attention}8{}, {C:attention}7{} và {C:attention}6",
+                },
+            },
+            j_sgt_down_arrow = {
+                name = "Mũi Tên Xuống",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Giới hạn lựa chọn {C:attention}bậc",
+                    "ngẫu nhiên của lá đã gieo",
+                    "xuống {C:attention}5{}, {C:attention}4{}, {C:attention}3{} và {C:attention}2",
+                },
+            },
+            j_sgt_normal_seven = {
+                name = "Mặt Số Bảy?",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Nếu tay bài đã chơi chứa",
+                    "{C:attention}7{}, biến đổi một lá ngẫu",
+                    "nhiên trên tay thành {C:attention}7",
+                },
+            },
+            j_sgt_normal_eight = {
+                name = "Mặt Số Tám?",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Khi một lá bài thường",
+                    "được {C:attention}gieo{} thành {C:attention}8{}, áp",
+                    "{C:dark_edition}Bất Lợi{} lên nó và",
+                    "tạo ra một lá {C:spectral}Siêu Linh{}",
+                    "{C:inactive}(Phải có ô trống)",
+                },
+            },
+            j_sgt_do_note = {
+                name = "Đô",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "{C:mult}+#1#{} Nhân nếu tay bài",
+                    "đã chơi chứa đúng",
+                    "{C:attention}1{} lá ghi điêm",
+                },
+            },
+            j_sgt_re_note = {
+                name = "Rê",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "Nhận {C:money}$#1#{} nếu tay bài",
+                    "ghi điểm chứa đúng",
+                    "{C:attention}2{} lá {C:default}Vô Định{}",
+                },
+            },
+            j_sgt_mi_note = {
+                name = "Mi",
+                text = {
+                    "{B:1,C:white}Ba Đặc Biệt{}",
+                    "Mỗi lá {C:attention}3{} đã chơi cho",
+                    "{X:mult,C:white}X#1#{} Nhân khi ghi điểm",
+                },
+            },
+            j_sgt_fa_note = {
+                name = "Fa",
+                text = {
+                    "{B:1,C:white}Bốn Đặc Biệt{}",
+                    "{X:mult,C:white}X#1#{} Nhân nếu tay bài",
+                    "ghi điểm chứa đúng",
+                    "{C:attention}4{} lá {C:attention}số{}",
+                },
+            },
+            j_sgt_sol_note = {
+                name = "Son",
+                text = {
+                    "{B:1,C:white}Năm Đặc Biệt{}",
+                    "{X:chips,C:white}X#1#{} Chip nếu tay bài",
+                    "đã chơi chứa đúng",
+                    "{C:attention}5{} lá {C:attention}mặt{}",
+                },
+            },
+            j_sgt_la_note = {
+                name = "La",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Mỗi lá {C:attention}6{} đã chơi có",
+                    "xác suất {C:green}#1# trên #2#{} để tạo ra",
+                    "một lá {C:spectral}Siêu Linh{} khi ghi điểm",
+                    "{C:inactive}(Phải có ô trống)",
+                },
+            },
+            j_sgt_si_note = {
+                name = "Si",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Tay bài đã chơi cho {X:mult,C:white}X1{} Nhân",
+                    "công thêm {X:mult,C:white}X#1#{} Nhân mỗi",
+                    "lần tay poker nãy đã được",
+                    "chơi trong trận này",
+                },
+            },
+            j_sgt_doom_button = {
+                name = "Nút Nguyên Tử",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "{X:mult,C:white}X#1#{} Nhân",
+                    "{S:1.1,C:red,E:2}tự huỷ{}",
+                },
+            },
+            j_sgt_one_up = {
+                name = "1 Up!",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Ngăn thua trận rồi biến",
+                    "đổi thành {C:attention}#1#{}",
+                },
+            },
+            j_sgt_the_strawberry = {
+                name = "Dâu Tây",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "{C:mult}+#1#{} Nhân",
+                    "Xác suất {C:green}#2# trên #3#{} để biến",
+                    "đổi thành {C:attention}#4#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_blueberry = {
+                name = "Việt Quất",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "{C:chips}+#1#{} Chip",
+                    "Xác suất {C:green}#2# trên #3#{} để biến",
+                    "đổi thành {C:attention}#4#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_cranberry = {
+                name = "Việt Quất Đỏ",
+                text = {
+                    "{B:1,C:white}Ba Đặc Biệt{}",
+                    "{X:mult,C:white}X#1#{} Nhân",
+                    "Xác suất {C:green}#2# trên #3#{} để biến",
+                    "đổi thành {C:attention}#4#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_blackberry = {
+                name = "Mâm Xôi",
+                text = {
+                    "{B:1,C:white}Bốn Đặc Biệt{}",
+                    "{C:attention}Tái kích{} mọi lá {C:attention}cường hoá",
+                    "{C:attention}kim loại{} giữ trên tay",
+                    "Xác suất {C:green}#1# trên #2#{} để biến",
+                    "đổi thành {C:attention}#3#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_gooseberry = {
+                name = "Lý Gai",
+                text = {
+                    "{B:1,C:white}Năm Đặc Biệt{}",
+                    "Nhận {C:money}$#1#{} mỗi tay bài đã chơi",
+                    "Xác suất {C:green}#2# trên #3#{} để biến",
+                    "đổi thành {C:attention}#4#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_cloudberry = {
+                name = "Dâu Mây",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Khi {C:attention}Blind{} được chọn, tạo ra một lá",
+                    "{C:tarot}Tarot{} ngẫu nhiên {C:inactive}(Phải có ô trống)",
+                    "Xác suất {C:green}#1# trên #2#{} để biến",
+                    "đổi thành {C:attention}#3#{}",
+                    "khi định giá ván",
+                },
+            },
+            j_sgt_the_mythicalberry = {
+                name = "Cổ Mọng",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "{X:mult,C:white}X#1#{} Nhân khi một",
+                    "{C:green}Xúc Sắc{} khác kích hoạt",
+                },
+            },
+            j_sgt_the_gun = {
+                name = "Khẩu Súng",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Khi {C:attention}Blind{} được chọn, {C:attention}bắn {C:green}Xúc Sắc{} ở",
+                    "tít bên trái và thay thế nút hiện tại của nó",
+                    "bằng một {C:attention}Lỗ Đạn{} Vĩnh Hằng ngẫu nhiên",
+                    "{C:attention}Phá huỷ{} nó nếu nó đã có một {C:attention}Lỗ Đạn",
+                },
+            },
+            j_sgt_cracked_gunhole = {
+                name = "Lỗ Đạn Vỡ Vụn",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Tái kích mọi lá {C:attention}mặt",
+                    "đã chơi {C:attention}#1#{} lần",
+                    "Xác suất {C:green}#2# trên #3#{}",
+                    "để bị {C:attention}vô hiệu{}",
+                    "ở cuối ván",
+                },
+            },
+            j_sgt_bloody_gunhole = {
+                name = "Lỗ Đạn Ứa Máu",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Mỗi lá {C:attention}mặt{} đã chơi ghi",
+                    "thêm {X:mult,C:white}X#1#{} Nhân khi ghi điểm",
+                    "Xác suất {C:green}#2# trên #3#{}",
+                    "để bị {C:attention}vô hiệu{}",
+                    "ở cuối ván",
+                },
+            },
+            j_sgt_festering_gunhole = {
+                name = "Lỗ Đạn Mưng Mủ",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Mỗi lá {C:attention}mặt{} đã chơi",
+                    "cho {C:money}$#1#{} khi ghi điểm",
+                    "Xác suất {C:green}#2# trên #3#{}",
+                    "để bị {C:attention}vô hiệu{}",
+                    "ở cuối ván",
+                },
+            },
+            j_sgt_acid_reflux_gunhole = {
+                name = "Lỗ Đạn Trào Axit",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Lá {C:attention}mặt{} đã chơi nhận một",
+                    "{C:attention}cường hoá{} ngẫu nhiên",
+                    "Xác suất {C:green}#1# trên #2#{}",
+                    "để bị {C:attention}vô hiệu{}",
+                    "ở cuối ván",
+                },
+            },
+            j_sgt_single_star = {
+                name = "Hệ Sao Đơn",
+                text = {
+                    "{B:1,C:white}Một Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng level",
+                    "hiện tại của {C:attention}#2#",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_binary_star = {
+                name = "Hệ Sao Đôi",
+                text = {
+                    "{B:1,C:white}Hai Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng level",
+                    "hiện tại của {C:attention}#2#",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_trinary_star = {
+                name = "Hệ Sao Ba",
+                text = {
+                    "{B:1,C:white}Ba Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng level",
+                    "hiện tại của {C:attention}#2#",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_quadruple_star = {
+                name = "Hệ Sao Bốn",
+                text = {
+                    "{B:1,C:white}Bốn Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng level",
+                    "hiện tại của {C:attention}#2#",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_quintuple_star = {
+                name = "Hệ Sao Năm",
+                text = {
+                    "{B:1,C:white}Năm Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng level",
+                    "hiện tại của {C:attention}#2#",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_sextuple_star = {
+                name = "Hệ Sao Sáu",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Cho {X:mult,C:white}XNhân{} bằng số lần",
+                    "{C:attention}nâng level{} tay poker kể từ",
+                    "khi {C:attention}gắn{} nút này",
+                    "{C:inactive}(Hiện tại là {X:mult,C:white}X#1#{C:inactive} Nhân)",
+                },
+            },
+            j_sgt_the_infinity = {
+                name = "Vô Hạn",
+                text = {
+                    "{C:green}Xúc Sắc{} giờ đây",
+                    "tốn {C:money}$0{} để gieo",
+                },
+            },
             j_sgt_shub = {
                 name = "Shub-Niggurath",
                 text = {
@@ -3488,6 +4225,11 @@ return {
                 },
             },
         },
+        Default = {
+            c_base = {
+                text = {},
+            },
+        },
         Enhanced = {
             m_sgt_omniscient = {
                 name = "Lá Toàn Tri",
@@ -3551,8 +4293,10 @@ return {
             m_sgt_platinum = {
                 name = "Lá Bạch Kim",
                 text = {
-                    "Nhận {C:money}$#1#",
-                    "khi {C:attention}bị bỏ",
+                    "Nhận {C:money}$#1#{} khi",
+                    "{C:attention}bị bỏ{} hoặc",
+                    "giữ trên tay",
+                    "ở cuối ván",
                 },
             },
             m_sgt_ancient_lucky = {
@@ -3600,6 +4344,22 @@ return {
                 text = {
                     "Ê! Đang làm quái gì ở đây thế?",
                     "Cửa này chưa được khởi tạo đúng cách.",
+                },
+            },
+        },
+        Edition = {
+            e_sgt_detrimental = {
+                name = "Bất Lợi",
+                text = {
+                    "{X:blindsize,C:white}X#1#{} điểm Blind",
+                },
+            },
+            e_sgt_detrimental_neutralized = {
+                name = "Bất Lợi",
+                text = {
+                    "{X:inactive,C:white}X#1#{C:inactive} điểm Blind",
+                    "Hiệu ứng bị bất hoạt",
+                    "bởi {C:attention}Cái Mũi",
                 },
             },
         },
@@ -3699,6 +4459,25 @@ return {
             },
             strl_sgt_pocket_mirror_collection = {
                 name = "Pocket Mirror",
+                text = {
+                    "Xem joker từ",
+                    "{C:sgt_sagadition}mạch truyện{} này",
+                },
+            },
+            strl_sgt_one_more_die = {
+                name = "One More Die",
+                text = {
+                    "Bắt đầu {C:sgt_sagadition}mạch truyện{} này",
+                    "ngay khi trận bắt đầu",
+                },
+                unlock = {
+                    "Thắng một trận",
+                    "bằng mạch truyện sau:",
+                    "{C:sgt_sagadition}One More Die{}",
+                },
+            },
+            strl_sgt_one_more_die_collection = {
+                name = "One More Die",
                 text = {
                     "Xem joker từ",
                     "{C:sgt_sagadition}mạch truyện{} này",
@@ -4249,6 +5028,149 @@ return {
                 },
             },
         },
+        sgt_Die = {
+            die_sgt_default = {
+                name = "Xúc Sắc Mặc Định",
+                text = {
+                    "Không có hiệu ứng đặc biệt",
+                    "Có {C:attention}6{} mặt chứa các nút {C:attention}mặc định",
+                },
+            },
+            die_sgt_default_mastery = {
+                name = "Xúc Sắc Mặc Định",
+                text = {
+                    "Không có hiệu ứng đặc biệt",
+                    "Có {C:attention}6{} mặt chứa các nút {C:attention}mặc định",
+                    "Xác suất nhỏ để được tạo ra",
+                    "với nút {C:attention}không mặc định",
+                },
+            },
+        },
+        sgt_Curse = {
+            curse_sgt_fates_toll = {
+                name = "Lộ Phí Định Mệnh",
+                text = {
+                    "Mất {C:money}$#1#{} ở",
+                    "cuối ván",
+                },
+            },
+            curse_sgt_overstimulation = {
+                name = "Hưng Phấn Quá Mức",
+                text = {
+                    "Tự động {C:attention}gieo{} mọi",
+                    "{C:green}Xúc Sắc{} ở cuối Ante",
+                },
+            },
+            curse_sgt_utter_exhaustion = {
+                name = "Siêu Kiệt Quệ",
+                text = {
+                    "Khi một {C:green}xúc sắc{} được gieo,",
+                    "xác suất {C:green}#1# trên #2#{} để áp dụng",
+                    "{C:dark_edition}Bất Lợi{}",
+                    "{C:dark_edition}Bất Lợi{} bị loại bỏ",
+                    "khi gieo lại",
+                },
+            },
+            curse_sgt_utter_exhaustion_w_sanity = {
+                name = "Siêu Kiệt Quệ",
+                text = {
+                    "Khi một {C:green}xúc sắc{} được gieo,",
+                    "xác suất {C:green}#1# trên #2#{} để áp dụng",
+                    "{C:dark_edition}Bất Lợi{} và {C:red}-1{} Tỉnh Táo",
+                    "{C:dark_edition}Bất Lợi{} bị loại bỏ",
+                    "khi gieo lại",
+                },
+            },
+            curse_sgt_unending_mayhem = {
+                name = "Hỗn Mang Bất Tận",
+                text = {
+                    "Khi {C:attention}Máy Gieo Xúc Sắc{} được dùng để",
+                    "gieo lá bài thường, tự động {C:attention}gieo",
+                    "mọi {C:green}xúc sắc",
+                },
+            },
+            curse_sgt_phantom_shot = {
+                name = "Phát Súng Ma Ảnh",
+                text = {
+                    "Ở cuối Ante, xác suất {C:green}#1# trên #2#{} để {C:attention}bắn",
+                    "một {C:green}Xúc Sắc{} ngẫu nhiên và thay thế nút hiện tại",
+                    "của nó bằng một {C:attention}Lỗ Đạn{} Vĩnh Hằng ngẫu nhiên",
+                    "{C:attention}Phá huỷ{} nó nếu nó đã có một {C:attention}Lỗ Đạn",
+                },
+            },
+            curse_sgt_achilles_heel = {
+                name = "Gót Chân Achilles",
+                text = {
+                    "{C:attention}Vô hiệu{} một {C:green}xúc sắc",
+                    "ngẫu nhiên mỗi ván",
+                },
+            },
+            curse_sgt_self_destruction = {
+                name = "Tự Diệt",
+                text = {
+                    "Mỗi {C:green}xúc sắc{} chỉ có thể được gieo",
+                    "{C:attention}thủ công{} tối đa {C:attention}#1#{} lần mỗi Ante",
+                    "{C:red,E:2}tự huỷ{} nếu vượt quá",
+                },
+            },
+            curse_sgt_greed_incarnate = {
+                name = "Lòng Tham Vô Đáy",
+                text = {
+                    "Tăng giá gieo",
+                    "{C:green}xúc sắc{} thêm {C:money}$#1#{}",
+                },
+            },
+            curse_sgt_dance_with_death = {
+                name = "Đùa Với Tử Thần",
+                text = {
+                    "Tay bài đã chơi phải",
+                    "chứa một lá {C:dark_edition}Bất Lợi",
+                },
+            },
+            curse_sgt_eternal_presence = {
+                name = "Hiện Diện Vĩnh Hằng",
+                text = {
+                    "Mọi {C:attention}nút{} trong shop",
+                    "đều {C:attention}Vĩnh Hằng",
+                },
+            },
+            curse_sgt_oppressive_hierarchy = {
+                name = "Giai Cấp Chèn Ép",
+                text = {
+                    "Mọi {C:green}xúc sắc{} trong shop",
+                    "đều {C:attention}Bị Ghim",
+                },
+            },
+            curse_sgt_gambling_addiction = {
+                name = "Nghiện Cờ Bạc",
+                text = {
+                    "Khi {C:green}xúc sắc{} được gieo {C:attention}thủ công{},",
+                    "tự động {C:attention}gieo{} xúc sắc liền kề",
+                },
+            },
+            curse_sgt_contagious_disease = {
+                name = "Bệnh Truyền Nhiễm",
+                text = {
+                    "Lá {C:dark_edition}Bất Lợi{} đã chơi lan ấn bản",
+                    "của nó sang các lá {C:attention}bên cạnh",
+                },
+            },
+            curse_sgt_the_cowardice = {
+                name = "Kẻ Hèn Nhát",
+                text = {
+                    "Nếu một lá {C:dark_edition}Bất Lợi{} không được chơi,",
+                    "được bỏ hay được gieo trúng tay này,",
+                    "{C:attention}vô hiệu{} mọi lá đã chơi tay bài sau",
+                },
+            },
+            curse_sgt_slums_trash = {
+                name = "Phế Thải Ổ Chuột",
+                text = {
+                    "{C:attention}Giảm nửa{} giá mua của mọi xúc sắc",
+                    "Đặt giá bán của mọi xúc sắc về {C:money}$0",
+                },
+            },
+        },
         ["Saga Tooltip"] = {
             fusion_hint = {
                 text = {
@@ -4284,6 +5206,12 @@ return {
                 text = {
                     "Hoàn thành nhiệm vụ trên từng",
                     "joker mạch truyện để tiến triển.",
+                },
+            },
+            one_more_die_mech = {
+                text = {
+                    "Tìm kiếm trật tự trong hỗn loạn",
+                    "với sự giúp đỡ đến từ xúc sắc.",
                 },
             },
             wond_hint_to_progress = {
@@ -4738,6 +5666,23 @@ return {
                     "thực sự nên hãy cẩn thận...",
                 },
             },
+            die = {
+                text = {
+                    "Định đoạt số phận bằng",
+                    "việc {C:sgt_sagadition}gieo xúc sắc{}. Hãy tìm",
+                    "đúng {C:sgt_sagadition}thiết bị{} để thao túng",
+                    "nó theo ý chí của bản thân.",
+                },
+            },
+            dice_machine = {
+                text = {
+                    "Nhận một lời nguyền khi {C:sgt_sagadition}Máy Gieo Xúc Sắc{} bị nện",
+                    "Nó cũng tự động bị nện ở cuối Ante",
+                    "Nện thủ công để nhận {C:money}$#1#{} và",
+                    "{X:blindsize,C:white}X#2#{} điểm Blind trong Ante này",
+                    "Đối mặt với trùm cuối sau {C:sgt_sagadition}10{} lần nện",
+                },
+            },
         },
         fish_effect = {
             pending_swallow = {
@@ -5061,6 +6006,8 @@ return {
             k_sgt_trivial = "Tầm Thường",
             k_sgt_obscure = "Mờ Mịt",
             k_sgt_esoteric = "Bí Truyền",
+            k_sgt_unknown = "Không Rõ",
+            sgt_pinned_left_die = "Bị Ghim",
             sgt_blue_streak_seal = "Vệt Lam",
             sgt_red_streak_seal = "Vệt Đỏ",
             sgt_gold_streak_seal = "Vệt Vàng",
@@ -5079,6 +6026,8 @@ return {
             sgt_off_depth = "Lệch Độ Sâu",
             sgt_easter_egg = "Easter Egg",
             sgt_mirrored = "Hình Chiếu",
+            sgt_detrimental = "Bất Lợi",
+            sgt_eternal_pip = "Vĩnh Hằng",
             delayed_selling = "Bán Chậm",
         },
         challenge_names = {
@@ -5110,6 +6059,7 @@ return {
             k_sgt_trivial = "Tầm Thường",
             k_sgt_obscure = "Mờ Mịt",
             k_sgt_esoteric = "Bí Truyền",
+            k_sgt_unknown = "Không Rõ",
             k_wish = "Điều Ước",
             b_wish_cards = "Lá Điều Ước",
             sgt_wish_pack = "Gói Điều Ước",
@@ -5159,6 +6109,18 @@ return {
             ml_sgt_switch = {"Chuyển"},
             b_sgt_transform = "BIẾN ĐỔI",
             ml_sgt_transform = {"Biến","đổi"},
+            b_sgt_roll = "GIEO",
+            ml_sgt_roll = {"Gieo"},
+            b_sgt_reveal = "TIẾT LỘ",
+            ml_sgt_reveal = {"Tiết Lộ"},
+            b_sgt_apply = "GẮN",
+            ml_sgt_apply = {"Gắn"},
+            b_sgt_and_apply = "& GẮN",
+            ml_sgt_buy_and_apply = {"Mua", "và Gắn"},
+            b_sgt_smash = "NỆN",
+            ml_sgt_smash = {"Nện"},
+            b_sgt_break = "ĐẬP VỠ",
+            ml_sgt_break = {"Đập Vỡ"},
             b_delete_ace = "Huỷ Át",
             b_dont_even_try = "Đừng cố nữa",
             b_from_save = "Từ Bản Lưu",
@@ -5168,6 +6130,7 @@ return {
             b_delete = "Xoá",
             b_saveload_list = "Danh sách lưu/tải",
             b_wipe_all_saves = "Xoá hết bản lưu",
+            b_cancel = "Huỷ",
             k_in_a_hurry_ex = "Tranh thủ lên!",
             k_too_late_ex = "Trễ rồi!",
             k_shrunk_ex = "Thu Nhỏ!",
@@ -5244,6 +6207,11 @@ return {
             k_down_ex = "Gục!",
             k_calm_down_ex = "Bình Tĩnh!",
             k_progress_ex = "Tiến Triển!",
+            k_gaze_ex = "Nhìn!",
+            k_hit_ex = "Trúng!",
+            k_bang_ex = "Pằng!",
+            k_infected_ex = "Lây Nhiễm!",
+            k_broken_ex = "Vỡ Tung!",
             k_plus_divinatio = "+1 Chiêm Mộng",
             k_plus_celestara = "+1 Huyền Thể",
             k_empty = "Trống",
@@ -5258,6 +6226,8 @@ return {
             k_smods_version = "P.bản SMODS",
             k_blind = "Blind",
             k_difficulty = "Độ khó",
+            k_indeterminate = "Vô Định",
+            k_sgt_die = "Xúc Sắc",
             sgt_state_blind_select = "Chọn blind",
             sgt_state_selecting_hand = "Chọn tay bài",
             sgt_state_shop = "Shop",
@@ -5301,6 +6271,10 @@ return {
             ph_out_of_fuel = {"Hết sạch", "nhiên liệu"},
             ph_out_of_food = {"Hết sạch", "lương thực"},
             ph_mismatch_warning = "Cảnh báo: không trùng khớp phiên bản!",
+            ph_omd = "One More Die",
+            ph_choose_pip = "Chọn nút để thay thế:",
+            ph_one_up_saved = "Được cứu bởi 1 Up!",
+            ph_contains_detrimental = "Tay bài phải chứa một lá Bất Lợi",
             sgt_swap = "Tráo!",
             sgt_art_credit = "Ảnh vẽ bởi ",
             sgt_and = " và ",

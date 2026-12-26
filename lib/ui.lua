@@ -30,7 +30,7 @@ end
 local gcu = generate_card_ui
 function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
     local ui = gcu(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
-    if (((_c.set == "Celestara" and _c.key ~= "c_sgt_soltera") or _c.key == "c_sgt_void_hole") and (card and card.area and not card.area.config.collection or _c.discovered)) then
+    if (((_c.set == "Celestara" and _c.key ~= "c_sgt_soltera") or _c.key == "c_sgt_void_hole") and (card and card.area and not card.area.config.collection or (_c.discovered or card.bypass_discovery_ui))) then
         local key = (card and card.hand_type_trigger or _c.key).."_effect"
         local celestara_nodes = {background_colour = lighten(G.C.SGT_CELESTARA, 0.75)}
         local vars = G.P_CENTERS[card and card.hand_type_trigger or _c.key]:loc_vars({}).vars
@@ -76,9 +76,7 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
             if card.ability.immutable.weight_level and (_c.discovered or card.bypass_discovery_ui) then
                 local fish_nodes = {background_colour = mix_colours(G.C.SUBMARINE_DEPTH[1], G.C.WHITE, 0.25)}
                 local vars = card.config.center:loc_vars({}, card).fish_vars
-                vars[2] = type(vars[2]) == "number"
-                and localize(({"k_common", "k_uncommon", "k_rare", "k_legendary"})[vars[2]])
-                or localize("k_"..vars[2])
+                vars[2] = SMODS.Rarity:get_rarity_badge(vars[2])
                 if card.ability.immutable.depth_range[1] == card.ability.immutable.depth_range[2] then
                     localize{type = "descriptions", set = "Other", key = "sgt_fish_states_singular", nodes = fish_nodes, vars = vars}
                 else
@@ -108,6 +106,14 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
             ui[_c.key == "tag_sgt_enchantment" and 'main' or Ortalab and "mythos" or "celestara"] = enchantment_nodes
         end
     end
+    if card and card.ability.set == "sgt_Die" and (_c.discovered or card.bypass_discovery_ui)
+    and card.area and card.area.config.type == 'shop' then
+        local die_nodes = {background_colour = mix_colours(G.C.DICE_ROLLER, G.C.WHITE, 0.15)}
+        local key = card and _c:loc_vars({}, card).actual_key or _c.key
+        local vars = _c:loc_vars({}, card or SMODS.Center.create_fake_card(_c)).vars
+        localize{type = "descriptions", set = "sgt_Die", key = key, nodes = die_nodes, vars = vars}
+        ui[Ortalab and "mythos" or "celestara"] = die_nodes
+    end
     return ui
 end
 
@@ -118,13 +124,19 @@ function G.UIDEF.card_h_popup(card)
     local obj = card.config.center or (card.config.tag and G.P_TAGS[card.config.tag.key])
     if AUT.celestara then
         table.insert(ret_val.nodes[1].nodes[1].nodes[1].nodes,
-        #ret_val.nodes[1].nodes[1].nodes[1].nodes+(card.config.center.discovered and 0 or 1),
+        #ret_val.nodes[1].nodes[1].nodes[1].nodes+((card.config.center.discovered or card.bypass_discovery_ui) and 0 or 1),
         desc_from_rows(AUT.celestara))
     end
-    if (card.area and (card.area.config.collection and not card.config.center.discovered))
+    if (card.area and (card.area.config.collection and not (card.config.center.discovered or card.bypass_discovery_ui)))
     or (card.ability and card.ability.april_fools_hidden) then return ret_val end
     if not Ortalab and obj and obj.artist_credits and obj.discovered then
         table.insert(ret_val.nodes[1].nodes[1].nodes[1].nodes, Sagatro.artist_node(obj.artist_credits, localize('sgt_art_credit')))
+    end
+    if obj and obj.set == "sgt_Die" then
+        local pip = Sagatro.get_current_pip(card)
+        if G.P_CENTERS[pip] and G.P_CENTERS[pip].artist_credits then
+            table.insert(ret_val.nodes[1].nodes[1].nodes[1].nodes, Sagatro.artist_node(G.P_CENTERS[pip].artist_credits, localize('sgt_art_credit')))
+        end
     end
     return ret_val
 end
@@ -291,6 +303,16 @@ SMODS.card_collection_UIBox = function(_pool, rows, args)
         }}
         table.insert(contents, 2, node)
     end
+    if args.changing_pip then
+        local contents = ret.nodes[1].nodes[1].nodes[1].nodes
+        local node = {n=G.UIT.R, config = {align = 'cm'}, nodes={
+            {n=G.UIT.C, config = {align = 'cm'}, nodes={
+                {n=G.UIT.O, config={object = DynaText({string = {localize('ph_choose_pip')}, maxw = 4, colours = {G.C.WHITE}, shadow = true, bump = true, scale = 0.7, pop_in = 0, silent = true})}},
+            }}
+        }}
+        table.insert(contents, 1, node)
+        ret.nodes[1].nodes[1].nodes[2].nodes[1].nodes[1].config.text = localize('b_cancel')
+    end
     return ret
 end
 
@@ -379,7 +401,7 @@ if galdur_ref then
     end
 end
 
--- Submarine's UP and DOWN movements
+-- Append specific buttons (usually story-mode-exclusive) on certain jokers
 local highlight_ref = Card.highlight
 function Card:highlight(is_higlighted)
     highlight_ref(self, is_higlighted)
@@ -431,6 +453,100 @@ function Card:highlight(is_higlighted)
             end
         end
     end
+    if self.config.center_key == "j_sgt_dice_roller" and self.area == G.jokers then
+        if self.highlighted then
+            self.children.roll_button = UIBox{
+                definition = Sagatro.UIDEF.roll_button(self),
+                config = {
+                    align= "cl",
+                    offset = {x=0.4,y=0},
+                    parent = self}
+            }
+        elseif self.children.roll_button then
+            self.children.roll_button:remove()
+            self.children.roll_button = nil
+        end
+    end
+    if self.ability.set == "sgt_Die" then
+        if self.highlighted and self.area and self.area.config.type ~= 'shop' then
+            self.children.use_button = UIBox{
+                definition = G.UIDEF.use_and_sell_buttons(self),
+                config = {
+                    align = self.area.config.align_buttons and "cr" or "bmi",
+                    offset = self.area.config.align_buttons and {x=-0.4,y=0} or {x=0,y=0.65},
+                    parent = self}
+            }
+        elseif self.children.use_button then
+            self.children.use_button:remove()
+            self.children.use_button = nil
+        end
+        if self.area == G.jokers then
+            if self.highlighted then
+                self.children.roll_button = UIBox{
+                    definition = Sagatro.UIDEF.die_roll_button(self),
+                    config = {
+                        align= "cl",
+                        offset = {x=0.4,y=0},
+                        parent = self}
+                }
+            elseif self.children.roll_button then
+                self.children.roll_button:remove()
+                self.children.roll_button = nil
+            end
+        end
+    end
+    if self.ability.set == "Joker" and self.config.center.pip_index then
+        if self.highlighted and self.area == G.jokers then
+            self.children.apply_button = UIBox{
+                definition = Sagatro.UIDEF.apply_button(self),
+                config = {
+                    align= "cl",
+                    offset = {x=0.4,y=0},
+                    parent = self}
+            }
+        elseif self.children.apply_button then
+            self.children.apply_button:remove()
+            self.children.apply_button = nil
+        end
+    end
+end
+
+local shop_card_ui_ref = create_shop_card_ui
+function create_shop_card_ui(card, type, area)
+    shop_card_ui_ref(card, type, area)
+    G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.43,
+        blocking = false,
+        blockable = false,
+        func = function()
+            if card.ability.set == "Joker" and card.config.center.pip_index then
+                local buy_and_apply =
+                {n=G.UIT.ROOT, config = {id = 'buy_and_apply', ref_table = card, minh = 1.1, padding = 0.1, align = 'cr', colour = G.C.RED, shadow = true, r = 0.08, minw = 1.1, func = 'pip_can_apply', button = 'pip_apply', hover = true, focus_args = {type = 'none'}}, nodes={
+                    {n=G.UIT.B, config = {w=0.1,h=0.6}},
+                    {n=G.UIT.C, config = {align = 'cm'}, nodes={
+                        {n=G.UIT.R, config = {align = 'cm', maxw = 1.2}, nodes={
+                            {n=G.UIT.T, config={text = localize('b_buy'),colour = G.C.WHITE, scale = 0.5}}
+                        }},
+                        {n=G.UIT.R, config = {align = 'cm', maxw = 1.2}, nodes={
+                            {n=G.UIT.T, config={text = localize('b_sgt_and_apply'),colour = G.C.WHITE, scale = 0.3}}
+                        }},
+                    }},
+                }}
+                card.children.buy_and_apply_button = UIBox{
+                    definition = buy_and_apply,
+                    config = {
+                        align = "cr",
+                        offset = { x = -0.3, y = 0 },
+                        major = card,
+                        bond = 'Weak',
+                        parent = card
+                    }
+                }
+            end
+            return true
+        end
+    }))
 end
 
 function Sagatro.UIDEF.movement_buttons(card)
@@ -438,6 +554,7 @@ function Sagatro.UIDEF.movement_buttons(card)
     if Sagatro.storyline_check("20k_miles_under_the_sea") and card.config.center_key == "j_sgt_submarine" then
         local showdown = G.GAME.nyx_abyss_incoming
         local is_bottom_depth = card.ability.immutable.depth_level == 5
+        card.down_text = showdown and is_bottom_depth and not G.GAME.won and localize('b_sgt_ready') or localize('b_sgt_down')
         up = {n=G.UIT.C, config={align = "cl"}, nodes={
         {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, minh = 0, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, one_press = true, button = 'submarine_up', func = 'submarine_can_go_up'}, nodes={
             {n=G.UIT.T, config={text = localize('b_sgt_up'),colour = G.C.UI.TEXT_LIGHT, scale = 0.55, shadow = true}},
@@ -445,7 +562,7 @@ function Sagatro.UIDEF.movement_buttons(card)
         }}}}
         down = {n=G.UIT.C, config={align = "cl"}, nodes={
         {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, minh = 0, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, one_press = true, button = 'submarine_down', func = 'submarine_can_go_down'}, nodes={
-            {n=G.UIT.T, config={text = showdown and is_bottom_depth and not G.GAME.won and localize('b_sgt_ready') or localize('b_sgt_down'),colour = G.C.UI.TEXT_LIGHT, scale = showdown and is_bottom_depth and not G.GAME.won and 0.35 or 0.45, shadow = true}},
+            {n=G.UIT.T, config={ref_table = card, ref_value = "down_text",colour = G.C.UI.TEXT_LIGHT, scale = 0.45, shadow = true}},
             {n=G.UIT.B, config = {w=0.1,h=0.6}},
         }}}}
     end
@@ -507,6 +624,86 @@ function Sagatro.UIDEF.transform_button(card)
         {n=G.UIT.C, config={padding = 0.15, align = 'cr'}, nodes={
         {n=G.UIT.R, config={align = 'cr'}, nodes={
             transform
+        }},
+        }},
+    }}
+    return t
+end
+
+function Sagatro.UIDEF.roll_button(card)
+    local roll, smash = nil, nil
+    if card.config.center_key == "j_sgt_dice_roller" then
+        roll = {n=G.UIT.C, config={align = "cl"}, nodes={
+        {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, minh = 0, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, button = 'dice_roller_roll', func = 'dice_roller_can_roll'}, nodes={
+            {n=G.UIT.T, config={text = Sagatro.storyline_check("one_more_die") and localize('b_sgt_roll') or localize('b_sgt_reveal'),colour = G.C.UI.TEXT_LIGHT, scale = 0.55, shadow = true}},
+            {n=G.UIT.B, config = {w=0.1,h=0.6}},
+        }}}}
+        if Sagatro.storyline_check("one_more_die") then
+            card.smash_text = card.ability.immutable.smashes < 9 and localize('b_sgt_smash') or localize('b_sgt_break')
+            smash = {n=G.UIT.C, config={align = "cl"}, nodes={
+            {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, minh = 0, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, button = 'dice_roller_smash', func = 'dice_roller_can_smash'}, nodes={
+                {n=G.UIT.T, config={ref_table = card, ref_value = "smash_text",colour = G.C.UI.TEXT_LIGHT, scale = 0.55, shadow = true}},
+                {n=G.UIT.B, config = {w=0.1,h=0.6}},
+            }}}}
+        end
+    end
+    local t = {
+    n=G.UIT.ROOT, config = {padding = 0, colour = G.C.CLEAR}, nodes={
+        {n=G.UIT.C, config={padding = 0.15, align = 'cr'}, nodes={
+        {n=G.UIT.R, config={align = 'cr'}, nodes={
+            roll
+        }},
+        smash and {n=G.UIT.R, config={align = 'cr'}, nodes={
+            smash
+        }} or nil,
+        }},
+    }}
+    return t
+end
+
+function Sagatro.UIDEF.die_roll_button(card)
+    local roll = nil
+    if card.ability.set == "sgt_Die" then
+        roll = {n=G.UIT.C, config={align = "cl"}, nodes={
+            {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, button = 'die_roll', func = 'die_can_roll'}, nodes={
+                {n=G.UIT.C, config={align = "tm"}, nodes={
+                    {n=G.UIT.R, config={align = "cm", maxw = 1.25}, nodes={
+                        {n=G.UIT.T, config={text = localize('b_sgt_roll'),colour = G.C.UI.TEXT_LIGHT, scale = 0.4, shadow = true}}
+                    }},
+                    {n=G.UIT.R, config={align = "cm"}, nodes={
+                        {n=G.UIT.T, config={text = localize('$'),colour = G.C.WHITE, scale = 0.4, shadow = true}},
+                        {n=G.UIT.T, config={ref_table = card.ability, ref_value = 'roll_cost',colour = G.C.WHITE, scale = 0.55, shadow = true}}
+                    }}
+                }},
+                {n=G.UIT.B, config = {w=0.1,h=0.6}}
+            }},
+        }}
+    end
+    local t = {
+    n=G.UIT.ROOT, config = {padding = 0, colour = G.C.CLEAR}, nodes={
+        {n=G.UIT.C, config={padding = 0.15, align = 'cr'}, nodes={
+        {n=G.UIT.R, config={align = 'cr'}, nodes={
+            roll
+        }},
+        }},
+    }}
+    return t
+end
+
+function Sagatro.UIDEF.apply_button(card)
+    local apply = nil
+    if card.config.center.pip_index then
+        apply = {n=G.UIT.C, config={align = "cl"}, nodes={
+        {n=G.UIT.C, config={ref_table = card, align = "cl",maxw = 1.25, padding = 0.1, r=0.08, minw = 1.25, minh = 0, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, button = 'pip_apply', func = 'pip_can_apply'}, nodes={
+            {n=G.UIT.T, config={text = localize('b_sgt_apply'),colour = G.C.UI.TEXT_LIGHT, scale = 0.55, shadow = true}},
+            {n=G.UIT.B, config = {w=0.1,h=0.6}},
+        }}}}
+    end
+    local t = {
+    n=G.UIT.ROOT, config = {padding = 0, colour = G.C.CLEAR}, nodes={
+        {n=G.UIT.C, config={padding = 0.15, align = 'cr'}, nodes={
+        {n=G.UIT.R, config={align = 'cr'}, nodes={
+            apply
         }},
         }},
     }}
@@ -601,8 +798,11 @@ end
 
 Sagatro.FUNCS.submarine_can_go_down = function(e)
     local submarine = e.config.ref_table
+    local showdown = G.GAME.nyx_abyss_incoming
+    local is_bottom_depth = card.ability.immutable.depth_level == 5
+    submarine.down_text = showdown and is_bottom_depth and not G.GAME.won and localize('b_sgt_ready') or localize('b_sgt_down')
     if (submarine.ability.immutable.depth_level < submarine.ability.immutable.armor_level
-    or G.GAME.nyx_abyss_incoming) and not submarine.ability.immutable.pending_go_down
+    or showdown) and not submarine.ability.immutable.pending_go_down
     and not G.GAME.submarine_movement_cooldown and not G.CONTROLLER.locked then
         e.config.colour = G.C.SUBMARINE_DEPTH[1]
         e.config.button = 'submarine_down'
@@ -808,6 +1008,261 @@ Sagatro.FUNCS.goldia_can_transform = function(e)
     if #G.GAME.regalia_list >= 4 and Sagatro.event_check("goldia_transformation") and not G.CONTROLLER.locked then
         e.config.colour = G.C.SGT_GOLDIATTENTION
         e.config.button = 'goldia_transform'
+    else
+        e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+        e.config.button = nil
+    end
+end
+
+Sagatro.FUNCS.dice_roller_roll = function(e)
+    if Sagatro.storyline_check("one_more_die") then
+        table.sort(G.hand.highlighted, function(a,b) return a.T.x < b.T.x end)
+        Sagatro.mass_resolve_undefined(G.hand.highlighted, true, nil, nil, G.GAME.blind.in_blind)
+        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_unending_mayhem then
+            G.E_MANAGER:add_event(Event({func = function()
+                local has_die = false
+                for _, v in ipairs(G.jokers.cards) do
+                    if v.ability.set == "sgt_Die" then
+                        G.E_MANAGER:add_event(Event({func = function()
+                            Sagatro.FUNCS.die_roll{config = {ref_table = v, from_automatic_roll = true}}
+                        return true end}))
+                        has_die = true
+                    end
+                end
+                if has_die and G.GAME.sgt_curses.curse_sgt_unending_mayhem ~= "\"MANUAL_REPLACE\"" then
+                    SMODS.calculate_effect({message = localize("k_roll_ex")}, G.GAME.sgt_curses.curse_sgt_unending_mayhem.tag_sprite)
+                end
+            return true end}))
+        end
+    else
+        local undefined_cards = {}
+        for _, v in ipairs(G.hand.highlighted) do
+            if v.ability.sgt_undefined then
+                table.insert(undefined_cards, v)
+            end
+        end
+        table.sort(undefined_cards, function(a, b) return a.T.x < b.T.x end)
+        Sagatro.mass_resolve_undefined(undefined_cards)
+    end
+    if G.GAME.blind.in_blind then
+        G.E_MANAGER:add_event(Event({func = function()
+            G.hand:parse_highlighted()
+        return true end }))
+    end
+end
+
+Sagatro.FUNCS.dice_roller_can_roll = function(e)
+    if Sagatro.storyline_check("one_more_die") then
+        if #G.hand.highlighted > 0 and not G.CONTROLLER.locked then
+            e.config.colour = G.C.DICE_ROLLER
+            e.config.button = 'dice_roller_roll'
+        else
+            e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+            e.config.button = nil
+        end
+    else
+        local has_undefined = false
+        for _, v in ipairs(G.hand.highlighted) do
+            if v.ability.sgt_undefined then
+                has_undefined = true
+                break
+            end
+        end
+        if has_undefined then
+            e.config.colour = G.C.DICE_ROLLER
+            e.config.button = 'dice_roller_roll'
+        else
+            e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+            e.config.button = nil
+        end
+    end
+end
+
+Sagatro.FUNCS.dice_roller_smash = function(e)
+    local card = e.config.ref_table
+    card.ability.immutable.smashes = card.ability.immutable.smashes + 1
+    if not e.config.from_automatic_smash then
+        ease_dollars(G.GAME.smash_dollars)
+        G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier or 1
+        G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier * G.GAME.smash_xblindsize
+        Sagatro.update_blind_amounts(true)
+        if G.GAME.blind.in_blind then
+            SMODS.calculate_effect({xblindsize = G.GAME.smash_xblindsize}, card)
+        end
+    end
+    if card.ability.immutable.smashes <= 10 then
+        Sagatro.add_curse()
+    end
+    Sagatro.progress_chart(10)
+    if card.ability.immutable.smashes == 10 then
+        card:set_sprite_state("broken")
+    elseif card.ability.immutable.smashes == 6 then
+        card:set_sprite_state("crack2")
+    elseif card.ability.immutable.smashes == 3 then
+        card:set_sprite_state("crack1")
+    end
+    play_sound("sgt_glass_crack", 1, 1)
+    if not G.GAME.blind.in_blind then
+        card:juice_up()
+    end
+end
+
+Sagatro.FUNCS.dice_roller_can_smash = function(e)
+    local card = e.config.ref_table
+    card.smash_text = card.ability.immutable.smashes < 9 and localize('b_sgt_smash') or localize('b_sgt_break')
+    if card.ability.immutable.smashes < 10 and not G.CONTROLLER.locked then
+        e.config.colour = G.C.DICE_ROLLER
+        e.config.button = 'dice_roller_smash'
+    else
+        e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+        e.config.button = nil
+    end
+end
+
+Sagatro.FUNCS.die_roll = function(e)
+    local card = e.config.ref_table
+    if card.ability.free_roll or card.ability.roll_cost == 0 or e.config.from_automatic_roll then
+        if not e.config.from_automatic_roll then card.ability.free_roll = nil end
+        card:set_cost()
+    else
+        ease_dollars(-card.ability.roll_cost)
+    end
+    if not e.config.from_automatic_roll then
+        card.ability.rolls = card.ability.rolls + 1
+        card.ability.rolls_this_ante = card.ability.rolls_this_ante + 1
+        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_gambling_addiction
+        and G.GAME.sgt_curses.curse_sgt_gambling_addiction ~= "\"MANUAL_REPLACE\"" then
+            local pos = Sagatro.get_pos(card)
+            for i = pos + 1, #G.jokers.cards do
+                if G.jokers.cards[i].ability.set == "sgt_Die" then
+                    Sagatro.FUNCS.die_roll{config = {ref_table = G.jokers.cards[i], from_automatic_roll = true}}
+                    break
+                end
+            end
+            for i = pos - 1, 1, -1 do
+                if G.jokers.cards[i].ability.set == "sgt_Die" then
+                    Sagatro.FUNCS.die_roll{config = {ref_table = G.jokers.cards[i], from_automatic_roll = true}}
+                    break
+                end
+            end
+        end
+    end
+    Sagatro.update_pip(card)
+    play_sound('timpani')
+    card:juice_up()
+end
+
+Sagatro.FUNCS.die_can_roll = function(e)
+    local card = e.config.ref_table
+    if not card.debuff and (card.ability.roll_cost <= G.GAME.dollars - G.GAME.bankrupt_at or card.ability.free_roll)
+    and (G.STATE == G.STATES.SELECTING_HAND or G.STATE == G.STATES.SHOP or G.STATE == G.STATES.SMODS_BOOSTER_OPENED
+    or G.STATE == G.STATES.SMODS_REDEEM_VOUCHER or G.STATE == G.STATES.BLIND_SELECT) and not G.CONTROLLER.locked then
+        e.config.colour = G.C.DICE_ROLLER
+        e.config.button = 'die_roll'
+    else
+        e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+        e.config.button = nil
+    end
+end
+
+Sagatro.FUNCS.pip_apply = function(e)
+    local card = e.config.ref_table
+    local edition = card.edition and card.edition.key
+    local leftmost_die
+    for _, v in ipairs(G.jokers.cards) do
+        if v.ability.set == "sgt_Die" then
+            leftmost_die = v
+            break
+        end
+    end
+    if leftmost_die then
+        if not (Sagatro.allow_any_pip_index(card)) or e.config.final_step then
+            local old_pip = leftmost_die.ability.pip_list[(Sagatro.allow_any_pip_index(card))
+            and leftmost_die.ability.current_pip or card.config.center.pip_index]
+            if old_pip == Sagatro.get_current_pip(leftmost_die) then
+                if G.P_CENTERS[old_pip] then
+                    if G.P_CENTERS[old_pip].pip_remove_from_deck and type(G.P_CENTERS[old_pip].pip_remove_from_deck) == "function" then
+                        G.P_CENTERS[old_pip]:pip_remove_from_deck(leftmost_die)
+                    end
+                end
+            end
+            leftmost_die.ability.pip_list[(Sagatro.allow_any_pip_index(card))
+            and leftmost_die.ability.current_pip or card.config.center.pip_index]
+            = card.config.center_key
+            Sagatro.get_pip_abilities(leftmost_die, {old_pip})
+            if card.ability.sgt_eternal_pip then
+                leftmost_die.ability[card.config.center_key].sgt_eternal_pip = true
+            end
+            if card.config.center_key == Sagatro.get_current_pip(leftmost_die) then
+                if card.ability.sgt_eternal_pip then
+                    leftmost_die:add_sticker("sgt_eternal_pip", true)
+                end
+                if card.config.center.pip_add_to_deck and type(card.config.center.pip_add_to_deck) == "function" then
+                    card.config.center:pip_add_to_deck(leftmost_die)
+                end
+            end
+            Sagatro.update_pip(leftmost_die, leftmost_die.ability.current_pip)
+            play_sound('timpani')
+            if edition and not leftmost_die.edition then
+                leftmost_die:set_edition(edition, true)
+            else
+                leftmost_die:juice_up()
+            end
+            G.E_MANAGER:add_event(Event({
+                trigger = "after",
+                delay = 0.5,
+                func = function()
+                    SMODS.destroy_cards(card, {immediate = true})
+                    if e.config.id == "buy_and_apply" and card.cost > 0 then
+                        ease_dollars(-card.cost)
+                    end
+                    return true
+                end
+            }))
+        else
+            Sagatro.FUNCS.change_die_pips(leftmost_die, card, e.config.id == "buy_and_apply")
+        end
+    end
+end
+
+Sagatro.FUNCS.pip_can_apply = function(e)
+    local card = e.config.ref_table
+    local leftmost_die = nil
+    local has_die = false
+    for _, v in ipairs(G.jokers.cards) do
+        if v.ability.set == "sgt_Die" then
+            has_die = true
+            leftmost_die = v
+            break
+        end
+    end
+    if e.config.id == "buy_and_apply" then
+        if card.cost > G.GAME.dollars - G.GAME.bankrupt_at and card.cost > 0 then
+            has_die = false
+        end
+    end
+    if leftmost_die then
+        ---@type boolean[]
+        local eternal_map = {}
+        for _, v in ipairs(leftmost_die.ability.pip_list) do
+            table.insert(eternal_map, leftmost_die.ability[v].sgt_eternal_pip or false)
+        end
+        if Sagatro.allow_any_pip_index(card) then
+            for _, v in ipairs(eternal_map) do
+                if v then
+                    has_die = false
+                else
+                    has_die = true
+                    break
+                end
+            end
+        else
+            has_die = not eternal_map[card.config.center.pip_index]
+        end
+    end
+    if has_die then
+        e.config.colour = G.C.DICE_ROLLER
+        e.config.button = 'pip_apply'
     else
         e.config.colour = G.C.UI.BACKGROUND_INACTIVE
         e.config.button = nil
@@ -1200,6 +1655,7 @@ end
 function create_UIBox_storylines(mod_id)
     return SMODS.card_collection_UIBox(Sagatro.get_storyline_pool(mod_id), {3,3}, {
         no_materialize = true,
+        hide_single_page = true,
         h_mod = 0.95,
     })
 end
@@ -1208,6 +1664,57 @@ Sagatro.FUNCS.your_collection_storylines = function()
 	G.SETTINGS.paused = true
 	G.FUNCS.overlay_menu{
         definition = create_UIBox_storylines(G.ACTIVE_MOD_UI and G.ACTIVE_MOD_UI.id or nil),
+	}
+end
+
+function create_UIBox_die_pips(_card, changing_pip, buy_and_apply)
+    local pool, pool_args = {}, {}
+    for _, pip_key in ipairs(_card.ability.pip_list or {}) do
+        table.insert(pool, G.P_CENTERS[pip_key])
+        table.insert(pool_args, copy_table(_card.ability[pip_key]))
+    end
+    if next(pool) then
+        return SMODS.card_collection_UIBox(pool, {3,3}, {
+            no_materialize = true,
+            modify_card = function(card, center, i, j)
+                card.ability.extra_slots_used = 0
+                for k, v in pairs(pool_args[(j-1)*3+i]) do
+                    card.ability[k] = v
+                    if k == "sgt_eternal_pip" then
+                        card:add_sticker("sgt_eternal_pip", true)
+                    end
+                end
+                if changing_pip and not card.ability.sgt_eternal_pip then
+                    local click = card.click
+                    function card:click()
+                        click(self)
+                        local old_current = _card.ability.current_pip
+                        Sagatro.update_pip(_card, (j-1)*3+i)
+                        Sagatro.FUNCS.pip_apply{config = {ref_table = changing_pip, final_step = true, id = buy_and_apply and "buy_and_apply"}}
+                        Sagatro.update_pip(_card, old_current)
+                        G.FUNCS.exit_overlay_menu()
+                    end
+                end
+            end,
+            hide_single_page = true,
+            changing_pip = not not changing_pip,
+            h_mod = 0.95,
+            back_func = 'exit_overlay_menu',
+        })
+    end
+end
+
+Sagatro.FUNCS.view_die_pips = function(card)
+	G.SETTINGS.paused = true
+	G.FUNCS.overlay_menu{
+        definition = create_UIBox_die_pips(card),
+	}
+end
+
+Sagatro.FUNCS.change_die_pips = function(card, changing_pip, buy_and_apply)
+	G.SETTINGS.paused = true
+	G.FUNCS.overlay_menu{
+        definition = create_UIBox_die_pips(card, changing_pip, buy_and_apply),
 	}
 end
 
@@ -1775,11 +2282,23 @@ SMODS.DrawStep {
         if self.children.transform_button then
             self.children.transform_button:draw()
         end
+        if self.children.roll_button then
+            self.children.roll_button:draw()
+        end
+        if self.children.apply_button then
+            self.children.apply_button:draw()
+        end
+        if self.children.buy_and_apply_button and self.highlighted then
+            self.children.buy_and_apply_button:draw()
+        end
     end,
 }
 SMODS.draw_ignore_keys.movement_buttons = true
 SMODS.draw_ignore_keys.switch_button = true
 SMODS.draw_ignore_keys.transform_button = true
+SMODS.draw_ignore_keys.roll_button = true
+SMODS.draw_ignore_keys.apply_button = true
+SMODS.draw_ignore_keys.buy_and_apply_button = true
 
 SMODS.DrawStep {
     key = 'eldritch_shine',
@@ -1958,6 +2477,26 @@ SMODS.DrawStep {
                 scale_mod,
                 rotate_mod
             )
+        end
+        if self.ability.set == "sgt_Die" then
+            local pip = Sagatro.get_current_pip(self)
+            if G.P_CENTERS[pip] and G.P_CENTERS[pip].soul_pos then
+                local scale_mod = 0.07 + 0.02*math.sin(1.8*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL - math.floor(G.TIMERS.REAL))*math.pi*14)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^3
+                local rotate_mod = 0.05*math.sin(1.219*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL)*math.pi*5)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^2
+
+                if type(G.P_CENTERS[pip].soul_pos.draw) == 'function' then
+                    G.P_CENTERS[pip].soul_pos.draw(self, scale_mod, rotate_mod)
+                elseif self.children.floating_sprite then
+                    self.children.floating_sprite:draw_shader('dissolve',0, nil, nil, self.children.center,scale_mod, rotate_mod,nil, 0.1 + 0.03*math.sin(1.8*G.TIMERS.REAL),nil, 0.6)
+                    self.children.floating_sprite:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+                end
+                if self.edition then 
+                    local edition = G.P_CENTERS[self.edition.key]
+                    if edition.apply_to_float and self.children.floating_sprite then
+                        self.children.floating_sprite:draw_shader(edition.shader, nil, nil, nil, self.children.center, scale_mod, rotate_mod)                    
+                    end
+                end
+            end
         end
     end,
     conditions = { vortex = false, facing = "front" },

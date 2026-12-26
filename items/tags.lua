@@ -1,3 +1,4 @@
+---@type SMODS.Tag
 local progress_pie = {
     key = "progress_pie",
     name = "Progress Chart",
@@ -19,6 +20,7 @@ local progress_pie = {
     end,
 }
 
+---@type SMODS.Tag
 local progress_pie_iw = {
     key = "progress_pie_iw",
     name = "Progress Chart",
@@ -40,6 +42,7 @@ local progress_pie_iw = {
     end,
 }
 
+---@type SMODS.Tag
 local enchantment = {
     key = "enchantment",
     name = "Enchantment",
@@ -76,12 +79,14 @@ local enchantment = {
     end,
 }
 
+---@type SMODS.Tag
 local holy = {
     key = "holy",
     name = "Holy Tag",
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 0, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -110,12 +115,14 @@ local holy = {
     end,
 }
 
+---@type SMODS.Tag
 local ghostly = {
     key = "ghostly",
     name = "Ghostly Tag",
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 1, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -144,12 +151,14 @@ local ghostly = {
     end,
 }
 
+---@type SMODS.Tag
 local alien = {
     key = "alien",
     name = "Alien Tag",
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 2, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then
@@ -178,12 +187,14 @@ local alien = {
     end,
 }
 
+---@type SMODS.Tag
 local obscure = {
     key = "obscure",
     name = "Obscure Tag",
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 3, y = 0},
+    attributes = {"generation", "joker", "rarity"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'store_joker_create' then
@@ -216,12 +227,14 @@ local obscure = {
     end,
 }
 
+---@type SMODS.Tag
 local spell = {
     key = "spell",
     name = "Spell Tag",
     artist_credits = {"huythekiller"},
     atlas = "tags",
     pos = {x = 4, y = 0},
+    attributes = {"booster"},
     min_ante = 2,
     apply = function(self, tag, context)
         if context.type == 'new_blind_choice' then

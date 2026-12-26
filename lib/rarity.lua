@@ -1,3 +1,4 @@
+---@type SMODS.Rarity
 local trivial = {
     key = "trivial",
     badge_colour = G.C.SGT_TRIVIAL,
@@ -11,6 +12,7 @@ local trivial = {
     end,
 }
 
+---@type SMODS.Rarity
 local obscure = {
     key = "obscure",
     badge_colour = G.C.SGT_OBSCURE,
@@ -21,9 +23,21 @@ local obscure = {
     end,
 }
 
+---@type SMODS.Rarity
 local esoteric = {
     key = "esoteric",
     badge_colour = G.C.SGT_ESOTERIC,
+    default_weight = 0,
+    pools = { ["Joker"] = false },
+    get_weight = function(self, weight, object_type)
+        return weight
+    end,
+}
+
+---@type SMODS.Rarity
+local unknown = {
+    key = "unknown",
+    badge_colour = G.C.PURPLE,
     default_weight = 0,
     pools = { ["Joker"] = false },
     get_weight = function(self, weight, object_type)
@@ -35,6 +49,7 @@ local rarity_table = {
     trivial,
     obscure,
     esoteric,
+    unknown,
 }
 
 for _, v in ipairs(rarity_table) do

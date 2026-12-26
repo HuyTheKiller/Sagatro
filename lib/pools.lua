@@ -13,6 +13,7 @@ SAGA_GROUP_POOL = {
     story_starter = "Story Starter",
     pmirror = "Pocket Mirror",
     misc = "Saga Miscellaneous",
+    omd = "One More Die",
 }
 
 for _, v in pairs(SAGA_GROUP_POOL) do

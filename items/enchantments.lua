@@ -1,3 +1,4 @@
+---@type SMODS.ConsumableType
 local enchantment = {
     key = "sgt_Enchantment",
     primary_colour = HEX("742fc0"),
@@ -16,10 +17,28 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
+local un_enchantment = {
+    key = "sgt_Enchantment",
+    atlas = "enchantments",
+    pos = {x = 2, y = 1},
+    no_overlay = true,
+}
+
+local undiscovered_sprite_table = {
+    un_enchantment,
+}
+
+for _, v in ipairs(undiscovered_sprite_table) do
+    SMODS.UndiscoveredSprite(v)
+end
+
+---@type Sagatro.Enchantment
 local fortification = {
     key = "fortification",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"chips", "rank", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -29,10 +48,12 @@ local fortification = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local empowerment = {
     key = "empowerment",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"mult", "rank", "jack", "queen", "king", "face"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -42,10 +63,12 @@ local empowerment = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local abundance = {
     key = "abundance",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"economy"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -55,10 +78,12 @@ local abundance = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local foresight = {
     key = "foresight",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"hand_size"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -110,10 +135,12 @@ local foresight = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local mercy = {
     key = "mercy",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"play_limit", "discard_limit"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -176,10 +203,12 @@ local mercy = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local cruelty = {
     key = "cruelty",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"play_limit", "discard_limit"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -242,18 +271,22 @@ local cruelty = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local echo = {
     key = "echo",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"retrigger"},
     use_funcs = {},
     undo_funcs = {},
 }
 
+---@type Sagatro.Enchantment
 local reflection = {
     key = "reflection",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements", "editions", "seals"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -275,10 +308,12 @@ local reflection = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local alchemy = {
     key = "alchemy",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -290,10 +325,12 @@ local alchemy = {
     end,
 }   
 
+---@type Sagatro.Enchantment
 local binding = {
     key = "binding",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"chance", "destroy_card", "mod_chance", "enhancements"},
     use_funcs = {
         function(self, card, area, copier) end,
         function(self, card, area, copier) end,
@@ -329,18 +366,22 @@ local binding = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local warding = {
     key = "warding",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"debuff"},
     use_funcs = {},
     undo_funcs = {},
 }
 
+---@type Sagatro.Enchantment
 local blessing = {
     key = "blessing",
     artist_credits = {"huycorn"},
     max_level = 2,
+    attributes = {"modify_weight"},
     use_funcs = {
         function(self, card, area, copier)
             G.GAME.modifiers.sgt_enchantment_boost = self:loc_vars({}, card).vars[4]
@@ -369,10 +410,12 @@ local blessing = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local awakening = {
     key = "awakening",
     artist_credits = {"huycorn"},
     max_level = 4,
+    attributes = {"modify_card", "enhancements", "editions", "seals"},
     use_funcs = {},
     undo_funcs = {},
     loc_vars = function(self, info_queue, card)
@@ -382,9 +425,11 @@ local awakening = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local warehouse = {
     key = "warehouse",
     artist_credits = {"huycorn"},
+    attributes = {"consumeable_slot"},
     max_level = 4,
     use_funcs = {
         function(self, card, area, copier)
@@ -437,10 +482,12 @@ local warehouse = {
     end,
 }
 
+---@type Sagatro.Enchantment
 local expansion = {
     key = "expansion",
     artist_credits = {"huycorn"},
     max_level = 3,
+    attributes = {"joker_slot"},
     use_funcs = {
         function(self, card, area, copier)
             local amount = Sagatro.get_next_level(card, self)
@@ -511,23 +558,27 @@ for _, v in ipairs(enchantment_table) do
 end
 
 
+---@type SMODS.Voucher
 local apprentice = {
     key = "apprentice",
     name = "Apprentice",
     artist_credits = {"huycorn"},
     atlas = "enchantments",
     pos = {x = 0, y = 1},
+    attributes = {"booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
 }
 
+---@type SMODS.Voucher
 local wizard = {
     key = "wizard",
     name = "Wizard",
     artist_credits = {"huycorn"},
     atlas = "enchantments",
     pos = {x = 1, y = 1},
+    attributes = {"shop", "sgt_enchantment"},
     config = {extra = {rate = 1, slots = 4}},
     requires = {"v_sgt_apprentice"},
     redeem = function(self, card)

@@ -1,11 +1,24 @@
 if SMODS.Attribute then
+    -- General atrributes
     SMODS.Attribute{key = "emult"}
     SMODS.Attribute{key = "debuff"}
     SMODS.Attribute{key = "position"}
     SMODS.Attribute{key = "shop_slot"}
+    SMODS.Attribute{key = "buy_value"}
+    SMODS.Attribute{key = "play_limit"}
     SMODS.Attribute{key = "modify_ante"}
     SMODS.Attribute{key = "modify_joker"}
+    SMODS.Attribute{key = "discard_limit"}
     SMODS.Attribute{key = "modify_weight"}
     SMODS.Attribute{key = "consumable_slot"}
     SMODS.Attribute{key = "booster_pack_slot"}
+    -- Mod-related attributes
+    SMODS.Attribute{key = "divinatio"}
+    SMODS.Attribute{key = "celestara"}
+    SMODS.Attribute{key = "eldritch"}
+    SMODS.Attribute{key = "wish"}
+    SMODS.Attribute{key = "supply"}
+    SMODS.Attribute{key = "sgt_enchantment"}
+    SMODS.Attribute{key = "sgt_die"}
+    SMODS.Attribute{key = "pips"}
 end

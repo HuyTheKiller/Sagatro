@@ -1,3 +1,4 @@
+---@type SMODS.ConsumableType
 local divinatio = {
     key = "Divinatio",
     primary_colour = HEX("f4ff00"),
@@ -8,6 +9,7 @@ local divinatio = {
     default = "c_sgt_iustitia_sacra",
 }
 
+---@type SMODS.ConsumableType
 local celestara = {
     key = "Celestara",
     primary_colour = HEX("0a126b"),
@@ -18,6 +20,7 @@ local celestara = {
     default = "c_sgt_argyra",
 }
 
+---@type SMODS.ConsumableType
 local eldritch = {
     key = "Eldritch",
     primary_colour = HEX("e264f9"),
@@ -38,18 +41,21 @@ for _, v in ipairs(consumabletype_table) do
     SMODS.ConsumableType(v)
 end
 
+---@type SMODS.UndiscoveredSprite
 local un_divinatio = {
     key = "Divinatio",
     atlas = "ultra",
     pos = {x = 7, y = 5},
 }
 
+---@type SMODS.UndiscoveredSprite
 local un_celestara = {
     key = "Celestara",
     atlas = "ultra",
     pos = {x = 7, y = 7},
 }
 
+---@type SMODS.UndiscoveredSprite
 local un_uneldritch = {
     key = "Eldritch",
     atlas = "ultra",
@@ -66,12 +72,14 @@ for _, v in ipairs(undiscovered_sprite_table) do
     SMODS.UndiscoveredSprite(v)
 end
 
+---@type SMODS.Consumable
 local exodium = {
     key = 'exodium',
     name = "Exodium",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 0 },
+    attributes = {"generation", "tarot", "planet", "divinatio", "celestara", "consumable"},
     cost = 4,
     can_use = function(self, card)
         return (G.consumeables.config.card_limit > #G.consumeables.cards and G.GAME.last_tarot_planet_divinatio_celestara
@@ -123,12 +131,14 @@ local exodium = {
     end,
 }
 
+---@type SMODS.Consumable
 local dominus_ars = {
     key = 'dominus_ars',
     name = "Dominus Ars",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_ancient_lucky', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -137,12 +147,14 @@ local dominus_ars = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacra_sapientia = {
     key = 'sacra_sapientia',
     name = "Sacra Sapientia",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 2, y = 0 },
+    attributes = {"generation", "celestara", "consumable"},
     cost = 4,
     config = { planets = 2 },
     can_use = function(self, card)
@@ -175,12 +187,14 @@ local sacra_sapientia = {
     end,
 }
 
+---@type SMODS.Consumable
 local regina_caeli = {
     key = 'regina_caeli',
     name = "Regina Caeli",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 3, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_exponent', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -189,12 +203,14 @@ local regina_caeli = {
     end,
 }
 
+---@type SMODS.Consumable
 local rex_divinus = {
     key = 'rex_divinus',
     name = "Rex Divinus",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 4, y = 0 },
+    attributes = {"generation", "divinatio", "consumable"},
     cost = 4,
     config = { divinatio = 2 },
     can_use = function(self, card)
@@ -221,12 +237,14 @@ local rex_divinus = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacerdos = {
     key = 'sacerdos',
     name = "Sacerdos",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 5, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_favor', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -235,12 +253,14 @@ local sacerdos = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacra_nexus = {
     key = 'sacra_nexus',
     name = "Sacra Nexus",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 6, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_strange', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -249,12 +269,14 @@ local sacra_nexus = {
     end,
 }
 
+---@type SMODS.Consumable
 local triumpus = {
     key = 'triumpus',
     name = "Triumpus",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 7, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_titanium', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -263,12 +285,14 @@ local triumpus = {
     end,
 }
 
+---@type SMODS.Consumable
 local vitus_aeterna = {
     key = 'vitus_aeterna',
     name = "Vitus Aeterna",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 8, y = 0 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_nyx_glass', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -277,12 +301,14 @@ local vitus_aeterna = {
     end,
 }
 
+---@type SMODS.Consumable
 local lux_veritatix = {
     key = 'lux_veritatix',
     name = "Lux Veritatix",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 9, y = 0 },
+    attributes = {"economy"},
     cost = 4,
     config = { dollars = 25 },
     can_use = function(self, card)
@@ -306,12 +332,14 @@ local lux_veritatix = {
     end,
 }
 
+---@type SMODS.Consumable
 local orbis_fatum = {
     key = 'orbis_fatum',
     name = "Orbis Fatum",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 1 },
+    attributes = {"joker", "editions", "chance"},
     cost = 4,
     update = function(self, card, dt)
         if G.STAGE == G.STAGES.RUN then
@@ -366,12 +394,14 @@ local orbis_fatum = {
     end,
 }
 
+---@type SMODS.Consumable
 local iustitia_sacra = {
     key = 'iustitia_sacra',
     name = "Iustitia Sacra",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 1 },
+    attributes = {"modify_card", "rank"},
     cost = 4,
     config = {mod_conv = 'up_down_rank', uses = 5, max_highlighted = 2},
     keep_on_use = function(self, card)
@@ -449,12 +479,14 @@ local iustitia_sacra = {
     end,
 }
 
+---@type SMODS.Consumable
 local sacrificium = {
     key = "sacrificium",
     name = "Sacrificium",
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 2, y = 1},
+    attributes = {"destroy_card"},
     cost = 4,
     config = {max_highlighted = 5},
     use = function(self, card, area, copier)
@@ -482,12 +514,14 @@ local sacrificium = {
     end,
 }
 
+---@type SMODS.Consumable
 local trasitus = {
     key = "trasitus",
     name = "Trasitus",
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 3, y = 1},
+    attributes = {"modify_card", "position"},
     cost = 4,
     config = {mod_conv = 'card', max_highlighted = 3, min_highlighted = 2},
     use = function(self, card, area, copier)
@@ -560,12 +594,14 @@ local trasitus = {
     end,
 }
 
+---@type SMODS.Consumable
 local concordia = {
     key = "concordia",
     name = "Concordia",
     set = 'Divinatio',
     atlas = "ultra",
     pos = {x = 4, y = 1},
+    attributes = {"economy", "joker", "buy_value"},
     cost = 4,
     config = {money = 0, max_money = 40},
     update = function(self, card, dt)
@@ -597,24 +633,26 @@ local concordia = {
     end,
     loc_vars = function(self, info_queue, card)
         if G.STAGE == G.STAGES.RUN then
-            card.ability.money = 0
+            local _money = 0
             for i = 1, #G.jokers.cards do
-                card.ability.money = card.ability.money + G.jokers.cards[i].cost
+                _money = _money + G.jokers.cards[i].cost
             end
-            card.ability.money = math.min(card.ability.money, card.ability.max_money)
+            _money = math.min(_money, card.ability.max_money)
         else
-            card.ability.money = 0
+            _money = 0
         end
-        return {vars = {card.ability.money, card.ability.max_money}}
+        return {vars = {_money, card.ability.max_money}}
     end,
 }
 
+---@type SMODS.Consumable
 local umba_aeterna = {
     key = 'umba_aeterna',
     name = "Umba Aeterna",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 5, y = 1 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_platinum', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -623,12 +661,14 @@ local umba_aeterna = {
     end,
 }
 
+---@type SMODS.Consumable
 local runis_sacris = {
     key = 'runis_sacris',
     name = "Runis Sacris",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 6, y = 1 },
+    attributes = {"enhancements", "modify_card"},
     cost = 4,
     config = {mod_conv = 'm_sgt_abyss_stone', max_highlighted = 1},
     loc_vars = function(self, info_queue, card)
@@ -637,12 +677,14 @@ local runis_sacris = {
     end,
 }
 
+---@type SMODS.Consumable
 local stella_divina = {
     key = 'stella_divina',
     name = "Stell Divina",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 7, y = 1 },
+    attributes = {"modify_card", "suit", "diamonds"},
     cost = 4,
     config = {suit_conv = 'Diamonds', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -650,12 +692,14 @@ local stella_divina = {
     end,
 }
 
+---@type SMODS.Consumable
 local luna_mystica = {
     key = 'luna_mystica',
     name = "Luna Mystica",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 8, y = 1 },
+    attributes = {"modify_card", "suit", "clubs"},
     cost = 4,
     config = {suit_conv = 'Clubs', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -663,12 +707,14 @@ local luna_mystica = {
     end,
 }
 
+---@type SMODS.Consumable
 local sol_invictus = {
     key = 'sol_invictus',
     name = "Sol Invictus",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 9, y = 1 },
+    attributes = {"modify_card", "suit", "hearts"},
     cost = 4,
     config = {suit_conv = 'Hearts', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -676,12 +722,14 @@ local sol_invictus = {
     end,
 }
 
+---@type SMODS.Consumable
 local utima_vox = {
     key = 'utima_vox',
     name = "Utima Vox",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 0, y = 2 },
+    attributes = {"booster"},
     cost = 4,
     can_use = function(self, card)
         return not G.GAME.pending_mega_buffoon
@@ -703,12 +751,14 @@ local utima_vox = {
     end,
 }
 
+---@type SMODS.Consumable
 local aeternum = {
     key = 'aeternum',
     name = "Aeternum",
     set = 'Divinatio',
     atlas = "ultra",
     pos = { x = 1, y = 2 },
+    attributes = {"modify_card", "suit", "spades"},
     cost = 4,
     config = {suit_conv = 'Spades', max_highlighted = 5},
     loc_vars = function(self, info_queue, card)
@@ -716,6 +766,7 @@ local aeternum = {
     end,
 }
 
+---@type SMODS.Consumable
 local anima = {
     key = "anima",
     name = "Anima",
@@ -766,6 +817,7 @@ local anima = {
     end,
 }
 
+---@type SMODS.Consumable
 local argyra = {
     key = "argyra",
     name = "Argyra",
@@ -773,6 +825,7 @@ local argyra = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 1, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Pair", resonance = {"Three of a Kind", "Full House"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -904,6 +957,7 @@ local argyra = {
     end,
 }
 
+---@type SMODS.Consumable
 local sulvatera = {
     key = "sulvatera",
     name = "Sulvatera",
@@ -911,6 +965,7 @@ local sulvatera = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 2, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Three of a Kind", dissonance = {"Pair"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1043,6 +1098,7 @@ local sulvatera = {
     end,
 }
 
+---@type SMODS.Consumable
 local terranora = {
     key = "terranora",
     name = "Terranora",
@@ -1050,6 +1106,7 @@ local terranora = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 3, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Full House", dissonance = {"Pair", "Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1179,6 +1236,7 @@ local terranora = {
     end,
 }
 
+---@type SMODS.Consumable
 local valora = {
     key = "valora",
     name = "Valora",
@@ -1186,6 +1244,7 @@ local valora = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 4, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Four of a Kind", resonance = {"Full House"}, dissonance = {"Flush"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1314,6 +1373,7 @@ local valora = {
     end,
 }
 
+---@type SMODS.Consumable
 local zephyria = {
     key = "zephyria",
     name = "Zephyria",
@@ -1321,6 +1381,7 @@ local zephyria = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 5, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush", resonance = {"Straight"}, dissonance = {"Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1458,6 +1519,7 @@ local zephyria = {
     end,
 }
 
+---@type SMODS.Consumable
 local chronara = {
     key = "chronara",
     name = "Chronara",
@@ -1465,6 +1527,7 @@ local chronara = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 6, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Straight", resonance = {"Flush", "Four of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1604,6 +1667,7 @@ local chronara = {
     end,
 }
 
+---@type SMODS.Consumable
 local aetheron = {
     key = "aetheron",
     name = "Aetheron",
@@ -1611,6 +1675,7 @@ local aetheron = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 7, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Two Pair", resonance = {"Straight Flush"}, dissonance = {"Five of a Kind"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1741,6 +1806,7 @@ local aetheron = {
     end,
 }
 
+---@type SMODS.Consumable
 local oceanis = {
     key = "oceanis",
     name = "Oceanis",
@@ -1748,6 +1814,7 @@ local oceanis = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 8, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Straight Flush", resonance = {"Straight", "Flush"}, dissonance = {"Two Pair"}},
     cost = 4,
     calculate = function(self, card, context)
@@ -1877,6 +1944,7 @@ local oceanis = {
     end,
 }
 
+---@type SMODS.Consumable
 local lonestra = {
     key = "lonestra",
     name = "Lonestra",
@@ -1884,6 +1952,7 @@ local lonestra = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 9, y = 6},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "High Card"},
     cost = 4,
     calculate = function(self, card, context)
@@ -2026,6 +2095,7 @@ local lonestra = {
     end,
 }
 
+---@type SMODS.Consumable
 local mystara = {
     key = "mystara",
     name = "Mystara",
@@ -2033,6 +2103,7 @@ local mystara = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 9, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Five of a Kind", resonance = {"Two Pair", "Flush Five"}, perma_x_mult_mod = 0.1, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2158,6 +2229,7 @@ local mystara = {
     end,
 }
 
+---@type SMODS.Consumable
 local ceratek = {
     key = "ceratek",
     name = "Ceratek",
@@ -2165,6 +2237,7 @@ local ceratek = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 8, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush House", dissonance = {"Four of a Kind", "Flush"}, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2286,6 +2359,7 @@ local ceratek = {
     end,
 }
 
+---@type SMODS.Consumable
 local discordia = {
     key = "discordia",
     name = "Discordia",
@@ -2293,6 +2367,7 @@ local discordia = {
     set = "Celestara",
     atlas = "ultra",
     pos = {x = 6, y = 7},
+    attributes = {"hand_type", "hand_level", "space"},
     config = {hand_type = "Flush Five", dissonance = {"Five of a Kind"}, softlock = true},
     cost = 4,
     calculate = function(self, card, context)
@@ -2421,6 +2496,7 @@ local discordia = {
     end,
 }
 
+---@type SMODS.Consumable
 local soltera = {
     key = "soltera",
     name = "Soltera",
@@ -2471,12 +2547,14 @@ local soltera = {
     end,
 }
 
+---@type SMODS.Consumable
 local demon = {
     key = 'demon',
     name = "Demon",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 0, y = 3 },
+    attributes = {"generation", "rank", "jack", "queen", "king", "face", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 3},
     can_use = function(self, card)
@@ -2516,12 +2594,14 @@ local demon = {
     end,
 }
 
+---@type SMODS.Consumable
 local merciless = {
     key = 'merciless',
     name = "Merciless",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 1, y = 3 },
+    attributes = {"generation", "rank", "ace", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 2},
     can_use = function(self, card)
@@ -2555,12 +2635,14 @@ local merciless = {
     end,
 }
 
+---@type SMODS.Consumable
 local chanting = {
     key = 'chanting',
     name = "Chanting",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 2, y = 3 },
+    attributes = {"generation", "rank", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "playing_card", "destroy_card", "editions"},
     cost = 6,
     config = {extra = 4},
     can_use = function(self, card)
@@ -2600,12 +2682,14 @@ local chanting = {
     end,
 }
 
+---@type SMODS.Consumable
 local amulet = {
     key = 'amulet',
     name = "Amulet",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 3, y = 3 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Platinum'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -2645,12 +2729,14 @@ local amulet = {
     end,
 }
 
+---@type SMODS.Consumable
 local emanate = {
     key = 'emanate',
     name = "Emanate",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 4, y = 3 },
+    attributes = {"modify_card", "editions", "destroy_card", "chance"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2682,12 +2768,14 @@ local emanate = {
     end,
 }
 
+---@type SMODS.Consumable
 local spectre = {
     key = 'spectre',
     name = "Spectre",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 5, y = 3 },
+    attributes = {"generation", "joker", "lose_economy"},
     cost = 6,
     can_use = function(self, card)
         return G.jokers.config.card_limit > #G.jokers.cards
@@ -2714,12 +2802,14 @@ local spectre = {
     end,
 }
 
+---@type SMODS.Consumable
 local magiseal = {
     key = 'magiseal',
     name = "Magiseal",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 6, y = 3 },
+    attributes = {"modify_card", "suit"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2781,12 +2871,14 @@ local magiseal = {
     end,
 }
 
+---@type SMODS.Consumable
 local lexicon = {
     key = 'lexicon',
     name = "Lexicon",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 7, y = 3 },
+    attributes = {"modify_card", "rank", "hand_size"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2849,12 +2941,14 @@ local lexicon = {
     end,
 }
 
+---@type SMODS.Consumable
 local substance = {
     key = 'substance',
     name = "Substance",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 8, y = 3 },
+    attributes = {"joker", "editions", "hand_size"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -2889,12 +2983,14 @@ local substance = {
     end,
 }
 
+---@type SMODS.Consumable
 local slaughter = {
     key = 'slaughter',
     name = "Slaughter",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 9, y = 3 },
+    attributes = {"destroy_card", "economy"},
     cost = 6,
     config = {dollars = 4},
     can_use = function(self, card)
@@ -2922,12 +3018,14 @@ local slaughter = {
     end,
 }
 
+---@type SMODS.Consumable
 local crux_ansata = {
     key = 'crux_ansata',
     name = "Crux Ansata",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 0, y = 4 },
+    attributes = {"generation", "joker", "destroy_card"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -3013,12 +3111,14 @@ local crux_ansata = {
     end,
 }
 
+---@type SMODS.Consumable
 local repetite = {
     key = 'repetite',
     name = "Repetite",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 1, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Blood'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3058,12 +3158,14 @@ local repetite = {
     end,
 }
 
+---@type SMODS.Consumable
 local megahex = {
     key = 'megahex',
     name = "Megahex",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 2, y = 4 },
+    attributes = {"joker", "editions", "destroy_card"},
     cost = 6,
     config = {max_highlighted = 1},
     can_use = function(self, card)
@@ -3109,12 +3211,14 @@ local megahex = {
     end,
 }
 
+---@type SMODS.Consumable
 local haze = {
     key = 'haze',
     name = "Haze",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 3, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Space'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3154,12 +3258,14 @@ local haze = {
     end,
 }
 
+---@type SMODS.Consumable
 local cartomancy = {
     key = 'cartomancy',
     name = "Cartomancy",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 4, y = 4 },
+    attributes = {"modify_card", "seals"},
     cost = 6,
     config = {extra = {seal = 'sgt_Cyan'}, max_highlighted = 1},
     use = function(self, card, area, copier)
@@ -3199,12 +3305,14 @@ local cartomancy = {
     end,
 }
 
+---@type SMODS.Consumable
 local exotic = {
     key = 'exotic',
     name = "Exotic",
     set = 'Eldritch',
     atlas = "ultra",
     pos = { x = 5, y = 4 },
+    attributes = {"generation", "playing_card"},
     cost = 6,
     config = {max_highlighted = 1, extra = {cards = 1}},
     use = function(self, card, area, copier)
@@ -3236,6 +3344,7 @@ local exotic = {
     end,
 }
 
+---@type SMODS.Consumable
 local sinister = {
     key = "sinister",
     name = "The Sinister",
@@ -3285,6 +3394,7 @@ local sinister = {
     end,
 }
 
+---@type SMODS.Consumable
 local void_hole = {
     key = "void_hole",
     name = "Void Hole",
@@ -3678,12 +3788,14 @@ for _, v in ipairs(consumable_table) do
     SMODS.Consumable(v)
 end
 
+---@type SMODS.Enhancement
 local favor = {
     key = "favor",
     name = "Favor Card",
     effect = "Favor",
     atlas = "ultra",
     pos = {x = 4, y = 2},
+    attributes = {"chips", "scaling"},
     config = {extra = {perma_bonus = 10}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -3705,12 +3817,14 @@ local favor = {
     end,
 }
 
+---@type SMODS.Enhancement
 local exponent = {
     key = "exponent",
     name = "Exponent Card",
     effect = "Exponent",
     atlas = "ultra",
     pos = {x = 5, y = 2},
+    attributes = {"emult"},
     config = {extra = {e_mult = 1.04}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -3728,12 +3842,14 @@ local exponent = {
     end,
 }
 
+---@type SMODS.Enhancement
 local strange = {
     key = "strange",
     name = "Strange Card",
     effect = "Strange",
     atlas = "ultra",
     pos = {x = 6, y = 2},
+    attributes = {"suit", "debuff"},
     config = {extra = {odds = 6}},
     any_suit = true,
     calculate = function(self, card, context)
@@ -3771,12 +3887,14 @@ local strange = {
     end,
 }
 
+---@type SMODS.Enhancement
 local nyx_glass = {
     key = "nyx_glass",
     name = "Nyx Glass Card",
     effect = "Nyx Glass",
     atlas = "ultra",
     pos = {x = 8, y = 2},
+    attributes = {"xmult", "scaling", "chance", "destroy_card"},
     config = {x_mult = 1.5, extra = {x_mult_mod = 0.1, odds = 50}},
     shatters = true,
     set_ability = function(self, card, initial, delay_sprites)
@@ -3814,12 +3932,14 @@ local nyx_glass = {
     end,
 }
 
+---@type SMODS.Enhancement
 local titanium = {
     key = "titanium",
     name = "Titanium Card",
     effect = "Titanium",
     atlas = "ultra",
     pos = {x = 9, y = 2},
+    attributes = {"xmult", "scaling"},
     config = {h_x_mult = 1.5, extra = {h_x_mult_mod = 0.25, held_in_hand_ge = 7}, immutable = {base_h_x_mult = 1.5}},
     set_ability = function(self, card, initial, delay_sprites)
         card.ability.h_x_mult = card.ability.immutable.base_h_x_mult
@@ -3839,12 +3959,14 @@ local titanium = {
     end,
 }
 
+---@type SMODS.Enhancement
 local abyss_stone = {
     key = "abyss_stone",
     name = "Abyss Stone Card",
     effect = "Abyss Stone",
     atlas = "ultra",
     pos = {x = 4, y = 5},
+    attributes = {"chips", "scaling"},
     config = {abyss_stone_tally = 0, bonus = 50, extra = {bonus_mod = 25}, immutable = {base_bonus = 50}},
     replace_base_card = true,
     override_base_rank = true,
@@ -3872,8 +3994,11 @@ local abyss_stone = {
     end,
     generate_ui = function(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
         local always_show = self.config and self.config.always_show or {}
-        if specific_vars and specific_vars.nominal_chips and not self.replace_base_card then
+        if specific_vars and specific_vars.nominal_chips and not self.replace_base_card and not (card and card.ability.sgt_undefined) then
             localize { type = 'other', key = 'card_chips', nodes = desc_nodes, vars = { specific_vars.nominal_chips } }
+        end
+        if not self.replace_base_card and card and card.ability.sgt_undefined then
+            localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
         end
         SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
         if specific_vars and specific_vars.bonus_chips then
@@ -3919,13 +4044,14 @@ local abyss_stone = {
     end,
 }
 
+---@type SMODS.Enhancement
 local platinum = {
     key = "platinum",
     name = "Platinum Card",
     effect = "Platinum",
     atlas = "ultra",
     pos = {x = 5, y = 5},
-    config = {d_dollars = 3},
+    config = {d_dollars = 3, h_dollars = 3},
     calculate = function(self, card, context)
         if context.discard and not context.other_card.debuff and context.other_card == card then
             ease_dollars(card.ability.d_dollars)
@@ -3943,12 +4069,14 @@ local platinum = {
     end,
 }
 
+---@type SMODS.Enhancement
 local ancient_lucky = {
     key = "ancient_lucky",
     name = "Ancient Lucky Card",
     effect = "Ancient Lucky",
     atlas = "ultra",
     pos = {x = 7, y = 2},
+    attributes = {"mult", "economy", "scaling", "chance"},
     config = {extra = {perma_mult = 5, perma_p_dollars = 5, mult_odds = 5, dollar_odds = 15}},
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
@@ -4001,12 +4129,14 @@ local ancient_lucky = {
     end,
 }
 
+---@type SMODS.Enhancement
 local crystal = {
     key = "crystal",
     name = "Crystal Card",
     effect = "Crystal",
     atlas = "ultra",
     pos = {x = 4, y = 7},
+    attributes = {"xchips", "scaling"},
     config = {x_chips = 1.25, extra = {x_chip_mod = 0.25}, immutable = {base_x_chips = 1.25}},
     shatters = true,
     set_ability = function(self, card, initial, delay_sprites)
@@ -4038,12 +4168,14 @@ local crystal = {
     end,
 }
 
+---@type SMODS.Enhancement
 local gravistone = {
     key = "gravistone",
     name = "Gravistone Card",
     effect = "Gravistone",
     atlas = "ultra",
     pos = {x = 5, y = 7},
+    attributes = {"chips", "play_limit", "discard_limit"},
     config = {bonus = 20},
     replace_base_card = true,
     override_base_rank = true,
@@ -4095,11 +4227,13 @@ for _, v in ipairs(enhancement_table) do
     SMODS.Enhancement(v)
 end
 
+---@type SMODS.Seal
 local blood = {
     key = "Blood",
     name = "Blood Seal",
     atlas = "ultra",
     pos = {x = 1, y = 5},
+    attributes = {"retrigger"},
     badge_colour = HEX('D32720'),
     config = {extra = {retriggers = 2}},
     calculate = function(self, card, context)
@@ -4118,11 +4252,13 @@ local blood = {
     end,
 }
 
+---@type SMODS.Seal
 local cyan = {
     key = "Cyan",
     name = "Holy Seal",
     atlas = "ultra",
     pos = {x = 0, y = 5},
+    attributes = {"generation", "divinatio", "consumable", "discard"},
     badge_colour = HEX('62D7DC'),
     calculate = function(self, card, context)
         if context.discard and context.other_card == card and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -4154,11 +4290,13 @@ local cyan = {
     end,
 }
 
+---@type SMODS.Seal
 local space = {
     key = "Space",
     name = "Space Seal",
     atlas = "ultra",
     pos = {x = 2, y = 5},
+    attributes = {"generation", "celestara", "consumable"},
     badge_colour = HEX('092332'),
     calculate = function(self, card, context)
         if context.playing_card_end_of_round and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -4192,11 +4330,13 @@ local space = {
     end,
 }
 
+---@type SMODS.Seal
 local platinum = {
     key = "Platinum",
     name = "Platinum Seal",
     atlas = "ultra",
     pos = {x = 3, y = 5},
+    attributes = {"economy"},
     badge_colour = HEX('B4B4B4'),
     config = {dollars = 6},
     get_p_dollars = function(self, card)
@@ -4217,6 +4357,7 @@ local platinum = {
     end,
 }
 
+---@type SMODS.Seal
 local seal_table = {
     blood,
     cyan,
@@ -4228,23 +4369,27 @@ for _, v in ipairs(seal_table) do
     SMODS.Seal(v)
 end
 
+---@type SMODS.Voucher
 local oculus_divina = {
     key = "oculus_divina",
     name = "Oculus Divina",
     artist_credits = {"amy"},
     atlas = "ultra",
     pos = {x = 8, y = 5},
+    attributes = {"divinatio", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
 }
 
+---@type SMODS.Voucher
 local oculus_omniscientis = {
     key = "oculus_omniscientis",
     name = "Oculus Omniscientis",
     artist_credits = {"amy"},
     atlas = "ultra",
     pos = {x = 9, y = 5},
+    attributes = {"divinatio", "booster", "shop"},
     config = {extra = {rate = 2}},
     requires = {"v_sgt_oculus_divina"},
     redeem = function(self, card)
@@ -4262,23 +4407,27 @@ local oculus_omniscientis = {
     end,
 }
 
+---@type SMODS.Voucher
 local alien_life = {
     key = "alien_life",
     name = "Alien Life",
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 0, y = 7},
+    attributes = {"celestara", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
 }
 
+---@type SMODS.Voucher
 local civilization = {
     key = "civilization",
     name = "Civilization",
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 1, y = 7},
+    attributes = {"celestara", "booster", "shop"},
     config = {extra = {rate = 2}},
     requires = {"v_sgt_alien_life"},
     redeem = function(self, card)
@@ -4299,23 +4448,27 @@ local civilization = {
     end,
 }
 
+---@type SMODS.Voucher
 local shadow_oath = {
     key = "shadow_oath",
     name = "Shadow Oath",
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 8, y = 4},
+    attributes = {"eldritch", "booster"},
     in_pool = function(self, args)
         return not G.GAME.modifiers.sgt_disable_sagatro_items
     end,
 }
 
+---@type SMODS.Voucher
 local abyss_pact = {
     key = "abyss_pact",
     name = "Abyss Pact",
     artist_credits = {"huycorn"},
     atlas = "ultra",
     pos = {x = 9, y = 4},
+    attributes = {"eldritch", "booster", "shop"},
     config = {extra = {rate = 1}},
     requires = {"v_sgt_shadow_oath"},
     redeem = function(self, card)
