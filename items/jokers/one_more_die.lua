@@ -1175,12 +1175,6 @@ Sagatro.Pip{ -- Nightmarish Five (148)
         local ret = Sagatro.pip_loc_vars(info_queue, card, {extra = {"xmult_mod", "sanity", "hand_discard_sum"}})
         if G.GAME.story_mode or (G.STAGE == G.STAGES.MAIN_MENU and Sagatro.config.DisableOtherJokers) or card.displaying_save then
             ret.key = self.key.."_storymode"
-            local dice_machine = SMODS.find_card("j_sgt_dice_roller", true)[1]
-            if dice_machine then
-                info_queue[#info_queue+1] = {set = "Other", key = "sgt_sanity_meter", specific_vars = {
-                    SMODS.get_probability_vars(dice_machine, 1, 6, "detrimental_roll")
-                }}
-            end
         end
         return ret
     end,
