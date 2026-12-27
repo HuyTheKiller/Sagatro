@@ -377,8 +377,7 @@ Sagatro.Die = SMODS.Center:extend{
                 key = pip_loc_vars.key or pip_key, set = "Joker",
                 vars = pip_loc_vars.vars or {},
             }
-            if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_self_destruction
-            and G.GAME.sgt_curses.curse_sgt_self_destruction ~= "\"MANUAL_REPLACE\"" then
+            if Sagatro.has_curse("curse_sgt_self_destruction") then
                 ret.main_end = {}
                 localize{type = "other", key = "sgt_rolls_this_ante", nodes = ret.main_end, vars = {card.ability.rolls_this_ante}}
                 ret.main_end = ret.main_end[1]

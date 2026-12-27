@@ -1018,7 +1018,7 @@ Sagatro.FUNCS.dice_roller_roll = function(e)
     if Sagatro.storyline_check("one_more_die") then
         table.sort(G.hand.highlighted, function(a,b) return a.T.x < b.T.x end)
         Sagatro.mass_resolve_undefined(G.hand.highlighted, true, nil, nil, G.GAME.blind.in_blind)
-        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_unending_mayhem then
+        if Sagatro.has_curse("curse_sgt_unending_mayhem") then
             G.E_MANAGER:add_event(Event({func = function()
                 local has_die = false
                 for _, v in ipairs(G.jokers.cards) do
@@ -1029,7 +1029,7 @@ Sagatro.FUNCS.dice_roller_roll = function(e)
                         has_die = true
                     end
                 end
-                if has_die and G.GAME.sgt_curses.curse_sgt_unending_mayhem ~= "\"MANUAL_REPLACE\"" then
+                if has_die then
                     SMODS.calculate_effect({message = localize("k_roll_ex")}, G.GAME.sgt_curses.curse_sgt_unending_mayhem.tag_sprite)
                 end
             return true end}))
@@ -1130,8 +1130,7 @@ Sagatro.FUNCS.die_roll = function(e)
     if not e.config.from_automatic_roll then
         card.ability.rolls = card.ability.rolls + 1
         card.ability.rolls_this_ante = card.ability.rolls_this_ante + 1
-        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_gambling_addiction
-        and G.GAME.sgt_curses.curse_sgt_gambling_addiction ~= "\"MANUAL_REPLACE\"" then
+        if Sagatro.has_curse("curse_sgt_gambling_addiction") then
             local pos = Sagatro.get_pos(card)
             for i = pos + 1, #G.jokers.cards do
                 if G.jokers.cards[i].ability.set == "sgt_Die" then

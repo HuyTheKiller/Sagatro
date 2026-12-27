@@ -3755,8 +3755,7 @@ function Sagatro:calculate(context)
         end
     end
     if context.debuff_hand then
-        if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_dance_with_death
-        and G.GAME.sgt_curses.curse_sgt_dance_with_death ~= "\"MANUAL_REPLACE\"" then
+        if Sagatro.has_curse("curse_sgt_dance_with_death") then
             local has_detrimental = false
             for _, v in ipairs(context.full_hand) do
                 if v.edition and v.edition.key == "e_sgt_detrimental" then
@@ -5288,7 +5287,7 @@ end
 ---@param key string
 --- Removes a specified curse.
 function Sagatro.remove_curse(key)
-    if G.GAME.sgt_curses and G.GAME.sgt_curses[key] and G.GAME.sgt_curses[key] ~= "\"MANUAL_REPLACE\"" then
+    if Sagatro.has_curse(key) then
         G.GAME.sgt_curses[key]:yep('-', G.C.RED, function() return true end)
         G.GAME.sgt_curses[key].triggered = true
         G.E_MANAGER:add_event(Event({func = function()
@@ -5297,6 +5296,13 @@ function Sagatro.remove_curse(key)
             end
         return true end}))
     end
+end
+
+---@param key string
+---@return boolean
+--- Checks if a curse is active.
+function Sagatro.has_curse(key)
+    return G.GAME.sgt_curses and G.GAME.sgt_curses[key] and G.GAME.sgt_curses[key] ~= "\"MANUAL_REPLACE\""
 end
 
 function Sagatro.get_curse_pool(seed)
@@ -5554,14 +5560,12 @@ function Sagatro.delayed_func()
                 end
                 self.cost = math.max(1, math.floor((self.base_cost + self.extra_cost + total_pip_cost + 0.5)*(100-G.GAME.discount_percent)/100))
                 self.sell_cost = math.max(1, math.floor(self.cost/2)) + (self.ability.extra_value or 0)
-                if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_slums_trash
-                and G.GAME.sgt_curses.curse_sgt_slums_trash ~= "\"MANUAL_REPLACE\"" then
+                if Sagatro.has_curse("curse_sgt_slums_trash") then
                     self.cost = math.floor(self.cost/2)
                     self.sell_cost = 0
                 end
                 self.ability.roll_cost = math.max(1, math.floor((self.cost-2)/6))
-                if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_greed_incarnate
-                and G.GAME.sgt_curses.curse_sgt_greed_incarnate ~= "\"MANUAL_REPLACE\"" then
+                if Sagatro.has_curse("curse_sgt_greed_incarnate") then
                     self.ability.roll_cost = self.ability.roll_cost + G.GAME.sgt_curses.curse_sgt_greed_incarnate.config.extra_money
                 end
                 if self.ability.free_roll or G.GAME.all_free_rolls then

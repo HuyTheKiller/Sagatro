@@ -16,8 +16,7 @@ local dice_rule = {
         if G.shop_vouchers then
             G.E_MANAGER:add_event(Event({func = function()
                 local die = SMODS.create_card{key = "die_sgt_default", area = G.shop_vouchers}
-                if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_oppressive_hierarchy
-                and G.GAME.sgt_curses.curse_sgt_oppressive_hierarchy ~= "\"MANUAL_REPLACE\"" then
+                if Sagatro.has_curse("curse_sgt_oppressive_hierarchy") then
                     die:add_sticker("pinned", true)
                 end
                 create_shop_card_ui(die)
@@ -33,8 +32,7 @@ local dice_rule = {
     calculate = function(self, card, context)
         if context.starting_shop and not G.GAME.sgt_die_bought_this_ante then
             local die = SMODS.create_card{key = "die_sgt_default", area = G.shop_vouchers}
-            if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_oppressive_hierarchy
-            and G.GAME.sgt_curses.curse_sgt_oppressive_hierarchy ~= "\"MANUAL_REPLACE\"" then
+            if Sagatro.has_curse("curse_sgt_oppressive_hierarchy") then
                 die:add_sticker("pinned", true)
             end
             create_shop_card_ui(die)
@@ -118,8 +116,7 @@ SMODS.Edition{
                 dice_machine.ability.immutable.sanity = dice_machine.ability.immutable.sanity - 1
                 dice_machine:juice_up()
             end
-            if G.GAME.sgt_curses and G.GAME.sgt_curses.curse_sgt_the_cowardice
-            and G.GAME.sgt_curses.curse_sgt_the_cowardice ~= "\"MANUAL_REPLACE\"" then
+            if Sagatro.has_curse("curse_sgt_the_cowardice") then
                 G.GAME.cowardice_safe_this_hand = true
             end
         end
