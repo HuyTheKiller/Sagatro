@@ -3883,7 +3883,7 @@ return {
                     "{B:1,C:white}Special Sice{}",
                     "Played hand gives {X:mult,C:white}X1{} Mult",
                     "plus an additional {X:mult,C:white}X#1#{} Mult",
-                    "each time the poker hand",
+                    "each time the {C:attention}poker hand",
                     "is played this run",
                 },
             },

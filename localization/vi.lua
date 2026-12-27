@@ -3879,7 +3879,7 @@ return {
                     "{B:1,C:white}Sáu Đặc Biệt{}",
                     "Tay bài đã chơi cho {X:mult,C:white}X1{} Nhân",
                     "công thêm {X:mult,C:white}X#1#{} Nhân mỗi",
-                    "lần tay poker nãy đã được",
+                    "lần {C:attention}tay poker{} nãy đã được",
                     "chơi trong trận này",
                 },
             },
