@@ -14,7 +14,9 @@ Sagatro.Curse{
         end
     end,
     loc_vars = function(self, info_queue, tag)
-        return {vars = {tag.config.money_lost}}
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        table.insert(ret.vars, tag.config.money_lost)
+        return ret
     end,
 }
 
@@ -67,7 +69,10 @@ Sagatro.Curse{
     end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
-        local ret = {vars = {SMODS.get_probability_vars(tag, 1, tag.config.odds, "detrimental_exhaustion")}}
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        local n, d = SMODS.get_probability_vars(tag, 1, tag.config.odds, "detrimental_exhaustion")
+        table.insert(ret.vars, n)
+        table.insert(ret.vars, d)
         if G.GAME.story_mode and G.GAME.blind.in_blind then
             ret.key = self.key.."_w_sanity"
         end
@@ -124,7 +129,11 @@ Sagatro.Curse{
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_gun_holes"}
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_eternal_pip"}
-        return {vars = {SMODS.get_probability_vars(tag, 1, tag.config.odds, "phantom_shot")}}
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        local n, d = SMODS.get_probability_vars(tag, 1, tag.config.odds, "phantom_shot")
+        table.insert(ret.vars, n)
+        table.insert(ret.vars, d)
+        return ret
     end,
 }
 
@@ -198,7 +207,9 @@ Sagatro.Curse{
         end
     end,
     loc_vars = function(self, info_queue, tag)
-        return {vars = {tag.config.times}}
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        table.insert(ret.vars, tag.config.times)
+        return ret
     end,
 }
 
@@ -215,7 +226,9 @@ Sagatro.Curse{
         Sagatro.global_set_cost()
     end,
     loc_vars = function(self, info_queue, tag)
-        return {vars = {tag.config.extra_money}}
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        table.insert(ret.vars, tag.config.extra_money)
+        return ret
     end,
 }
 
@@ -246,6 +259,7 @@ Sagatro.Curse{
     -- end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
+        return Sagatro.Curse.loc_vars(self, info_queue, tag)
     end
 }
 
@@ -287,6 +301,7 @@ Sagatro.Curse{
     end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_eternal_pip"}
+        return Sagatro.Curse.loc_vars(self, info_queue, tag)
     end,
 }
 
@@ -316,6 +331,7 @@ Sagatro.Curse{
     end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_pinned_left_die"}
+        return Sagatro.Curse.loc_vars(self, info_queue, tag)
     end,
 }
 
@@ -362,6 +378,7 @@ Sagatro.Curse{
     end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
+        return Sagatro.Curse.loc_vars(self, info_queue, tag)
     end,
 }
 

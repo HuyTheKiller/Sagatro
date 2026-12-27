@@ -633,6 +633,12 @@ return {
                     "{C:attention}bên trái",
                 },
             },
+            sgt_curse_tally = {
+                name = "n",
+                text = {
+                    "{C:inactive}Loại bỏ sau {C:attention}#1#{C:inactive} ván",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Chưa Khám Phá",
                 text = {

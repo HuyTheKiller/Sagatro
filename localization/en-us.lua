@@ -634,6 +634,12 @@ return {
                     "{C:attention}leftmost{} position",
                 },
             },
+            sgt_curse_tally = {
+                name = "n",
+                text = {
+                    "{C:inactive}Removed after {C:attention}#1#{C:inactive} round(s)",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Not Discovered",
                 text = {

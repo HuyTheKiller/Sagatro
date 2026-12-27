@@ -1116,7 +1116,14 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
         end
     end
     if card.ability.immutable.smashes <= 10 then
+        -- Ante advancement happens before round eval :/
+        if e.config.from_automatic_smash then
+            G.GAME.curse_round_tally = G.GAME.curse_round_tally + 1
+        end
         Sagatro.add_curse()
+        if e.config.from_automatic_smash then
+            G.GAME.curse_round_tally = G.GAME.curse_round_tally - 1
+        end
     end
     Sagatro.progress_chart(10)
     if card.ability.immutable.smashes == 10 then

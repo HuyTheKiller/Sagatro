@@ -287,6 +287,7 @@ function Game:init_game_object()
     ret.smash_dollars = 6
     ret.hand_penalty = 0
     ret.smash_xblindsize = 1.1
+    ret.curse_round_tally = 6
     return ret
 end
 

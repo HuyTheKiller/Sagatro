@@ -494,6 +494,7 @@ Sagatro.Curse = SMODS.Tag:extend{
     end,
     set_ability = function(self, tag)
         tag.ability.curse = true
+        tag.ability.round_tally = G.GAME.curse_round_tally
     end,
     in_pool = function(self, args)
         for i = 1, #G.GAME.tags do
@@ -502,6 +503,13 @@ Sagatro.Curse = SMODS.Tag:extend{
             end
         end
         return true
+    end,
+    loc_vars = function(self, info_queue, tag)
+        local ret = {vars = {}}
+        ret.main_end = {}
+        localize{type = "other", key = "sgt_curse_tally", nodes = ret.main_end, vars = {tag.ability.round_tally or G.GAME.curse_round_tally}}
+        ret.main_end = ret.main_end[1]
+        return ret
     end,
 }
 --#endregion
