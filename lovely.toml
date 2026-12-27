@@ -1704,7 +1704,7 @@ match_indent = true
 # Handle discovering curses
 [[patches]]
 [patches.pattern]
-target = "function/UI_definitions.lua"
+target = "functions/UI_definitions.lua"
 pattern = '''discover_card(G.P_TAGS[_tag.key])'''
 position = "at"
 payload = '''
