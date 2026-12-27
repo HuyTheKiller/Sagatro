@@ -167,4 +167,5 @@ Sagatro.ui_config = {
     outline_colour = Sagatro.secondary_colour,
     tab_button_colour = Sagatro.secondary_colour,
     back_colour = Sagatro.secondary_colour,
+    collection_option_cycle_colour = Sagatro.secondary_colour,
 }
