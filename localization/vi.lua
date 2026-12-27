@@ -5104,7 +5104,7 @@ return {
                 text = {
                     "Khi {C:attention}Máy Gieo Xúc Sắc{} được dùng để",
                     "gieo lá bài thường, tự động {C:attention}gieo",
-                    "mọi {C:green}xúc sắc",
+                    "một {C:green}xúc sắc{} ngẫu nhiên",
                 },
             },
             curse_sgt_phantom_shot = {

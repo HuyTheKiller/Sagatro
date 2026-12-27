@@ -1019,20 +1019,21 @@ Sagatro.FUNCS.dice_roller_roll = function(e)
         table.sort(G.hand.highlighted, function(a,b) return a.T.x < b.T.x end)
         Sagatro.mass_resolve_undefined(G.hand.highlighted, true, nil, nil, G.GAME.blind.in_blind)
         if Sagatro.has_curse("curse_sgt_unending_mayhem") then
-            G.E_MANAGER:add_event(Event({func = function()
-                local has_die = false
-                for _, v in ipairs(G.jokers.cards) do
-                    if v.ability.set == "sgt_Die" then
-                        G.E_MANAGER:add_event(Event({func = function()
-                            Sagatro.FUNCS.die_roll{config = {ref_table = v, from_automatic_roll = true}}
-                        return true end}))
-                        has_die = true
-                    end
+            local dice = {}
+            for _, v in ipairs(G.jokers.cards) do
+                if v.ability.set == "sgt_Die" then
+                    table.insert(dice, v)
                 end
-                if has_die then
-                    SMODS.calculate_effect({message = localize("k_roll_ex")}, G.GAME.sgt_curses.curse_sgt_unending_mayhem.tag_sprite)
+            end
+            if next(dice) then
+                local die = pseudorandom_element(dice, pseudoseed("unending_mayhem_choice"))
+                if die then
+                    G.E_MANAGER:add_event(Event({func = function()
+                        Sagatro.FUNCS.die_roll{config = {ref_table = die, from_automatic_roll = true}}
+                    return true end}))
                 end
-            return true end}))
+                SMODS.calculate_effect({message = localize("k_roll_ex")}, G.GAME.sgt_curses.curse_sgt_unending_mayhem.tag_sprite)
+            end
         end
     else
         local undefined_cards = {}

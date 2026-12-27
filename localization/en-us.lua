@@ -5108,8 +5108,8 @@ return {
                 name = "Unending Mayhem",
                 text = {
                     "When {C:attention}Dice Machine{} is used to",
-                    "roll playing cards, all {C:green}dice",
-                    "are also automatically {C:attention}rolled",
+                    "roll playing cards, a random {C:green}dice",
+                    "is also automatically {C:attention}rolled",
                 },
             },
             curse_sgt_phantom_shot = {
