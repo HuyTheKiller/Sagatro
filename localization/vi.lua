@@ -558,6 +558,7 @@ return {
                 name = "Vô Định",
                 text = {
                     "Bậc và chất không rõ",
+                    "Coi như không có bậc hay chất",
                     "{C:blue}Chơi{} lá bài này để tiết lộ",
                 },
             },

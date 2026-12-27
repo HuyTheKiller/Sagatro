@@ -559,6 +559,7 @@ return {
                 name = "Indeterminate",
                 text = {
                     "Unknown rank and suit",
+                    "Is considered no rank or suit",
                     "{C:blue}Play{} this card to reveal",
                 },
             },
