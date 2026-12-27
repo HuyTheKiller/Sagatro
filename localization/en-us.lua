@@ -19,7 +19,7 @@ return {
                 },
             },
             b_sgt_grimoire = {
-                name = "Grimoire Deck",
+                name = "Abraxas Deck",
                 text = {
                     "Start run with",
                     "{C:sgt_divinatio,T:v_sgt_oculus_divina}#1#{},",
@@ -75,7 +75,7 @@ return {
                 },
             },
             sleeve_sgt_grimoire = {
-                name = "Grimoire Sleeve",
+                name = "Abraxas Sleeve",
                 text = {
                     "Start run with",
                     "{C:sgt_divinatio,T:v_sgt_oculus_divina}#1#{},",
@@ -85,7 +85,7 @@ return {
                 },
             },
             sleeve_sgt_grimoire_alt = {
-                name = "Grimoire Sleeve",
+                name = "Abraxas Sleeve",
                 text = {
                     "Start run with",
                     "{C:sgt_divinatio,T:v_sgt_oculus_omniscientis}#1#{}",

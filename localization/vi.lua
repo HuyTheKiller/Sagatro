@@ -19,7 +19,7 @@ return {
                 },
             },
             b_sgt_grimoire = {
-                name = "Bộ Bài Ma Thư",
+                name = "Bộ Bài Abraxas",
                 text = {
                     "Bắt đầu trận với",
                     "{C:sgt_divinatio,T:v_sgt_oculus_divina}#1#{},",
@@ -75,7 +75,7 @@ return {
                 },
             },
             sleeve_sgt_grimoire = {
-                name = "Bọc Ma Thư",
+                name = "Bọc Abraxas",
                 text = {
                     "Bắt đầu trận với",
                     "{C:sgt_divinatio,T:v_sgt_oculus_divina}#1#{},",
@@ -85,7 +85,7 @@ return {
                 },
             },
             sleeve_sgt_grimoire_alt = {
-                name = "Bọc Ma Thư",
+                name = "Bọc Abraxas",
                 text = {
                     "Bắt đầu trận với",
                     "{C:sgt_divinatio,T:v_sgt_oculus_omniscientis}#1#{}",
