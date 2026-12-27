@@ -285,6 +285,7 @@ function Game:init_game_object()
     ret.shelved_chains = {}
     ret.sgt_max_enchantment = 3
     ret.smash_dollars = 6
+    ret.hand_penalty = 0
     ret.smash_xblindsize = 1.1
     return ret
 end
@@ -3271,6 +3272,10 @@ function Sagatro:calculate(context)
         end
     end
     if context.end_of_round and context.main_eval and not context.retrigger_joker then
+        if G.GAME.hand_penalty > 0 then
+            G.GAME.round_resets.hands = G.GAME.round_resets.hands + G.GAME.hand_penalty
+            G.GAME.hand_penalty = 0
+        end
         G.GAME.jjb_cash_out = G.GAME.blind_on_deck == "Boss"
         if G.GAME.modifiers.sgt_joker_selling_rounds then
             for _, area in ipairs(SMODS.get_card_areas('jokers')) do

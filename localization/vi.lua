@@ -5690,8 +5690,9 @@ return {
                 text = {
                     "Nhận một lời nguyền khi {C:sgt_sagadition}Máy Gieo Xúc Sắc{} bị nện",
                     "Nó cũng tự động bị nện ở cuối Ante",
-                    "Nện thủ công để nhận {C:money}$#1#{} và",
-                    "{X:blindsize,C:white}X#2#{} điểm Blind trong Ante này",
+                    "Nện thủ công để nhận {C:money}$#1#{}, {C:red}-1{} tay bài ván tiếp",
+                    "theo (ván này nếu đang trong một Blind)",
+                    "và {X:blindsize,C:white}X#2#{} điểm Blind trong Ante này",
                     "Đối mặt với trùm cuối sau {C:sgt_sagadition}10{} lần nện",
                 },
             },
