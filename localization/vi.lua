@@ -3809,7 +3809,7 @@ return {
                 },
             },
             j_sgt_normal_eight_w_sanity = {
-                name = "Normal Eight?",
+                name = "Mặt Số Tám?",
                 text = {
                     "{B:1,C:white}Sáu Đặc Biệt{}",
                     "Khi một lá bài thường",
