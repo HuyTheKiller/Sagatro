@@ -6301,6 +6301,7 @@ return {
             ph_choose_pip = "Choose pip to replace:",
             ph_one_up_saved = "Saved by 1 Up!",
             ph_contains_detrimental = "Hand must contain a Detrimental card",
+            ph_excessive_smashing = {"Excessive", "smashing"},
             sgt_swap = "Swap!",
             sgt_art_credit = "Art by ",
             sgt_and = " and ",

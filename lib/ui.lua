@@ -1103,7 +1103,7 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
             if G.GAME.current_round.hands_left <= 0 then
                 if G.GAME.chips < G.GAME.blind.chips then
                     G.E_MANAGER:add_event(Event({func = function()
-                        Sagatro.game_over()
+                        Sagatro.game_over("ph_excessive_smashing")
                     return true end}))
                 elseif G.GAME.blind.in_blind then
                     G.STATE = G.STATES.HAND_PLAYED

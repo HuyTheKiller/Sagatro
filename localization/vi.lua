@@ -6295,6 +6295,7 @@ return {
             ph_choose_pip = "Chọn nút để thay thế:",
             ph_one_up_saved = "Được cứu bởi 1 Up!",
             ph_contains_detrimental = "Tay bài phải chứa một lá Bất Lợi",
+            ph_excessive_smashing = {"Nện quá", "nhiều lần"},
             sgt_swap = "Tráo!",
             sgt_art_credit = "Ảnh vẽ bởi ",
             sgt_and = " và ",
