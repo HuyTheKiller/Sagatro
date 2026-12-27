@@ -872,6 +872,9 @@ function Game:update(dt)
                     end
                 elseif v.HUD_tag.REMOVED then
                     G.GAME.sgt_curses[k] = nil
+                    for i, vv in ipairs(G.GAME.sgt_curse_list or {}) do
+                        if vv == k then table.remove(G.GAME.sgt_curse_list, i) end
+                    end
                 end
             end
             if not next(G.GAME.sgt_curses) then G.GAME.sgt_curses = nil end
@@ -3751,11 +3754,19 @@ function Sagatro:calculate(context)
         end
     end
     if G.GAME.sgt_curses then
-        for k, v in pairs(G.GAME.sgt_curses) do
-            if v and v ~= "\"MANUAL_REPLACE\"" then
+        for _, k in ipairs(G.GAME.sgt_curse_list or {}) do
+            if Sagatro.has_curse(k) then
                 if Sagatro.Curses[k].calculate and type(Sagatro.Curses[k].calculate) == "function" then
-                    local o, t = Sagatro.Curses[k]:calculate(v, context)
-                    if o then SMODS.calculate_effect(o, v.tag_sprite) end
+                    local o, t = Sagatro.Curses[k]:calculate(G.GAME.sgt_curses[k], context)
+                    if o then SMODS.calculate_effect(o, G.GAME.sgt_curses[k].tag_sprite) end
+                end
+                if context.round_eval and not context.retrigger_joker then
+                    G.GAME.sgt_curses[k].ability.round_tally = G.GAME.sgt_curses[k].ability.round_tally - 1
+                    if G.GAME.sgt_curses[k].ability.round_tally <= 0 then
+                        Sagatro.remove_curse(k)
+                    else
+                        SMODS.calculate_effect({message = ""..G.GAME.sgt_curses[k].ability.round_tally}, G.GAME.sgt_curses[k].tag_sprite)
+                    end
                 end
             end
         end
@@ -5267,6 +5278,7 @@ function Sagatro.add_curse(key, seed)
     end
     if Sagatro.Curses[key] then
         G.GAME.sgt_curses = G.GAME.sgt_curses or {}
+        G.GAME.sgt_curse_list = G.GAME.sgt_curse_list or {}
         local curse_already_exists = false
         for i = 1, #G.GAME.tags do
             if G.GAME.tags[i].key == key then
@@ -5283,6 +5295,7 @@ function Sagatro.add_curse(key, seed)
             + (G.GAME.sgt_curses and table.size(G.GAME.sgt_curses) or 0)
             Sagatro.add_tag(curse, pos)
             G.GAME.sgt_curses[key] = curse
+            table.insert(G.GAME.sgt_curse_list, key)
             if Sagatro.Curses[key].add_to_deck and type(Sagatro.Curses[key].add_to_deck) == "function" then
                 Sagatro.Curses[key]:add_to_deck(curse)
             end
@@ -5296,11 +5309,13 @@ function Sagatro.remove_curse(key)
     if Sagatro.has_curse(key) then
         G.GAME.sgt_curses[key]:yep('-', G.C.RED, function() return true end)
         G.GAME.sgt_curses[key].triggered = true
-        G.E_MANAGER:add_event(Event({func = function()
-            if Sagatro.Curses[key].remove_from_deck and type(Sagatro.Curses[key].remove_from_deck) == "function" then
-                Sagatro.Curses[key]:remove_from_deck(curse)
-            end
-        return true end}))
+        if G.STAGE == G.STAGES.RUN then
+            G.E_MANAGER:add_event(Event({func = function()
+                if Sagatro.Curses[key].remove_from_deck and type(Sagatro.Curses[key].remove_from_deck) == "function" then
+                    Sagatro.Curses[key]:remove_from_deck(curse)
+                end
+            return true end}))
+        end
     end
 end
 
