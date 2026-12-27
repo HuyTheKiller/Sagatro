@@ -3808,6 +3808,17 @@ return {
                     "{C:inactive}(Phải có ô trống)",
                 },
             },
+            j_sgt_normal_eight_w_sanity = {
+                name = "Normal Eight?",
+                text = {
+                    "{B:1,C:white}Sáu Đặc Biệt{}",
+                    "Khi một lá bài thường",
+                    "được {C:attention}gieo{} thành {C:attention}8{}, áp",
+                    "{C:dark_edition}Bất Lợi{} lên nó, {C:red}-1{} Tỉnh Táo",
+                    "và tạo ra một lá {C:spectral}Siêu Linh{}",
+                    "{C:inactive}(Phải có ô trống)",
+                },
+            },
             j_sgt_do_note = {
                 name = "Đô",
                 text = {

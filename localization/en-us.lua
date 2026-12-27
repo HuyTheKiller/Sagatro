@@ -3812,6 +3812,17 @@ return {
                     "{C:inactive}(Must have room)",
                 },
             },
+            j_sgt_normal_eight_w_sanity = {
+                name = "Normal Eight?",
+                text = {
+                    "{B:1,C:white}Special Sice{}",
+                    "When a playing card",
+                    "is {C:attention}rolled{} into {C:attention}8{}, apply",
+                    "{C:dark_edition}Detrimental{} to it, {C:red}-1{} Sanity",
+                    "and create a {C:spectral}Spectral{} card",
+                    "{C:inactive}(Must have room)",
+                },
+            },
             j_sgt_do_note = {
                 name = "Do",
                 text = {

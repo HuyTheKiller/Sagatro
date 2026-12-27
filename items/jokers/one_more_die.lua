@@ -2274,8 +2274,10 @@ Sagatro.Pip{ -- Normal Eight? (167)
         local card_ability = card.ability[self.key]
         if context.sgt_undefined_roll and context.new_rank == card_ability.extra.rank then
             if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                G.GAME.dice_roller_roll = G.GAME.blind.in_blind
                 context.rolled_card.ability.old_edition = context.rolled_card.edition and context.rolled_card.edition.key or nil
                 context.rolled_card:set_edition("e_sgt_detrimental", true)
+                G.GAME.dice_roller_roll = nil
                 G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                 G.E_MANAGER:add_event(Event({
                     func = function()
@@ -2297,6 +2299,9 @@ Sagatro.Pip{ -- Normal Eight? (167)
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
+        if G.GAME.story_mode and G.GAME.blind.in_blind then
+            ret.key = self.key.."_w_sanity"
+        end
         ret.vars.colours = { G.C.L_BLACK }
         return ret
     end,
