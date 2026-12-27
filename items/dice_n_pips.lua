@@ -15,9 +15,6 @@ local dice_rule = {
     redeem = function(self, card)
         if G.shop_vouchers then
             G.E_MANAGER:add_event(Event({func = function()
-                if Sagatro.has_curse("curse_sgt_oppressive_hierarchy") then
-                    die:add_sticker("pinned", true)
-                end
                 local die = SMODS.create_card{set = "sgt_Die", area = G.shop_vouchers, edition = poll_edition('dieedi'..G.GAME.round_resets.ante)}
                 create_shop_card_ui(die)
                 G.shop_vouchers:emplace(die)
@@ -31,9 +28,6 @@ local dice_rule = {
     end,
     calculate = function(self, card, context)
         if context.starting_shop and not G.GAME.sgt_die_bought_this_ante then
-            if Sagatro.has_curse("curse_sgt_oppressive_hierarchy") then
-                die:add_sticker("pinned", true)
-            end
             local die = SMODS.create_card{set = "sgt_Die", area = G.shop_vouchers, edition = poll_edition('dieedi'..G.GAME.round_resets.ante)}
             create_shop_card_ui(die)
             G.shop_vouchers:emplace(die)
