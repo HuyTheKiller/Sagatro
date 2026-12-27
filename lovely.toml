@@ -1683,9 +1683,7 @@ match_indent = true
 target = "tag.lua"
 pattern = '''G\.P_TAGS\[self\.key\]'''
 position = "at"
-payload = '''
-(Sagatro.Curses[self.key] or G.P_TAGS[self.key])
-'''
+payload = '''(Sagatro.Curses[self.key] or G.P_TAGS[self.key])'''
 
 # Handle undiscovered curse sprite
 [[patches]]
