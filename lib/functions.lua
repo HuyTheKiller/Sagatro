@@ -5585,7 +5585,7 @@ function Sagatro.delayed_func()
                     self.cost = math.floor(self.cost/2)
                     self.sell_cost = 0
                 end
-                self.ability.roll_cost = math.max(1, math.floor((self.cost-2)/6))
+                self.ability.roll_cost = math.max(1, math.floor((self.cost+2)/6))
                 if Sagatro.has_curse("curse_sgt_greed_incarnate") then
                     self.ability.roll_cost = self.ability.roll_cost + G.GAME.sgt_curses.curse_sgt_greed_incarnate.config.extra_money
                 end

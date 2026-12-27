@@ -280,7 +280,7 @@ Sagatro.Die = SMODS.Center:extend{
     pre_inject_class = function(self)
         G.P_CENTER_POOLS[self.set] = {}
     end,
-    cost = 4,
+    cost = 0,
     get_initial_pips = function(self, card)
         return {
             "j_sgt_normal_ace",
