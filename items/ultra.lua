@@ -632,8 +632,8 @@ local concordia = {
         delay(0.6)
     end,
     loc_vars = function(self, info_queue, card)
+        local _money = 0
         if G.STAGE == G.STAGES.RUN then
-            local _money = 0
             for i = 1, #G.jokers.cards do
                 _money = _money + G.jokers.cards[i].cost
             end
