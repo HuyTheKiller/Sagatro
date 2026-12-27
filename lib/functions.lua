@@ -1512,6 +1512,10 @@ function copy_card(other, new_card, card_scale, playing_card, strip_edition)
     if SMODS.has_enhancement(card, "m_sgt_gravistone") then
         card.ability.gravistone_triggered = nil
     end
+    if other and not other.ability.sgt_undefined and card.ability.sgt_undefined then
+        card.ability.sgt_undefined = nil
+        card:set_sprites(card.config.center, card.config.card)
+    end
     if card.ability.april_fools_hidden or card.ability.sgt_undefined then
         card:set_sprites(card.config.center, card.ability.sgt_undefined and card.config.card)
     end
