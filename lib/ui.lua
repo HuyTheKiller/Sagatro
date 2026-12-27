@@ -1026,7 +1026,7 @@ Sagatro.FUNCS.dice_roller_roll = function(e)
                 end
             end
             if next(dice) then
-                local die = pseudorandom_element(dice, pseudoseed("unending_mayhem_choice"))
+                local die = Sagatro.random_select("unending_mayhem_choice", {cards = dice}, 1)[1]
                 if die then
                     G.E_MANAGER:add_event(Event({func = function()
                         Sagatro.FUNCS.die_roll{config = {ref_table = die, from_automatic_roll = true}}
