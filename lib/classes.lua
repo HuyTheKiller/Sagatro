@@ -366,6 +366,9 @@ Sagatro.Die = SMODS.Center:extend{
             card:set_cost()
         end
     end,
+    in_pool = function(self, args)
+        return true, {allow_duplicates = true}
+    end,
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_automatic_roll"}
         if card.ability.pip_list and card.ability.current_pip and card.area and not card.area.config.collection then
