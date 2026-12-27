@@ -6101,6 +6101,7 @@ return {
             k_storylines = "Mạch Truyện",
             run_select_sgt_storyline_choice = "Chọn M.Truyện",
             run_select_sgt_storyline_choice_random = "M.Truyện Ngẫu Nhiên",
+            k_die_curses = "Lời Nguyền Xúc Sắc",
             saga_tooltip = "Gợi ý tiến triển",
             saga_fusion_tooltip = "Kết hợp joker",
             saga_storyline_start = "Khởi động",

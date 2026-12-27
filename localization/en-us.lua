@@ -6107,6 +6107,7 @@ return {
             k_storylines = "Storylines",
             run_select_sgt_storyline_choice = "Select Storyline",
             run_select_sgt_storyline_choice_random = "Random Storyline",
+            k_die_curses = "Die Curses",
             saga_tooltip = "Hint to progress",
             saga_fusion_tooltip = "Joker fusion",
             saga_storyline_start = "Boot up",

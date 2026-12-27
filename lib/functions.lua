@@ -6483,31 +6483,72 @@ function Sagatro.get_storyline_pool(mod_id)
     return storylines
 end
 
+function Sagatro.get_curse_tally_of(mod_id)
+    local tally, of = 0, 0
+    for _, curse in pairs(Sagatro.get_curse_collection_pool(mod_id)) do
+        of = of + 1
+        if curse.discovered then
+            tally = tally + 1
+        end
+    end
+    return {tally = tally, of = of}
+end
+
+function Sagatro.get_curse_collection_pool(mod_id)
+    local curses = {}
+    for _, curse in ipairs(G.P_CENTER_POOLS.sgt_Curse) do
+        if curse.mod.id == mod_id or mod_id == nil then
+            curses[#curses+1] = curse
+        end
+    end
+    return curses
+end
+
 local smods_create_UIBox_Other_GameObjects = create_UIBox_Other_GameObjects
 function create_UIBox_Other_GameObjects()
     local mod_has_storylines = false
+    local mod_has_curses = false
     local mod_custom_collection_tabs
-    if G.ACTIVE_MOD_UI and not G.ACTIVE_MOD_UI.prevent_autogenerate_storyline_addition then
-        local mod_id = G.ACTIVE_MOD_UI.id
-        local mod_storyline_count = Sagatro.get_storyline_tally_of(mod_id)
-        mod_has_storylines = mod_id ~= Sagatro.id and mod_storyline_count.of > 0
-        if mod_has_storylines then
-            mod_custom_collection_tabs = G.ACTIVE_MOD_UI.custom_collection_tabs
-            G.ACTIVE_MOD_UI.custom_collection_tabs = function()
-                local res = mod_custom_collection_tabs and mod_custom_collection_tabs() or {}
-                local count = Sagatro.get_storyline_tally_of(mod_id)
-                res[#res+1] = UIBox_button {
-                    count = {tally = count.tally, of = count.of},
-                    button = 'your_collection_storylines', label = {localize("k_storylines")}, minw = 5, id = 'your_collection_storylines'
-                }
-                return res
+    if G.ACTIVE_MOD_UI then
+        if not G.ACTIVE_MOD_UI.prevent_autogenerate_storyline_addition then
+            local mod_id = G.ACTIVE_MOD_UI.id
+            local mod_storyline_count = Sagatro.get_storyline_tally_of(mod_id)
+            mod_has_storylines = mod_id ~= Sagatro.id and mod_storyline_count.of > 0
+            if mod_has_storylines then
+                mod_custom_collection_tabs = G.ACTIVE_MOD_UI.custom_collection_tabs
+                G.ACTIVE_MOD_UI.custom_collection_tabs = function()
+                    local res = mod_custom_collection_tabs and mod_custom_collection_tabs() or {}
+                    local count = Sagatro.get_storyline_tally_of(mod_id)
+                    res[#res+1] = UIBox_button {
+                        count = {tally = count.tally, of = count.of},
+                        button = 'your_collection_storylines', label = {localize("k_storylines")}, minw = 5, id = 'your_collection_storylines'
+                    }
+                    return res
+                end
+            end
+        end
+        if not G.ACTIVE_MOD_UI.prevent_autogenerate_curse_addition then
+            local mod_id = G.ACTIVE_MOD_UI.id
+            local mod_curse_count = Sagatro.get_curse_tally_of(mod_id)
+            mod_has_curses = mod_id ~= Sagatro.id and mod_curse_count.of > 0
+            if mod_has_curses then
+                mod_custom_collection_tabs = G.ACTIVE_MOD_UI.custom_collection_tabs
+                G.ACTIVE_MOD_UI.custom_collection_tabs = function()
+                    local res = mod_custom_collection_tabs and mod_custom_collection_tabs() or {}
+                    local count = Sagatro.get_curse_tally_of(mod_id)
+                    res[#res+1] = UIBox_button {
+                        count = {tally = count.tally, of = count.of},
+                        button = 'your_collection_sgt_curses', label = {localize("k_die_curses")}, minw = 5, id = 'your_collection_sgt_curses'
+                    }
+                    return res
+                end
             end
         end
     end
 
     local res = smods_create_UIBox_Other_GameObjects()
 
-    if mod_has_storylines then
+    if mod_has_storylines or mod_has_curses then
         G.ACTIVE_MOD_UI.custom_collection_tabs = mod_custom_collection_tabs
     end
 
@@ -6515,12 +6556,17 @@ function create_UIBox_Other_GameObjects()
 end
 
 function Sagatro.custom_collection_tabs()
-    local count = Sagatro.get_storyline_tally_of(G.ACTIVE_MOD_UI and G.ACTIVE_MOD_UI.id or nil)
+    local storyline_count = Sagatro.get_storyline_tally_of(G.ACTIVE_MOD_UI and G.ACTIVE_MOD_UI.id or nil)
+    local curse_count = Sagatro.get_curse_tally_of(G.ACTIVE_MOD_UI and G.ACTIVE_MOD_UI.id or nil)
     return {
         UIBox_button {
-            count = {tally = count.tally, of = count.of},
+            count = {tally = storyline_count.tally, of = storyline_count.of},
             button = 'your_collection_storylines', label = {localize("k_storylines")}, minw = 5, id = 'your_collection_storylines'
-        }
+        },
+        UIBox_button {
+            count = {tally = curse_count.tally, of = curse_count.of},
+            button = 'your_collection_sgt_curses', label = {localize("k_die_curses")}, minw = 5, id = 'your_collection_sgt_curses'
+        },
     }
 end
 
