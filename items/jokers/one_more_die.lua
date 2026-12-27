@@ -2750,6 +2750,7 @@ Sagatro.Pip{ -- La (173)
                 if card.ability.set ~= "sgt_Die" then return end
                 local card_ability = card.ability.j_sgt_la_note
                 local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+                local count = 0
                 if text ~= 'Unknown' then
                     for _, scoring_card in pairs(scoring_hand) do
                         if scoring_card:get_id() == 6 then
