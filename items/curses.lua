@@ -328,6 +328,11 @@ Sagatro.Curse{
                 end
             end
         end
+        for _, v in ipairs(G.jokers.cards) do
+            if v.ability.set == "sgt_Die" then
+                v:remove_sticker("pinned")
+            end
+        end
     end,
     loc_vars = function(self, info_queue, tag)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_pinned_left_die"}
