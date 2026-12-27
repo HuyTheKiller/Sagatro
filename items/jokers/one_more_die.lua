@@ -279,7 +279,7 @@ SMODS.Joker{ -- Dice Machine (137)
                 }}
                 info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
             else
-                info_queue[#info_queue+1] = {generate_ui = saga_tooltip, set = "Saga Tooltip", key = "dice_machine", specific_vars = {G.GAME.smash_dollars, G.GAME.smash_xblindsize}}
+                info_queue[#info_queue+1] = {generate_ui = saga_tooltip, set = "Saga Tooltip", key = "dice_machine", specific_vars = {G.GAME.smash_dollars, G.GAME.smash_xblindsize, colours = {darken(G.C.GREEN, 0.15)}}}
             end
         end
         return ret

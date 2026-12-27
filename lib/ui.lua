@@ -1086,30 +1086,33 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
         G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier or 1
         G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier * G.GAME.smash_xblindsize
         Sagatro.update_blind_amounts(true)
-        G.GAME.hand_buffer = G.GAME.hand_buffer - 1
-        ease_hands_played(-1)
-        G.E_MANAGER:add_event(Event({
-            func = function()
-                G.GAME.hand_buffer = 0
-                return true
+        if pseudorandom("smash_hand_penalty") > 0.5 then
+            G.GAME.hand_buffer = G.GAME.hand_buffer - 1
+            ease_hands_played(-1)
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    G.GAME.hand_buffer = 0
+                    return true
+                end
+            }))
+            if not G.GAME.blind.in_blind then
+                G.GAME.round_resets.hands = G.GAME.round_resets.hands - 1
+                G.GAME.hand_penalty = G.GAME.hand_penalty + 1
             end
-        }))
-        if G.GAME.current_round.hands_left <= 0 then
-            if G.GAME.chips < G.GAME.blind.chips then
-                G.E_MANAGER:add_event(Event({func = function()
-                    Sagatro.game_over()
-                return true end}))
-            elseif G.GAME.blind.in_blind then
-                G.STATE = G.STATES.HAND_PLAYED
-                G.STATE_COMPLETE = true
-                end_round()
+            if G.GAME.current_round.hands_left <= 0 then
+                if G.GAME.chips < G.GAME.blind.chips then
+                    G.E_MANAGER:add_event(Event({func = function()
+                        Sagatro.game_over()
+                    return true end}))
+                elseif G.GAME.blind.in_blind then
+                    G.STATE = G.STATES.HAND_PLAYED
+                    G.STATE_COMPLETE = true
+                    end_round()
+                end
             end
         end
         if G.GAME.blind.in_blind then
             SMODS.calculate_effect({xblindsize = G.GAME.smash_xblindsize}, card)
-        else
-            G.GAME.round_resets.hands = G.GAME.round_resets.hands - 1
-            G.GAME.hand_penalty = G.GAME.hand_penalty + 1
         end
     end
     if card.ability.immutable.smashes <= 10 then
