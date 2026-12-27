@@ -1749,3 +1749,11 @@ payload = '''
 if v == 'sgt_pinned_left_die' then info_queue[#info_queue+1] = {key = 'sgt_pinned_left_die', set = 'Other'} end
 '''
 match_indent = true
+
+# Vanilla patch to prevent Pinned cards from having inconsistent `sort_id` values between sessions
+[[patches]]
+[patches.regex]
+target = "card.lua"
+pattern = '''G\.sort_id'''
+position = "at"
+payload = '''G.GAME.sort_id'''
