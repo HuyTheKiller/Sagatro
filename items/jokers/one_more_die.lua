@@ -2813,7 +2813,7 @@ Sagatro.Pip{ -- Si (174)
                 local card_ability = card.ability.j_sgt_si_note
                 local text, _, _ = JokerDisplay.evaluate_hand()
                 if text ~= 'Unknown' then
-                    card.joker_display_values.xmult = 1 + card_ability.extra.xmult_mod*((G.GAME.hands[text] and G.GAME.hands[text].played or 0) + (next(G.play.cards) and 0 or 1))
+                    card.joker_display_values.xmult = 1 + card_ability.extra.xmult_mod*((G.GAME.hands[text] and (G.GAME.hands[text].played + (next(G.play.cards) and 0 or 1)) or 0))
                 end
             end,
         }
