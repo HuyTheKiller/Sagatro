@@ -480,8 +480,22 @@ Sagatro.Curse = SMODS.Tag:extend{
     end,
     pre_inject_class = function(self)
         G.P_CENTER_POOLS[self.set] = EMPTY(G.P_CENTER_POOLS[self.set])
+        G.CURSE_META = STR_UNPACK(get_compressed(G.SETTINGS.profile..'/'..'meta.jkr') or 'return {}')
+        G.CURSE_META.unlocked = G.CURSE_META.unlocked or {}
+        G.CURSE_META.discovered = G.CURSE_META.discovered or {}
+        G.CURSE_META.alerted = G.CURSE_META.alerted or {}
     end,
     inject = function(self)
+        if not self.wip and not self.demo then
+            if not self.discovered and G.CURSE_META.discovered[self.key] then
+                self.discovered = true
+            end
+            if self.discovered and G.CURSE_META.alerted[self.key] then
+                self.alerted = true
+            elseif self.discovered then
+                self.alerted = false
+            end
+        end
         SMODS.insert_pool(G.P_CENTER_POOLS[self.set], self)
         if self.attributes then
             for _, attribute in ipairs(self.attributes) do
@@ -491,6 +505,9 @@ Sagatro.Curse = SMODS.Tag:extend{
                 end
             end
         end
+    end,
+    post_inject_class = function(self)
+        G.CURSE_META = nil
     end,
     set_ability = function(self, tag)
         tag.ability.curse = true

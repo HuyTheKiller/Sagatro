@@ -1721,6 +1721,23 @@ assert(Sagatro.Curses[_tag.key] or G.P_TAGS[_tag.key], ("Could not find tag \"%s
 '''
 match_indent = true
 
+# Handle saving unlock/discover/alert state of curses to profile
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = '''
+G.ARGS.save_progress.PROFILE = G.PROFILES[G.SETTINGS.profile]
+'''
+position = "after"
+payload = '''
+if Sagatro and Sagatro.Curses then
+    for k, v in pairs(Sagatro.Curses) do
+        G.ARGS.save_progress.UDA[k] = (v.unlocked and 'u' or '')..(v.discovered and 'd' or '')..(v.alerted and 'a' or '')
+    end
+end
+'''
+match_indent = true
+
 # Handle Pinned sticker with a different description for dice
 [[patches]]
 [patches.pattern]
