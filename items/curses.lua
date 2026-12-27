@@ -330,7 +330,8 @@ Sagatro.Curse{
                 end
             end
             if next(dice) then
-                local die = Sagatro.random_select("oppressive_hierarchy_choice", {cards = dice}, 1)[1]
+                table.sort(dice, function(a, b) return a.sort_id < b.sort_id end)
+                local die = pseudorandom_element(dice, pseudoseed("oppressive_hierarchy_choice"))
                 if die then
                     die:add_sticker("pinned", true)
                 end
