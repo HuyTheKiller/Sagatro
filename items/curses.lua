@@ -141,34 +141,36 @@ Sagatro.Curse{
     key = "achilles_heel",
     name = "Achilles' Heel",
     pos = { x = 5, y = 5 },
-    config = {},
+    config = {odds = 2},
     attributes = {"sgt_die"},
     calculate = function(self, tag, context)
         if context.first_hand_drawn and not context.retrigger_joker then
-            local dice = {}
-            for _, v in ipairs(G.jokers.cards) do
-                if v.ability.set == "sgt_Die" then
-                    table.insert(dice, v)
+            if SMODS.pseudorandom_probability(tag, "achilles_heel", 1, tag.config.odds) then
+                local dice = {}
+                for _, v in ipairs(G.jokers.cards) do
+                    if v.ability.set == "sgt_Die" then
+                        table.insert(dice, v)
+                    end
                 end
-            end
-            if next(dice) then
-                local target = pseudorandom_element(dice, pseudoseed("achilles_heel_select"))
-                local it = 1
-                while target.debuff do
-                    target = pseudorandom_element(dice, pseudoseed("achilles_heel_select_resample"..it))
-                    it = it + 1
+                if next(dice) then
+                    local target = pseudorandom_element(dice, pseudoseed("achilles_heel_select"))
+                    local it = 1
+                    while target.debuff do
+                        target = pseudorandom_element(dice, pseudoseed("achilles_heel_select_resample"..it))
+                        it = it + 1
+                    end
+                    G.E_MANAGER:add_event(Event({func = function()
+                        SMODS.debuff_card(target, true, "curse_sgt_achilles_heel")
+                        target:juice_up()
+                        G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.06*G.SETTINGS.GAMESPEED, blockable = false, blocking = false, func = function()
+                            play_sound('tarot2', 0.76, 0.4);return true end}))
+                        play_sound('tarot2', 1, 0.4)
+                        save_run()
+                    return true end}))
+                    return {
+                        message = localize("k_debuffed"),
+                    }
                 end
-                G.E_MANAGER:add_event(Event({func = function()
-                    SMODS.debuff_card(target, true, "curse_sgt_achilles_heel")
-                    target:juice_up()
-                    G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.06*G.SETTINGS.GAMESPEED, blockable = false, blocking = false, func = function()
-                        play_sound('tarot2', 0.76, 0.4);return true end}))
-                    play_sound('tarot2', 1, 0.4)
-                    save_run()
-                return true end}))
-                return {
-                    message = localize("k_debuffed"),
-                }
             end
         end
         if context.round_eval and not context.retrigger_joker then
@@ -187,6 +189,13 @@ Sagatro.Curse{
                 SMODS.debuff_card(v, nil, "curse_sgt_achilles_heel")
             end
         end
+    end,
+    loc_vars = function(self, info_queue, tag)
+        local ret = Sagatro.Curse.loc_vars(self, info_queue, tag)
+        local n, d = SMODS.get_probability_vars(tag, 1, tag.config.odds, "achilles_heel")
+        table.insert(ret.vars, n)
+        table.insert(ret.vars, d)
+        return ret
     end,
 }
 

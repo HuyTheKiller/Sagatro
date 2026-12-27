@@ -5119,7 +5119,8 @@ return {
             curse_sgt_achilles_heel = {
                 name = "Gót Chân Achilles",
                 text = {
-                    "{C:attention}Vô hiệu{} một {C:green}xúc sắc",
+                    "Xác suất {C:green}#1# trên #2#{} để",
+                    "{C:attention}vô hiệu{} một {C:green}xúc sắc",
                     "ngẫu nhiên mỗi ván",
                 },
             },

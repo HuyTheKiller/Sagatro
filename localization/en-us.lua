@@ -5125,7 +5125,8 @@ return {
             curse_sgt_achilles_heel = {
                 name = "Achilles' Heel",
                 text = {
-                    "{C:attention}Debuff{} a random {C:green}die",
+                    "{C:green}#1# in #2#{} chance to",
+                    "{C:attention}debuff{} a random {C:green}die",
                     "every round",
                 },
             },
