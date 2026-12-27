@@ -5161,8 +5161,9 @@ return {
             curse_sgt_oppressive_hierarchy = {
                 name = "Oppressive Hierarchy",
                 text = {
-                    "All {C:green}dice{} in shop become {C:attention}Pinned",
-                    "{C:attention}Pinned{} is removed along with this curse",
+                    "When {C:attention}Blind{} is selected,",
+                    "remove all {C:attention}Pinned{}, then",
+                    "add it to a random die",
                 },
             },
             curse_sgt_gambling_addiction = {
@@ -6238,6 +6239,7 @@ return {
             k_bang_ex = "Bang!",
             k_infected_ex = "Infected!",
             k_broken_ex = "Broken!",
+            k_pinned_ex = "Pinned!",
             k_plus_divinatio = "+1 Divinatio",
             k_plus_celestara = "+1 Celestara",
             k_empty = "Empty",

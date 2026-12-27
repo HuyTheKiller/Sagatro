@@ -5155,8 +5155,9 @@ return {
             curse_sgt_oppressive_hierarchy = {
                 name = "Giai Cấp Chèn Ép",
                 text = {
-                    "Mọi {C:green}xúc sắc{} trong shop đều {C:attention}Bị Ghim",
-                    "{C:attention}Bị Ghim{} sẽ bị loại bỏ cùng với lời nguyền này",
+                    "Khi {C:attention}Blind{} được chọn, loại bỏ",
+                    "mọi trạng thái {C:attention}Bị Ghim{} rồi thêm",
+                    "nó vào một xúc sắc ngẫu nhiên",
                 },
             },
             curse_sgt_gambling_addiction = {
@@ -6232,6 +6233,7 @@ return {
             k_bang_ex = "Pằng!",
             k_infected_ex = "Lây Nhiễm!",
             k_broken_ex = "Vỡ Tung!",
+            k_pinned_ex = "Ghim!",
             k_plus_divinatio = "+1 Chiêm Mộng",
             k_plus_celestara = "+1 Huyền Thể",
             k_empty = "Trống",

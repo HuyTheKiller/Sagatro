@@ -320,23 +320,27 @@ Sagatro.Curse{
     pos = { x = 4, y = 6 },
     config = {},
     attributes = {"sgt_die"},
-    add_to_deck = function(self, tag)
-        if G.shop_vouchers and G.shop_vouchers.cards then
-            for _, v in ipairs(G.shop_vouchers.cards) do
+    calculate = function(self, tag, context)
+        if context.setting_blind and not context.retrigger_joker then
+            local dice = {}
+            for _, v in ipairs(G.jokers.cards) do
                 if v.ability.set == "sgt_Die" then
-                    v:add_sticker("pinned", true)
+                    table.insert(dice, v)
+                    v:remove_sticker("pinned")
                 end
+            end
+            if next(dice) then
+                local die = Sagatro.random_select("oppressive_hierarchy_choice", {cards = dice}, 1)[1]
+                if die then
+                    die:add_sticker("pinned", true)
+                end
+                return {
+                    message = localize("k_pinned_ex"),
+                }
             end
         end
     end,
     remove_from_deck = function(self, tag)
-        if G.shop_vouchers and G.shop_vouchers.cards then
-            for _, v in ipairs(G.shop_vouchers.cards) do
-                if v.ability.set == "sgt_Die" then
-                    v:remove_sticker("pinned")
-                end
-            end
-        end
         for _, v in ipairs(G.jokers.cards) do
             if v.ability.set == "sgt_Die" then
                 v:remove_sticker("pinned")
