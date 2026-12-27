@@ -5155,15 +5155,14 @@ return {
             curse_sgt_eternal_presence = {
                 name = "Eternal Presence",
                 text = {
-                    "All {C:attention}pips{} in shop",
-                    "become {C:attention}Eternal",
+                    "All {C:attention}pips{} in shop become {C:attention}Eternal",
                 },
             },
             curse_sgt_oppressive_hierarchy = {
                 name = "Oppressive Hierarchy",
                 text = {
-                    "All {C:green}dice{} in shop",
-                    "become {C:attention}Pinned",
+                    "All {C:green}dice{} in shop become {C:attention}Pinned",
+                    "{C:attention}Pinned{} is removed along with this curse",
                 },
             },
             curse_sgt_gambling_addiction = {

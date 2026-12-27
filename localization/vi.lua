@@ -5149,15 +5149,14 @@ return {
             curse_sgt_eternal_presence = {
                 name = "Hiện Diện Vĩnh Hằng",
                 text = {
-                    "Mọi {C:attention}nút{} trong shop",
-                    "đều {C:attention}Vĩnh Hằng",
+                    "Mọi {C:attention}nút{} trong shop đều {C:attention}Vĩnh Hằng",
                 },
             },
             curse_sgt_oppressive_hierarchy = {
                 name = "Giai Cấp Chèn Ép",
                 text = {
-                    "Mọi {C:green}xúc sắc{} trong shop",
-                    "đều {C:attention}Bị Ghim",
+                    "Mọi {C:green}xúc sắc{} trong shop đều {C:attention}Bị Ghim",
+                    "{C:attention}Bị Ghim{} sẽ bị loại bỏ cùng với lời nguyền này",
                 },
             },
             curse_sgt_gambling_addiction = {
