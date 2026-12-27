@@ -1086,7 +1086,7 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
         G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier or 1
         G.GAME.early_smash_multiplier = G.GAME.early_smash_multiplier * G.GAME.smash_xblindsize
         Sagatro.update_blind_amounts(true)
-        if pseudorandom("smash_hand_penalty") > 0.5 then
+        if pseudorandom("smash_hand_penalty") < 0.4 then
             G.GAME.hand_buffer = G.GAME.hand_buffer - 1
             ease_hands_played(-1)
             G.E_MANAGER:add_event(Event({
