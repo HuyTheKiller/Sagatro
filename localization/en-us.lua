@@ -5115,7 +5115,7 @@ return {
                 name = "Unending Mayhem",
                 text = {
                     "When {C:attention}Dice Machine{} is used to",
-                    "roll playing cards, a random {C:green}dice",
+                    "roll playing cards, a random {C:green}die",
                     "is also automatically {C:attention}rolled",
                 },
             },
