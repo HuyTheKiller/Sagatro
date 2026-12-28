@@ -3029,7 +3029,7 @@ function Sagatro:calculate(context)
             elseif type(G.GAME.pending_fish_var_tooltip_removal) == "number" then
                 G.GAME.pending_fish_var_tooltip_removal = G.GAME.pending_fish_var_tooltip_removal - 1
             end
-            if Sagatro.storyline_check("alice_in_wonderland") and not G.GAME.legacy_wonderland then
+            if (Sagatro.storyline_check("alice_in_wonderland") and not G.GAME.legacy_wonderland) or Sagatro.storyline_check("one_more_die") then
                 G.GAME.rare_mod = math.min(G.GAME.rare_mod*1.23, 5/(1e18^#Sagatro.find_active_card("j_sgt_mad_hatter")))
                 G.GAME.sgt_obscure_mod = math.min(G.GAME.sgt_obscure_mod*1.64, 50/(1e18^#Sagatro.find_active_card("j_sgt_mad_hatter")))
             end
