@@ -345,7 +345,7 @@ local orbis_fatum = {
         if G.STAGE == G.STAGES.RUN then
             card.eligible_strength_jokers = EMPTY(card.eligible_strength_jokers)
             for _, v in pairs(G.jokers.cards) do
-                if v.ability.set == 'Joker' and not v.edition then
+                if (v.ability.set == 'Joker' or v.ability.set == 'sgt_Die') and not v.edition then
                     table.insert(card.eligible_strength_jokers, v)
                 end
             end
@@ -3031,27 +3031,9 @@ local crux_ansata = {
     can_use = function(self, card)
         local check = #G.jokers.highlighted > 0 and #G.jokers.highlighted <= card.ability.max_highlighted
         and #G.jokers.cards + #G.jokers.highlighted <= G.jokers.config.card_limit
-        if Sagatro.storyline_check("20k_miles_under_the_sea") then
+        if G.GAME.story_mode then
             for _, v in ipairs(G.jokers.highlighted) do
-                check = check and v.config.center_key ~= "j_sgt_submarine"
-            end
-        end
-        if Sagatro.storyline_check("alice_in_mirrorworld") then
-            for _, v in ipairs(G.jokers.highlighted) do
-                check = check and v.config.center_key ~= "j_sgt_mirror"
-            end
-        end
-        if Sagatro.storyline_check("pocket_mirror") then
-            for _, v in ipairs(G.jokers.highlighted) do
-                check = check and v.config.center_key ~= "j_sgt_goldia"
-                and v.config.center_key ~= "j_sgt_fleta"
-                and v.config.center_key ~= "j_sgt_egliette"
-                and v.config.center_key ~= "j_sgt_harpae"
-                and v.config.center_key ~= "j_sgt_lisette"
-                and v.config.center_key ~= "m_sgt_mirror"
-                and v.config.center_key ~= "j_sgt_enjel"
-                and v.config.center_key ~= "j_sgt_platinum"
-                and v.config.center_key ~= "j_sgt_ozzy"
+                check = check and not table.contains(Sagatro.ankh_exclusion_list, v.config.center_key)
             end
         end
         return check

@@ -1772,3 +1772,11 @@ target = "card.lua"
 pattern = '''G\.sort_id'''
 position = "at"
 payload = '''G.GAME.sort_id'''
+
+# Allow Wheel of Fortune, Ectoplasm, Hex and Ankh to target dice along with jokers
+[[patches]]
+[patches.regex]
+target = "card.lua"
+pattern = '''v\.ability\.set == 'Joker' '''
+position = "at"
+payload = '''(v.ability.set == 'Joker' or v.ability.set == 'sgt_Die') '''

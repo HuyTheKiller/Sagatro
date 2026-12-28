@@ -206,7 +206,7 @@ SMODS.Consumable:take_ownership('ankh',
     true
 )
 
--- Temperance also counts Dice towards total sell cost (for balancing only, other objects that specifically mentions "Joker" won't be affected)
+-- Temperance also counts Dice towards total sell cost
 SMODS.Consumable:take_ownership('temperance',
     {
         name = "Temperance (Sagatro)",
@@ -235,7 +235,7 @@ SMODS.Consumable:take_ownership('temperance',
         end,
         loc_vars = function(self, info_queue, card)
             local _money = 0
-            if G.jokers then
+            if G.STAGE == G.STAGES.RUN then
                 for i = 1, #G.jokers.cards do
                     if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
                         _money = _money + G.jokers.cards[i].sell_cost
