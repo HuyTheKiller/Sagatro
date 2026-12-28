@@ -124,4 +124,112 @@ if SilkTouch and SilkTouch.ControllerButton then
         active_check_cb = "goldia_can_transform",
         press_func_cb = "goldia_transform",
     }
+    SilkTouch.ControllerButton{
+        key = "dice_roller_roll",
+        side = "right",
+        get_button_key = function(card)
+            return G.GAME.story_mode and "leftstick" or "rightshoulder"
+        end,
+        button_order = 2,
+        text = function(card)
+            return {
+                localize(G.GAME.story_mode and 'b_sgt_roll' or 'b_sgt_reveal'),
+                single_text = true,
+            }
+        end,
+        text_scale = function() return {0.5} end,
+        focus_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center_key == "j_sgt_dice_roller"
+        end,
+        active_check_cb = "dice_roller_can_roll",
+        press_func_cb = "dice_roller_roll",
+    }
+    SilkTouch.ControllerButton{
+        key = "dice_roller_smash",
+        side = "right",
+        button_key = "rightstick",
+        button_order = 1,
+        text = function(card)
+            return {
+                localize(card.ability.immutable.smashes < 9 and "b_sgt_smash" or "b_sgt_break"),
+                single_text = true,
+            }
+        end,
+        text_scale = function() return {0.5} end,
+        focus_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center_key == "j_sgt_dice_roller" and G.GAME.story_mode
+        end,
+        active_check_cb = "dice_roller_can_smash",
+        press_func_cb = "dice_roller_smash",
+    }
+    SilkTouch.ControllerButton{
+        key = "die_roll",
+        side = "right",
+        button_key = "rightshoulder",
+        button_order = 2,
+        text = function(card)
+            return {
+                localize('b_sgt_roll'),
+                {
+                    localize('$'),
+                    {ref_table = card.ability, ref_value = "roll_cost"},
+                },
+            }
+        end,
+        text_scale = function()
+            return {
+                0.4,
+                {0.4, 0.55},
+            }
+        end,
+        focus_condition = function(card)
+            return card.area and card.area == G.jokers and card.ability.set == "sgt_Die"
+        end,
+        active_check_cb = "die_can_roll",
+        press_func_cb = "die_roll",
+    }
+    SilkTouch.ControllerButton{
+        key = "pip_apply",
+        side = "right",
+        button_key = "rightshoulder",
+        button_order = 2,
+        text = function(card)
+            return {
+                localize("b_sgt_apply"),
+                single_text = true,
+            }
+        end,
+        text_scale = function() return {0.5} end,
+        focus_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center.pip_index
+        end,
+        active_check_cb = "pip_can_apply",
+        press_func_cb = "pip_apply",
+    }
+    SilkTouch.ControllerButton{
+        key = "pip_buy_and_apply",
+        get_side = function(card)
+            return card:align_h_popup().type == "cr" and "left" or "right"
+        end,
+        button_key = "leftshoulder",
+        button_order = 2,
+        text = function(card)
+            return {
+                localize('b_buy'),
+                localize('b_sgt_and_apply'),
+            }
+        end,
+        text_scale = function()
+            return {0.4, 0.3}
+        end,
+        minh = 1,
+        focus_condition = function(card)
+            return card.area and (card.area == G.shop_jokers
+            or card.area == G.shop_vouchers or card.area == G.shop_booster)
+            and card.config.center.pip_index
+        end,
+        active_check_cb = "pip_can_apply",
+        press_func_cb = "pip_apply",
+        handy_insta_action = "use",
+    }
 end

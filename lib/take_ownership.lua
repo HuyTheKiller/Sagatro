@@ -508,3 +508,15 @@ SMODS.Enhancement:take_ownership("gold",
     },
     true
 )
+
+if SilkTouch and SilkTouch.ControllerButton then
+    local sell_focus = SilkTouch.ControllerButtons.sell.focus_condition
+    SilkTouch.ControllerButton:take_ownership("sell",
+        {
+            focus_condition = function(card)
+                return sell_focus(card) and card.ability.set ~= "Storyline"
+            end,
+        },
+        true
+    )
+end

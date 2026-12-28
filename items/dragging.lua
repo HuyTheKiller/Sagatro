@@ -143,4 +143,121 @@ if SilkTouch then
             Sagatro.FUNCS.goldia_transform{}
         end,
     }
+    SilkTouch.DragTarget{
+        key = "dice_roller_roll",
+        moveable_t = function()
+            return Moveable{
+                T = {
+                    x = G.jokers.T.x,
+                    y = G.jokers.T.y + G.jokers.T.h + 0.4,
+                    w = G.jokers.T.w,
+                    h = G.jokers.T.h + 0.6,
+                }
+            }
+        end,
+        text = function(card)
+            return copy_table(localize(G.GAME.story_mode and "ml_sgt_roll" or "ml_sgt_reveal"))
+        end,
+        colour = G.C.DICE_ROLLER,
+        drag_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center_key == "j_sgt_dice_roller"
+        end,
+        active_check = function(card)
+            local e = {config = {ref_table = card}}
+            Sagatro.FUNCS.dice_roller_can_roll(e)
+            return e.config.button ~= nil
+        end,
+        release_func = function(card)
+            Sagatro.FUNCS.dice_roller_roll{config = {ref_table = card}}
+        end,
+    }
+    SilkTouch.DragTarget{
+        key = "dice_roller_smash",
+        moveable_t = function()
+            return Moveable{
+                T = {
+                    x = G.jokers.T.x - 2.8,
+                    y = G.jokers.T.y - 0.1,
+                    w = 2.7,
+                    h = G.jokers.T.h + 0.6,
+                }
+            }
+        end,
+        text = function(card)
+            return copy_table(localize(card.ability.immutable.smashes < 9 and "ml_sgt_smash" or "ml_sgt_break"))
+        end,
+        colour = G.C.DICE_ROLLER,
+        drag_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center_key == "j_sgt_dice_roller" and G.GAME.story_mode
+        end,
+        active_check = function(card)
+            local e = {config = {ref_table = card}}
+            Sagatro.FUNCS.dice_roller_can_smash(e)
+            return e.config.button ~= nil
+        end,
+        release_func = function(card)
+            Sagatro.FUNCS.dice_roller_smash{config = {ref_table = card}}
+        end,
+    }
+    SilkTouch.DragTarget{
+        key = "die_roll",
+        moveable_t = "sgt_dice_roller_roll",
+        text = function(card)
+            local roll_loc = copy_table(localize("ml_sgt_roll"))
+            roll_loc[#roll_loc+1] = localize('$')..card.ability.roll_cost
+            return roll_loc
+        end,
+        colour = G.C.DICE_ROLLER,
+        drag_condition = function(card)
+            return card.area and card.area == G.jokers and card.ability.set == "sgt_Die"
+        end,
+        active_check = function(card)
+            local e = {config = {ref_table = card}}
+            Sagatro.FUNCS.die_can_roll(e)
+            return e.config.button ~= nil
+        end,
+        release_func = function(card)
+            Sagatro.FUNCS.die_roll{config = {ref_table = card}}
+        end,
+    }
+    SilkTouch.DragTarget{
+        key = "pip_apply",
+        moveable_t = "sgt_join",
+        text = function(card)
+            return copy_table(localize("ml_sgt_apply"))
+        end,
+        colour = G.C.DICE_ROLLER,
+        drag_condition = function(card)
+            return card.area and card.area == G.jokers and card.config.center.pip_index
+        end,
+        active_check = function(card)
+            local e = {config = {ref_table = card}}
+            Sagatro.FUNCS.pip_can_apply(e)
+            return e.config.button ~= nil
+        end,
+        release_func = function(card)
+            Sagatro.FUNCS.pip_apply{config = {ref_table = card}}
+        end,
+    }
+    SilkTouch.DragTarget{
+        key = "pip_buy_and_apply",
+        moveable_t = "S_buy_and_use",
+        text = function(card)
+            local buy_use_loc = copy_table(localize("ml_sgt_buy_and_apply"))
+            buy_use_loc[#buy_use_loc+1] = localize("$")..card.cost
+            return buy_use_loc
+        end,
+        colour = G.C.DICE_ROLLER,
+        drag_condition = function(card)
+            return card.area and (card.area == G.shop_jokers or card.area == G.shop_vouchers or card.area == G.shop_booster) and card.config.center.pip_index
+        end,
+        active_check = function(card)
+            local e = {config = {ref_table = card, id = "buy_and_apply"}}
+            Sagatro.FUNCS.pip_can_apply(e)
+            return e.config.button ~= nil
+        end,
+        release_func = function(card)
+            Sagatro.FUNCS.pip_apply{config = {ref_table = card, id = "buy_and_apply"}}
+        end,
+    }
 end

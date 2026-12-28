@@ -522,7 +522,7 @@ function create_shop_card_ui(card, type, area)
         func = function()
             if card.ability.set == "Joker" and card.config.center.pip_index then
                 local buy_and_apply =
-                {n=G.UIT.ROOT, config = {id = 'buy_and_apply', ref_table = card, minh = 1.1, padding = 0.1, align = 'cr', colour = G.C.RED, shadow = true, r = 0.08, minw = 1.1, func = 'pip_can_apply', button = 'pip_apply', hover = true, focus_args = {type = 'none'}}, nodes={
+                {n=G.UIT.ROOT, config = {id = 'sgt_pip_buy_and_apply', ref_table = card, minh = 1.1, padding = 0.1, align = 'cr', colour = G.C.RED, shadow = true, r = 0.08, minw = 1.1, func = 'pip_can_apply', button = 'pip_apply', hover = true, focus_args = {type = 'none'}}, nodes={
                     {n=G.UIT.B, config = {w=0.1,h=0.6}},
                     {n=G.UIT.C, config = {align = 'cm'}, nodes={
                         {n=G.UIT.R, config = {align = 'cm', maxw = 1.2}, nodes={
@@ -1246,14 +1246,14 @@ Sagatro.FUNCS.pip_apply = function(e)
                 delay = 0.5,
                 func = function()
                     SMODS.destroy_cards(card, {immediate = true})
-                    if e.config.id == "buy_and_apply" and card.cost > 0 then
+                    if e.config.id == "sgt_pip_buy_and_apply" and card.cost > 0 then
                         ease_dollars(-card.cost)
                     end
                     return true
                 end
             }))
         else
-            Sagatro.FUNCS.change_die_pips(leftmost_die, card, e.config.id == "buy_and_apply")
+            Sagatro.FUNCS.change_die_pips(leftmost_die, card, e.config.id == "sgt_pip_buy_and_apply")
         end
     end
 end
@@ -1269,7 +1269,7 @@ Sagatro.FUNCS.pip_can_apply = function(e)
             break
         end
     end
-    if e.config.id == "buy_and_apply" then
+    if e.config.id == "sgt_pip_buy_and_apply" then
         if card.cost > G.GAME.dollars - G.GAME.bankrupt_at and card.cost > 0 then
             has_die = false
         end
@@ -1856,7 +1856,7 @@ function create_UIBox_die_pips(_card, changing_pip, buy_and_apply)
                         click(self)
                         local old_current = _card.ability.current_pip
                         Sagatro.update_pip(_card, (j-1)*3+i)
-                        Sagatro.FUNCS.pip_apply{config = {ref_table = changing_pip, final_step = true, id = buy_and_apply and "buy_and_apply"}}
+                        Sagatro.FUNCS.pip_apply{config = {ref_table = changing_pip, final_step = true, id = buy_and_apply and "sgt_pip_buy_and_apply"}}
                         Sagatro.update_pip(_card, old_current)
                         G.FUNCS.exit_overlay_menu()
                     end
