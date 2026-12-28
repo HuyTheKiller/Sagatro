@@ -3179,20 +3179,16 @@ Sagatro.Pip{ -- The Blackberry (180)
         local card_ability = card.ability[self.key]
         if context.repetition then
             if context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1) then
-                if Sagatro.metallic_enhancement(context.other_card) then
-                    return {
-                        repetitions = 1,
-                    }
-                end
-            end
-        end
-        if context.end_of_round and context.repetition
-        and context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1) then
-            if Sagatro.metallic_enhancement(context.other_card) then
                 return {
                     repetitions = 1,
                 }
             end
+        end
+        if context.end_of_round and context.repetition
+        and context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1) then
+            return {
+                repetitions = 1,
+            }
         end
         if context.round_eval and not context.blueprint and not context.retrigger_joker then
             if SMODS.pseudorandom_probability(card, "the_blackberry", 1, card_ability.extra.odds) then
@@ -3207,7 +3203,6 @@ Sagatro.Pip{ -- The Blackberry (180)
     end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
-        Sagatro.enh_group_info_queue(info_queue, Sagatro.metallic_enhancement_list)
         local default = Sagatro.get_default_pip(self.pip_index)
         local card_ability = card.ability[self.key] or card.ability
         local n, d = SMODS.get_probability_vars(card, 1, card_ability.extra.odds, "the_blackberry")

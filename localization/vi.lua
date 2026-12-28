@@ -3947,8 +3947,8 @@ return {
                 name = "Mâm Xôi",
                 text = {
                     "{B:1,C:white}Bốn Đặc Biệt{}",
-                    "{C:attention}Tái kích{} mọi lá {C:attention}cường hoá",
-                    "{C:attention}kim loại{} giữ trên tay",
+                    "{C:attention}Tái kích{} khả năng của",
+                    "mọi lá bài {C:attention}giữ trong tay",
                     "Xác suất {C:green}#1# trên #2#{} để biến",
                     "đổi thành {C:attention}#3#{}",
                     "khi định giá ván",

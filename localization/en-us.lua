@@ -3951,8 +3951,8 @@ return {
                 name = "The Blackberry",
                 text = {
                     "{B:1,C:white}Special Cater{}",
-                    "{C:attention}Retrigger{} all held in hand",
-                    "{C:attention}metallic enhancements",
+                    "{C:attention}Retrigger{} all card",
+                    "{C:attention}held in hand{} abilities",
                     "{C:green}#1# in #2#{} chance to transform",
                     "into {C:attention}#3#{} at",
                     "round evaluation",
