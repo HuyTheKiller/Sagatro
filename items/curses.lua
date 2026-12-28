@@ -104,6 +104,7 @@ Sagatro.Curse{
                     end
                 end
                 if next(dice) then
+                    table.sort(dice, function (a,b) return a.sort_id < b.sort_id end)
                     local target = pseudorandom_element(dice, pseudoseed("phantom_shot_select"))
                     if target then
                         G.E_MANAGER:add_event(Event({func = function()
