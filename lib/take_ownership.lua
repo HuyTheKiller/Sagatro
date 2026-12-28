@@ -212,6 +212,7 @@ SMODS.Consumable:take_ownership('temperance',
         name = "Temperance (Sagatro)",
         update = function(self, card, dt)
             if G.STAGE == G.STAGES.RUN then
+                card.ability.money = 0
                 for i = 1, #G.jokers.cards do
                     if G.jokers.cards[i].ability.set == 'Joker' or G.jokers.cards[i].ability.set == 'sgt_Die' then
                         card.ability.money = card.ability.money + G.jokers.cards[i].sell_cost
