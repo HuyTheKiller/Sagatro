@@ -127,6 +127,15 @@ SMODS.Joker{ -- Dice Machine (137)
     demicoloncompat = false,
     eternal_compat = true,
     perishable_compat = true,
+    set_sprites = function(self, card, front)
+        if card.ability.immutable.smashes >= 10 then
+            card:set_sprite_state("broken_static")
+        elseif card.ability.immutable.smashes >= 6 then
+            card:set_sprite_state("crack2")
+        elseif card.ability.immutable.smashes >= 3 then
+            card:set_sprite_state("crack1")
+        end
+    end,
     calculate = function(self, card, context)
         if G.GAME.story_mode and not context.blueprint and not context.retrigger_joker then
             if context.ante_change and context.ante_end then
@@ -228,20 +237,7 @@ SMODS.Joker{ -- Dice Machine (137)
             end
         end
     end,
-    load = function(self, card, card_table, other_card)
-        card.loaded = true
-    end,
     update = function(self, card, dt)
-        if card.loaded then
-            card.loaded = nil
-            if card.ability.immutable.smashes >= 10 then
-                card:set_sprite_state("broken_static")
-            elseif card.ability.immutable.smashes >= 6 then
-                card:set_sprite_state("crack2")
-            elseif card.ability.immutable.smashes >= 3 then
-                card:set_sprite_state("crack1")
-            end
-        end
         if card.ability.immutable.sanity > card.ability.immutable.max_sanity then
             card.ability.immutable.sanity = card.ability.immutable.max_sanity
         elseif card.ability.immutable.sanity <= 0 then
