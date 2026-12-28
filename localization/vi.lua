@@ -639,6 +639,12 @@ return {
                     "{C:inactive}Loại bỏ sau {C:attention}#1#{C:inactive} ván",
                 },
             },
+            sgt_hover_reminder = {
+                name = "n",
+                text = {
+                    "{C:inactive}Lia chuột lên đây ở trong blind để biết thêm thông tin",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Chưa Khám Phá",
                 text = {
@@ -3496,11 +3502,12 @@ return {
             j_sgt_dice_roller_storymode = {
                 name = "Máy Gieo Xúc Sắc",
                 text = {
-                    "Ở cuối Ante, mọi lá bài thường trở thành {C:default}Vô Định{}",
+                    {"Ở cuối Ante, mọi lá bài thường trở thành {C:default}Vô Định{}",
                     "Lá {C:default}Vô Định{} được {C:attention}trả{} về bộ bài sau khi ghi điểm",
                     "Bạn có thể {C:attention}gieo lại{} bậc và chất của lá đã chọn",
-                    "tức thì bằng một {C:attention}nút{} trên joker này",
-                    "Tỉnh táo: {V:1}#1#{}/#2#",
+                    "tức thì bằng một {C:attention}nút{} trên joker này"},
+                    {"Tự động quy đổi {C:attention}Luật Xúc Sắc{} khi trang bị",
+                    "Tỉnh táo: {V:1}#1#{}/#2#"},
                 },
             },
             j_sgt_normal_ace = {

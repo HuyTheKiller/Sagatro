@@ -273,6 +273,9 @@ SMODS.Joker{ -- Dice Machine (137)
         card.ability.immutable.sanity > 0 and G.C.SAGA_DIFFICULTY[6-card.ability.immutable.sanity] or G.C.UI.TEXT_INACTIVE}}}
         if G.GAME.story_mode or (G.STAGE == G.STAGES.MAIN_MENU and Sagatro.config.DisableOtherJokers) or card.displaying_save then
             ret.key = self.key.."_storymode"
+            if not card.added_to_deck then
+                info_queue[#info_queue+1] = G.P_CENTERS.v_sgt_dice_rule
+            end
             if G.STAGE == G.STAGES.RUN and (G.GAME.blind or {}).in_blind or G.STAGE == G.STAGES.MAIN_MENU then
                 info_queue[#info_queue+1] = {set = "Other", key = "sgt_sanity_meter", specific_vars = {
                     SMODS.get_probability_vars(card, 1, 6, "detrimental_roll")
@@ -280,6 +283,9 @@ SMODS.Joker{ -- Dice Machine (137)
                 info_queue[#info_queue+1] = G.P_CENTERS.e_sgt_detrimental
             else
                 info_queue[#info_queue+1] = {generate_ui = saga_tooltip, set = "Saga Tooltip", key = "dice_machine", specific_vars = {G.GAME.smash_dollars, G.GAME.smash_xblindsize, colours = {darken(G.C.GREEN, 0.15)}}}
+                ret.main_end = {}
+                localize{type = "other", key = "sgt_hover_reminder", nodes = ret.main_end, vars = {}}
+                ret.main_end = ret.main_end[1]
             end
         end
         return ret

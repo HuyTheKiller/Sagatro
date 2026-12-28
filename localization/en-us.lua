@@ -640,6 +640,12 @@ return {
                     "{C:inactive}Removed after {C:attention}#1#{C:inactive} round(s)",
                 },
             },
+            sgt_hover_reminder = {
+                name = "n",
+                text = {
+                    "{C:inactive}Hover me during a blind for more info",
+                },
+            },
             undiscovered_divinatio = {
                 name = "Not Discovered",
                 text = {
@@ -3500,11 +3506,12 @@ return {
             j_sgt_dice_roller_storymode = {
                 name = "Dice Machine",
                 text = {
-                    "At end of Ante, all playing cards become {C:default}Indeterminate{}",
+                    {"At end of Ante, all playing cards become {C:default}Indeterminate{}",
                     "{C:default}Indeterminate{} cards are {C:attention}returned{} to deck after scoring",
                     "You may {C:attention}reroll{} the rank and suit of selected",
-                    "cards immediately via a {C:attention}button{} on this joker",
-                    "Sanity: {V:1}#1#{}/#2#",
+                    "cards immediately via a {C:attention}button{} on this joker"},
+                    {"{C:attention}Dice Rule{} is automatically redeemed on equip",
+                    "Sanity: {V:1}#1#{}/#2#"},
                 },
             },
             j_sgt_normal_ace = {
