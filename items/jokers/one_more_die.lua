@@ -1236,9 +1236,9 @@ Sagatro.Pip{ -- Chaotic Sice (149)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if G.GAME.story_mode then
-            if context.sgt_played_cards and not context.blueprint and not context.retrigger_joker and not context.forcetrigger then
-                for i = 1, #context.sgt_played_cards do
-                    if context.sgt_played_cards[i].edition and context.sgt_played_cards[i].edition.key == "e_sgt_detrimental" then
+            if context.before and not context.blueprint and not context.retrigger_joker and not context.forcetrigger then
+                for _, v in ipairs(context.full_hand) do
+                    if v.edition and v.edition.key == "e_sgt_detrimental" then
                         card_ability.extra.detrimental_count = card_ability.extra.detrimental_count + 1
                     end
                 end
@@ -1254,11 +1254,9 @@ Sagatro.Pip{ -- Chaotic Sice (149)
                 return true end }))
             end
         else
-            if context.sgt_played_cards and not context.blueprint and not context.retrigger_joker and not context.forcetrigger then
-                for i = 1, #context.sgt_played_cards do
-                    if next(SMODS.get_enhancements(context.sgt_played_cards[i]))
-                    or context.sgt_played_cards[i].edition
-                    or context.sgt_played_cards[i].seal then
+            if context.before and not context.blueprint and not context.retrigger_joker and not context.forcetrigger then
+                for _, v in ipairs(context.full_hand) do
+                    if next(SMODS.get_enhancements(v)) or v.edition or v.seal then
                         card_ability.extra.modified_count = card_ability.extra.modified_count + 1
                     end
                 end
