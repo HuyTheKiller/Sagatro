@@ -1090,27 +1090,27 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
         Sagatro.update_blind_amounts(true)
         if pseudorandom("smash_hand_penalty") < 0.4 then
             G.GAME.hand_buffer = G.GAME.hand_buffer - 1
-            ease_hands_played(-1)
+            ease_hands_played(-1, true)
             G.E_MANAGER:add_event(Event({
                 func = function()
                     G.GAME.hand_buffer = 0
+                    if G.GAME.current_round.hands_left <= 0 then
+                        if G.GAME.chips < G.GAME.blind.chips or not G.GAME.blind.in_blind then
+                            G.E_MANAGER:add_event(Event({trigger = "after", delay = 0.5*G.SETTINGS.GAMESPEED, func = function()
+                                Sagatro.game_over("ph_excessive_smashing")
+                            return true end}))
+                        else
+                            G.STATE = G.STATES.HAND_PLAYED
+                            G.STATE_COMPLETE = true
+                            end_round()
+                        end
+                    end
                     return true
                 end
             }))
             if not G.GAME.blind.in_blind then
                 G.GAME.round_resets.hands = G.GAME.round_resets.hands - 1
                 G.GAME.hand_penalty = G.GAME.hand_penalty + 1
-            end
-            if G.GAME.current_round.hands_left <= 0 then
-                if G.GAME.chips < G.GAME.blind.chips then
-                    G.E_MANAGER:add_event(Event({func = function()
-                        Sagatro.game_over("ph_excessive_smashing")
-                    return true end}))
-                elseif G.GAME.blind.in_blind then
-                    G.STATE = G.STATES.HAND_PLAYED
-                    G.STATE_COMPLETE = true
-                    end_round()
-                end
             end
         end
         if G.GAME.blind.in_blind then
