@@ -703,7 +703,7 @@ Sagatro.Pip{ -- Normal Sice (143)
     saga_group = "one_more_die",
     pools = { [SAGA_GROUP_POOL.omd] = true },
     pos = { x = 6, y = 0 },
-    config = {extra = {xmult = 1.6, rolled_req = 5, rolled_count = 0}},
+    config = {extra = {xmult = 2, rolled_req = 5, rolled_count = 0}},
     attributes = {"xmult"},
     rarity = 1,
     cost = 1,
