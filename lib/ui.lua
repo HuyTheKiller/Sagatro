@@ -799,7 +799,7 @@ end
 Sagatro.FUNCS.submarine_can_go_down = function(e)
     local submarine = e.config.ref_table
     local showdown = G.GAME.nyx_abyss_incoming
-    local is_bottom_depth = card.ability.immutable.depth_level == 5
+    local is_bottom_depth = submarine.ability.immutable.depth_level == 5
     submarine.down_text = showdown and is_bottom_depth and not G.GAME.won and localize('b_sgt_ready') or localize('b_sgt_down')
     if (submarine.ability.immutable.depth_level < submarine.ability.immutable.armor_level
     or showdown) and not submarine.ability.immutable.pending_go_down
