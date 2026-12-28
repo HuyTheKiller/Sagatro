@@ -5229,8 +5229,8 @@ return {
             },
             one_more_die_mech = {
                 text = {
-                    "Tìm kiếm trật tự trong hỗn loạn",
-                    "với sự giúp đỡ đến từ xúc sắc.",
+                    "Rèn giũa kỹ năng gieo xúc sắc",
+                    "để vượt qua lời nguyền chết chóc.",
                 },
             },
             wond_hint_to_progress = {

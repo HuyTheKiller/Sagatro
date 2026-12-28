@@ -5235,8 +5235,8 @@ return {
             },
             one_more_die_mech = {
                 text = {
-                    "Find order in chaos",
-                    "with the help of dice.",
+                    "Hone your dice-rolling skill",
+                    "to overcome deadly curses.",
                 },
             },
             wond_hint_to_progress = {
