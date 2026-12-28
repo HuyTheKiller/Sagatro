@@ -249,8 +249,9 @@ SMODS.Joker{ -- Dice Machine (137)
             if G.GAME.blind.in_blind then
                 ease_hands_played(-1, true)
                 if G.GAME.current_round.hands_left <= 0 then
-                    if G.GAME.chips < G.GAME.blind.chips then
-                        G.E_MANAGER:add_event(Event({func = function()
+                    if G.GAME.chips < G.GAME.blind.chips and not card.game_over then
+                        card.game_over = true
+                        G.E_MANAGER:add_event(Event({trigger = "after", delay = 0.5*G.SETTINGS.GAMESPEED, func = function()
                             Sagatro.game_over()
                         return true end}))
                     else
