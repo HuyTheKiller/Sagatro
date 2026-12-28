@@ -570,7 +570,7 @@ local golden_die = {
     -- artist_credits = {"huycorn"},
     atlas = "blinds",
     pos = { x = 0, y = 12 },
-    mult = 1.25,
+    mult = 1.5,
     dollars = 8,
     boss = {
         min = 1,
