@@ -5703,7 +5703,7 @@ return {
                 text = {
                     "Receive a curse when {C:sgt_sagadition}Dice Machine{} is smashed",
                     "It is automatically smashed at end of Ante",
-                    "Smash manually to earn {C:money}$#1#{}, fixed {V:1}40%{} chance",
+                    "Smash manually to earn {C:money}$#1#{}, fixed {V:1}50%{} chance",
                     "to {C:red}-1{} hand next round (this round instead during",
                     "a blind) and {X:blindsize,C:white}X#2#{} Blind size this Ante",
                     "Face the final boss after {C:sgt_sagadition}10{} smashes",
