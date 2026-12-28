@@ -128,12 +128,14 @@ SMODS.Joker{ -- Dice Machine (137)
     eternal_compat = true,
     perishable_compat = true,
     set_sprites = function(self, card, front)
-        if card.ability.immutable.smashes >= 10 then
-            card:set_sprite_state("broken_static")
-        elseif card.ability.immutable.smashes >= 6 then
-            card:set_sprite_state("crack2")
-        elseif card.ability.immutable.smashes >= 3 then
-            card:set_sprite_state("crack1")
+        if card.ability then
+            if card.ability.immutable.smashes >= 10 then
+                card:set_sprite_state("broken_static")
+            elseif card.ability.immutable.smashes >= 6 then
+                card:set_sprite_state("crack2")
+            elseif card.ability.immutable.smashes >= 3 then
+                card:set_sprite_state("crack1")
+            end
         end
     end,
     calculate = function(self, card, context)
