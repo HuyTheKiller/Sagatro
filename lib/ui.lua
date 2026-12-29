@@ -1115,6 +1115,9 @@ Sagatro.FUNCS.dice_roller_smash = function(e)
         end
         if G.GAME.blind.in_blind then
             SMODS.calculate_effect({xblindsize = G.GAME.smash_xblindsize}, card)
+            G.E_MANAGER:add_event(Event({func = function()
+                G.hand:parse_highlighted()
+            return true end }))
         end
     end
     if card.ability.immutable.smashes <= 10 then
