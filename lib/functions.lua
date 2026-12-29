@@ -5306,6 +5306,9 @@ function Sagatro.add_curse(key, seed)
             if Sagatro.Curses[key].add_to_deck and type(Sagatro.Curses[key].add_to_deck) == "function" then
                 Sagatro.Curses[key]:add_to_deck(curse)
             end
+            if table.size(G.GAME.sgt_curses) >= 10 then
+                check_for_unlock{type = "curse_feast"}
+            end
         end
     end
 end

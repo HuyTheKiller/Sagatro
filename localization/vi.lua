@@ -6019,6 +6019,9 @@ return {
     },
     misc = {
         achievement_names = {
+            ach_sgt_persistence = "Kiên Trì",
+            ach_sgt_wet_solar_eclipse = "Nhật Thực Ướt",
+            ach_sgt_peehs = "uừC",
             ach_sgt_pm_bad_end_1 = "Búp Bê Sứ",
             ach_sgt_pm_bad_end_2 = "Mù Loà",
             ach_sgt_pm_normal_end_1 = "Platinum",
@@ -6026,8 +6029,12 @@ return {
             ach_sgt_pm_normal_end_3 = "Little Goody Two Shoes",
             ach_sgt_pm_unknown_end_1 = "Giờ Ma Quỷ",
             ach_sgt_pm_unknown_end_2 = "Ảo Mộng Tan Vỡ",
+            ach_sgt_curse_feast = "Yến Tiệc Lời Nguyền",
         },
         achievement_descriptions = {
+            ach_sgt_persistence = "Tăng trưởng một Thỏ Trắng 30 lần liên tiếp",
+            ach_sgt_wet_solar_eclipse = "Sở hữu Cá Mặt Trời và Cá Mặt Trăng",
+            ach_sgt_peehs = "Đạt XĐiểm tối đa của Cừu ở Thế Giới Gương",
             ach_sgt_pm_bad_end_1 = "Thua thử thách thứ ba của Fleta",
             ach_sgt_pm_bad_end_2 = "Chơi hoàn hảo như yêu cầu của Harpae",
             ach_sgt_pm_normal_end_1 = "Dùng 4 ấn vương để Biến đổi ??????",
@@ -6035,6 +6042,7 @@ return {
             ach_sgt_pm_normal_end_3 = "Dùng 6 ấn vương để Biến đổi ??????",
             ach_sgt_pm_unknown_end_1 = "Không lấy được nhiều hơn 2 ấn vương",
             ach_sgt_pm_unknown_end_2 = "Không lấy được nhiều hơn 3 ấn vương",
+            ach_sgt_curse_feast = "Sở hữu cùng lúc 10 Lời Nguyền Xúc Sắc",
         },
         labels = {
             k_sgt_trivial = "Tầm Thường",

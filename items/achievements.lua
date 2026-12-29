@@ -1,4 +1,38 @@
 ---@type SMODS.Achievement
+local persistence = {
+    key = "persistence",
+    reset_on_startup = Sagatro.debug,
+    unlock_condition = function(self, args)
+        if args.type == "persistence" and args.amount >= 30 then
+            return true
+        end
+    end
+}
+
+---@type SMODS.Achievement
+local wet_solar_eclipse = {
+    key = "wet_solar_eclipse",
+    reset_on_startup = Sagatro.debug,
+    unlock_condition = function(self, args)
+        if args.type == "wet_solar_eclipse" and args.other_half then
+            return true
+        end
+    end
+}
+
+---@type SMODS.Achievement
+local peehs = {
+    key = "peehs",
+    reset_on_startup = Sagatro.debug,
+    unlock_condition = function(self, args)
+        if args.type == "peehs" then
+            return true
+        end
+    end
+
+}
+
+---@type SMODS.Achievement
 local porcelain = {
     key = "pm_bad_end_1",
     reset_on_startup = Sagatro.debug,
@@ -75,7 +109,22 @@ local shattered_delusion = {
     end
 }
 
+---@type SMODS.Achievement
+local curse_feast = {
+    key = "curse_feast",
+    reset_on_startup = Sagatro.debug,
+    unlock_condition = function(self, args)
+        if args.type == "curse_feast" then
+            return true
+        end
+    end
+
+}
+
 local achievement_table = {
+    persistence,
+    wet_solar_eclipse,
+    peehs,
     porcelain,
     blindness,
     platinum,
@@ -83,6 +132,7 @@ local achievement_table = {
     little_goody_2_shoes,
     witching_hour,
     shattered_delusion,
+    curse_feast,
 }
 
 for _, v in ipairs(achievement_table) do

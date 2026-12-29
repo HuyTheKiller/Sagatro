@@ -6025,6 +6025,9 @@ return {
     },
     misc = {
         achievement_names = {
+            ach_sgt_persistence = "Persistence",
+            ach_sgt_wet_solar_eclipse = "Wet Solar Eclipse",
+            ach_sgt_peehs = "peehS",
             ach_sgt_pm_bad_end_1 = "Porcelain",
             ach_sgt_pm_bad_end_2 = "Blindness",
             ach_sgt_pm_normal_end_1 = "Platinum",
@@ -6032,8 +6035,12 @@ return {
             ach_sgt_pm_normal_end_3 = "Little Goody Two Shoes",
             ach_sgt_pm_unknown_end_1 = "Witching Hour",
             ach_sgt_pm_unknown_end_2 = "Shattered Delusion",
+            ach_sgt_curse_feast = "Curse Feast",
         },
         achievement_descriptions = {
+            ach_sgt_persistence = "Scale one White Rabbit 30 times in a row",
+            ach_sgt_wet_solar_eclipse = "Obtain Sunfish and Moonfish",
+            ach_sgt_peehs = "Maximize Sheep's XScore while in Mirrorworld",
             ach_sgt_pm_bad_end_1 = "Lose Fleta's third challenge",
             ach_sgt_pm_bad_end_2 = "Play perfectly as Harpae said",
             ach_sgt_pm_normal_end_1 = "Transform ?????? using 4 regalias",
@@ -6041,6 +6048,7 @@ return {
             ach_sgt_pm_normal_end_3 = "Transform ?????? using 6 regalias",
             ach_sgt_pm_unknown_end_1 = "Fail to get more than 2 regalias",
             ach_sgt_pm_unknown_end_2 = "Fail to get more than 3 regalias",
+            ach_sgt_curse_feast = "Have 10 Die Curses at once",
         },
         labels = {
             k_sgt_trivial = "Trivial",

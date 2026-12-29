@@ -3266,6 +3266,11 @@ SMODS.Joker{ -- Sunfish (92)
     demicoloncompat = false,
     eternal_compat = false,
     perishable_compat = true,
+    add_to_deck = function(self, card, from_debuff)
+        if not from_debuff then
+            check_for_unlock{type = "wet_solar_eclipse", other_half = not not next(SMODS.find_card("j_sgt_moonfish"))}
+        end
+    end,
     in_pool = function(self, args)
         if G.GAME.story_mode then
             local submarine = SMODS.find_card("j_sgt_submarine", true)[1]
@@ -3346,6 +3351,11 @@ SMODS.Joker{ -- Moonfish (93)
     demicoloncompat = false,
     eternal_compat = false,
     perishable_compat = true,
+    add_to_deck = function(self, card, from_debuff)
+        if not from_debuff then
+            check_for_unlock{type = "wet_solar_eclipse", other_half = not not next(SMODS.find_card("j_sgt_sunfish"))}
+        end
+    end,
     in_pool = function(self, args)
         if G.GAME.story_mode then
             local submarine = SMODS.find_card("j_sgt_submarine", true)[1]

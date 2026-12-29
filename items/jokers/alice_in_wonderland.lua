@@ -12,7 +12,7 @@ SMODS.Joker{ -- White Rabbit (1)
     end,
     pools = { [SAGA_GROUP_POOL.fsd] = true, [SAGA_GROUP_POOL.alice] = true, [SAGA_GROUP_POOL.story_starter] = true },
     pos = { x = 0, y = 0 },
-    config = {immutable = {progress = 0, progress_goal = 10, progress_earnings = 3}, extra = {chips = 0, chip_mod = 6}},
+    config = {immutable = {progress = 0, progress_goal = 10, progress_earnings = 3, persistence_progress = 0}, extra = {chips = 0, chip_mod = 6}},
     attributes = {"chips", "scaling", "discard"},
     rarity = 1,
     cost = 4,
@@ -30,6 +30,8 @@ SMODS.Joker{ -- White Rabbit (1)
         if context.before and G.GAME.current_round.discards_used <= 0 and not context.blueprint then
             if Sagatro.storyline_check(self and self.saga_group or "alice_in_wonderland") and not G.GAME.legacy_wonderland then
                 card.ability.immutable.progress = card.ability.immutable.progress + 1
+                card.ability.immutable.persistence_progress = card.ability.immutable.persistence_progress + 1
+                check_for_unlock{type = "persistence", amount = card.ability.immutable.persistence_progress}
                 if card.ability.immutable.progress >= card.ability.immutable.progress_goal then
                     card.ability.immutable.progress = card.ability.immutable.progress - card.ability.immutable.progress_goal
                     G.E_MANAGER:add_event(Event({func = function()
@@ -52,6 +54,7 @@ SMODS.Joker{ -- White Rabbit (1)
         end
         if context.pre_discard and not context.blueprint and not context.retrigger_joker and not context.forcetrigger and not context.hook then
             if G.GAME.current_round.discards_used <= 0 then
+                card.ability.immutable.persistence_progress = 0
                 return {
                     message = localize("k_too_late_ex"),
                     colour = G.C.RED,

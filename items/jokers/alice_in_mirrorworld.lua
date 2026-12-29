@@ -1443,9 +1443,13 @@ SMODS.Joker{ -- Sheep (45)
     perishable_compat = true,
     calculate = function(self, card, context)
         if context.after then
-            if card.ability.extra.xscore - card.ability.extra.xscore_mod*(Sagatro.get_pos(card)-1) ~= 1 then
+            local xscore = card.ability.extra.xscore - card.ability.extra.xscore_mod*(Sagatro.get_pos(card)-1)
+            if xscore ~= 1 then
+                if G.GAME.inversed_scaling and xscore == card.ability.extra.xscore then
+                    check_for_unlock{type = "peehs"}
+                end
                 return {
-                    sgt_x_score = card.ability.extra.xscore - card.ability.extra.xscore_mod*(Sagatro.get_pos(card)-1),
+                    sgt_x_score = xscore,
                 }
             end
         end
