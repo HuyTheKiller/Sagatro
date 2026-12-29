@@ -205,6 +205,7 @@ if SilkTouch and SilkTouch.ControllerButton then
         end,
         active_check_cb = "pip_can_apply",
         press_func_cb = "pip_apply",
+        handy_insta_action = "use",
     }
     SilkTouch.ControllerButton{
         key = "pip_buy_and_apply",
