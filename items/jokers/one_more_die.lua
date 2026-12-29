@@ -3523,6 +3523,7 @@ Sagatro.Pip{ -- Cracked Gun Hole (185)
                 SMODS.debuff_card(card, true, "j_sgt_cracked_gunhole", true)
                 return {
                     message = localize("k_debuffed"),
+                    colour = G.C.RED,
                 }
             end
         end
@@ -3594,6 +3595,7 @@ Sagatro.Pip{ -- Bloody Gun Hole (186)
                 SMODS.debuff_card(card, true, "j_sgt_bloody_gunhole", true)
                 return {
                     message = localize("k_debuffed"),
+                    colour = G.C.RED,
                 }
             end
         end
@@ -3681,6 +3683,7 @@ Sagatro.Pip{ -- Festering Gun Hole (187)
                 SMODS.debuff_card(card, true, "j_sgt_festering_gunhole", true)
                 return {
                     message = localize("k_debuffed"),
+                    colour = G.C.RED,
                 }
             end
         end
@@ -3779,6 +3782,7 @@ Sagatro.Pip{ -- Acid Reflux Gun Hole (188)
                 SMODS.debuff_card(card, true, "j_sgt_acid_reflux_gunhole", true)
                 return {
                     message = localize("k_debuffed"),
+                    colour = G.C.RED,
                 }
             end
         end

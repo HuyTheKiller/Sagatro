@@ -170,6 +170,7 @@ Sagatro.Curse{
                     return true end}))
                     return {
                         message = localize("k_debuffed"),
+                        colour = G.C.RED,
                     }
                 end
             end
@@ -424,6 +425,7 @@ Sagatro.Curse{
                 end
                 return {
                     message = localize("k_debuffed"),
+                    colour = G.C.RED,
                 }
             else
                 for _, v in ipairs(context.full_hand) do
