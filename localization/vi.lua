@@ -6358,6 +6358,8 @@ return {
             SGT_april_fools_desc = {"Ép buộc cơ chế Cá Tháng Tư luôn được bật", "(chỉ Chế Độ Cốt Truyện)"},
             SGT_legacy_wonderland = "Cơ Chế Cổ Điển",
             SGT_legacy_wonderland_desc = {"Dùng cơ chế cốt truyện cũ cho Alice", "ở Xứ Sở Diệu Kì (Yêu cầu tạo trận mới)"},
+            SGT_static_indet = "Vô Định Không Hoạt Ảnh",
+            SGT_static_indet_desc = {"Dùng ảnh tĩnh cho","lá Vô Định"},
             sgt_welcome = "Chào mừng đến với Sagatro!",
             sgt_welcome_text1 = "Đây là một bản mod mang những câu chuyện cổ tích, thần thoại và yếu tố",
             sgt_welcome_text2 = "siêu thực vào tựa game mà chúng tôi - cũng như các bạn - yêu thích.",

@@ -6364,6 +6364,8 @@ return {
             SGT_april_fools_desc = {"Force April Fools mechanic to be always on", "(Story Mode only)"},
             SGT_legacy_wonderland = "Legacy Mechanic",
             SGT_legacy_wonderland_desc = {"Use the old story mechanic for Alice", "in the Wonderland (Requires run restart)"},
+            SGT_static_indet = "Static Indeterminate",
+            SGT_static_indet_desc = {"Use a static sprite for","Indeterminate cards"},
             sgt_welcome = "Welcome to Sagatro!",
             sgt_welcome_text1 = "This is a mod that brings fairy tales, mythology, and",
             sgt_welcome_text2 = "surreal elements into the game we - and you - all love.",

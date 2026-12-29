@@ -1353,6 +1353,9 @@ function Card:set_sprites(_center, _front)
     end
     if _front and self.ability.sgt_undefined then
         local _atlas_key = "cards_"..(G.SETTINGS.colourblind_option and 2 or 1).."_anim"
+        if Sagatro.config.StaticIndet then
+            _atlas_key = "sgt_indeterminate_static"
+        end
         local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), {x = 0, y = 0}, SMODS.Atlases[_atlas_key].sprite_args
         if self.children.front then self.children.front:remove() end
 		self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
@@ -5082,6 +5085,14 @@ function Sagatro.mass_resolve_undefined(cards, arbitrary, silent, immediate, app
     end
 end
 
+function Sagatro.refresh_undefined()
+    for _, v in ipairs(G.I.CARD) do
+        if not v.REMOVED and v.ability and v.ability.sgt_undefined then
+            v:set_sprites(v.config.center, v.config.card)
+        end
+    end
+end
+
 ---@param card Card|table
 ---@param pips_to_remove table? Table of pips to be removed, usually after being overridden
 --- Assign pip abilities and remove remnants of old pips from this die.
@@ -6176,6 +6187,9 @@ Sagatro.config_tab = function()
             }},
             {n=G.UIT.C, config = {padding = 0.2, align = 'cm'}, nodes = {
                 create_toggle({label = localize('SGT_ortagas'), ref_table = Sagatro.config, ref_value = 'Ortagas', info = localize('SGT_ortagas_desc'), active_colour = Sagatro.badge_colour, inactive_colour = Sagatro.secondary_colour, right = true, callback = function() if menu_refresh and G.title_top then menu_refresh() end end}),
+            }},
+            {n=G.UIT.C, config = {padding = 0.2, align = 'cm'}, nodes = {
+                create_toggle({label = localize('SGT_static_indet'), ref_table = Sagatro.config, ref_value = 'StaticIndet', info = localize('SGT_static_indet_desc'), active_colour = Sagatro.badge_colour, inactive_colour = Sagatro.secondary_colour, right = true, callback = Sagatro.refresh_undefined}),
             }},
             {n=G.UIT.C, config = {padding = 0.2, align = 'cm'}, nodes = {
                 create_toggle({label = localize('SGT_legacy_wonderland'), ref_table = Sagatro.config, ref_value = 'LegacyWonderland', info = localize('SGT_legacy_wonderland_desc'), active_colour = Sagatro.badge_colour, inactive_colour = Sagatro.secondary_colour, right = true}),

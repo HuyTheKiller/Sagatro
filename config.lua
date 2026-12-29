@@ -10,4 +10,5 @@ return {
     HideStakeStickers = false,
     ForceAprilFools = false,
     LegacyWonderland = false,
+    StaticIndet = false,
 }

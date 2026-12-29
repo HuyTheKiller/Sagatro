@@ -407,6 +407,13 @@ SMODS.Atlas{
     py = 95,
 }
 
+SMODS.Atlas{
+    key = "indeterminate_static",
+    path = "Indeterminate_static.png",
+    px = 71,
+    py = 95,
+}
+
 -- Balatro's vanilla assets for card fronts (rank and suit), repurposed as animated for randomness
 SMODS.Atlas{
     key = "cards_1_anim",
