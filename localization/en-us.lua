@@ -392,6 +392,13 @@ return {
                     "be used immediately"
                 },
             },
+            p_sgt_story = {
+                name = "Story Pack",
+                text = {
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2# Starter Joker{} cards",
+                },
+            },
             sgt_blue_streak_seal = {
                 name = "Blue Streak",
                 text = {
@@ -6111,6 +6118,7 @@ return {
             k_sgt_enchantment = "Enchantment",
             b_sgt_enchantment_cards = "Enchantment Cards",
             sgt_magic_pack = "Magic Pack",
+            sgt_story_pack = "Story Pack",
             k_storyline = "Storyline",
             k_storylines = "Storylines",
             run_select_sgt_storyline_choice = "Select Storyline",
@@ -6461,8 +6469,8 @@ return {
                 "more in the shop.",
             },
             sgt_s_1 = {
-                "Uh, what's this? A",
-                "free {C:attention}Buffoon Pack{}?",
+                "Huh? Isn't this supposed",
+                "to be a {C:attention}Buffoon Pack{}?",
             },
             sgt_s_2 = {
                 "It wouldn't hurt to",
@@ -6491,7 +6499,7 @@ return {
             },
             sgt_bp_1 = {
                 "These are called",
-                "{C:attention}starter{} Jokers.",
+                "{C:attention}Starter{} Jokers.",
                 "{s:0.8}(Thank you {s:0.8,C:attention}Exattox{s:0.8} for",
                 "{s:0.8}making up that term)",
             },

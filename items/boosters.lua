@@ -100,6 +100,49 @@ local wish_secondary = {
 }
 
 ---@type SMODS.Booster
+local story = {
+    key = "story",
+    artist_credits = {"huycorn"},
+    atlas = "booster",
+    pos = { x = 1, y = 0 },
+    config = { choose = 1, extra = 1 },
+    discovered = true,
+    no_collection = true,
+    group_key = "sgt_story_pack",
+    cost = 0,
+    weight = 0,
+    attributes = {"joker"},
+    ease_background_colour = function(self)
+        ease_colour(G.C.DYN_UI.MAIN, Sagatro.secondary_colour)
+        ease_background_colour{new_colour = Sagatro.secondary_colour, special_colour = G.C.BLACK, contrast = 2}
+    end,
+    particles = function(self)
+        G.booster_pack_sparkles = Particles(1, 1, 0,0, {
+            timer = 0.015,
+            scale = 0.2,
+            initialize = true,
+            lifespan = 1,
+            speed = 1.1,
+            padding = -1,
+            attach = G.ROOM_ATTACH,
+            colours = {Sagatro.secondary_colour, lighten(Sagatro.secondary_colour, 0.4), lighten(Sagatro.secondary_colour, 0.2), darken(Sagatro.secondary_colour, 0.2)},
+            fill = true
+        })
+        G.booster_pack_sparkles.fade_alpha = 1
+        G.booster_pack_sparkles:fade(1, 0)
+    end,
+    create_card = function(self, card, i)
+        return {set = "Story Starter", area = G.pack_cards, skip_materialize = true, soulable = true, key_append = "str"}
+    end,
+    in_pool = function(self, args)
+        return false
+    end,
+    loc_vars = function(self, info_queue, card)
+        return {vars = {card and card.ability.choose or self.config.choose, card and card.ability.extra or self.config.extra}}
+    end,
+}
+
+---@type SMODS.Booster
 local divinatio_normal_1 = {
     key = "divinatio_normal_1",
     artist_credits = {"amy"},
@@ -891,6 +934,7 @@ local booster_table = {
     eldritch_mega,
     wish_primary,
     wish_secondary,
+    story,
     supply,
     magic_normal_1,
     magic_normal_2,

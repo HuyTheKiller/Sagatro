@@ -1378,8 +1378,8 @@ G.FUNCS.can_skip_booster = function(e)
                     e.config.button = nil
                 end
             end
-        elseif SMODS.OPENED_BOOSTER.contains_pocket_mirror
-        or (SMODS.OPENED_BOOSTER.story_starter and G.SETTINGS.saga_tutorial_progress
+        elseif SMODS.OPENED_BOOSTER.ability.contains_pocket_mirror
+        or (SMODS.OPENED_BOOSTER.ability.story_starter and G.SETTINGS.saga_tutorial_progress
         and G.SETTINGS.saga_tutorial_progress.section == "booster") then
             e.config.colour = G.C.UI.BACKGROUND_INACTIVE
             e.config.button = nil

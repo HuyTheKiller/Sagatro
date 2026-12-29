@@ -392,6 +392,13 @@ return {
                     "để dùng ngay"
                 },
             },
+            p_sgt_story = {
+                name = "Gói Truyện",
+                text = {
+                    "Chọn {C:attention}#1#{} trong tối đa",
+                    "{C:attention}#2#{} lá {C:attention}Joker Khởi Đầu{}",
+                },
+            },
             sgt_blue_streak_seal = {
                 name = "Vệt Lam",
                 text = {
@@ -6105,6 +6112,7 @@ return {
             k_sgt_enchantment = "Phù Phép",
             b_sgt_enchantment_cards = "Lá Phù Phép",
             sgt_magic_pack = "Gói Ma Pháp",
+            sgt_story_pack = "Gói Truyện",
             k_storyline = "Mạch Truyện",
             k_storylines = "Mạch Truyện",
             run_select_sgt_storyline_choice = "Chọn M.Truyện",
@@ -6455,8 +6463,8 @@ return {
                 "thêm ở trong shop.",
             },
             sgt_s_1 = {
-                "Ờm, cái gì đây? Một",
-                "{C:attention}Gói Hề{} miễn phí à?",
+                "Hở? Đây đáng lẽ ra",
+                "phải là một {C:attention}Gói Hề{} mà.",
             },
             sgt_s_2 = {
                 "Cũng không mất gì đâu nên",
@@ -6485,7 +6493,7 @@ return {
             },
             sgt_bp_1 = {
                 "Đây được gọi là các",
-                "Joker {C:attention}khởi đâu{}.",
+                "Joker {C:attention}Khởi Đầu{}.",
                 "{s:0.8}(Cảm ơn {s:0.8,C:attention}Exattox{s:0.8} vì đã",
                 "{s:0.8}nghĩ ra thuật ngữ này)",
             },

@@ -3084,12 +3084,15 @@ function Sagatro:calculate(context)
                 G.GAME.juice_up_booster = nil
                 for _, v in ipairs(G.shop_booster.cards) do
                     if v.ability.booster_pos == 1 then
-                        if G.GAME.round == 1 and Sagatro.storyline_check("none") then
-                            v.story_starter = true
-                            v.ability.extra = #G.P_CENTER_POOLS["Story Starter"]
+                        if G.GAME.round == 1 then
                             if Sagatro.storyline_check("pocket_mirror") then
                                 v.ability.extra = 1
-                                v.contains_pocket_mirror = true
+                                v.ability.contains_pocket_mirror = true
+                            elseif Sagatro.storyline_check("none") then
+                                v:set_ability("p_sgt_story")
+                                create_shop_card_ui(v)
+                                v.ability.story_starter = true
+                                v.ability.extra = #G.P_CENTER_POOLS["Story Starter"]
                             end
                             v.ability.couponed = true
                             v:set_cost()
