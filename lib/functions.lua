@@ -2751,12 +2751,34 @@ end
 -- Borrowing these from Ortalab (nope, the +JokerSlot animation is not necessary)
 function Sagatro.update_blind_amounts(instant)
     if G.GAME.blind then
-        if G.GAME.inversed_scaling then
-            G.GAME.blind.chips = Sagatro.get_inverse_blind_amount(G.GAME.round_resets.ante, G.GAME.blind.mult)
-        else
-            G.GAME.blind.chips = get_blind_amount(G.GAME.round_resets.ante)*G.GAME.blind.mult*G.GAME.starting_params.ante_scaling
+        local obj = G.GAME.blind.config.blind
+        if obj and next(obj) then
+            local final_mult = obj.mult or 0
+            for k, v in pairs(G.GAME.modifiers.sgt_blind_mult_mod or {}) do
+                if G.GAME.round_resets.blind_choices[k]
+                and G.GAME.round_resets.blind_choices[k] == obj.key then
+                    final_mult = final_mult * v
+                    break
+                end
+            end
+            local old_chips = G.GAME.blind.chips
+            local new_chips = get_blind_amount(G.GAME.round_resets.blind_ante)*final_mult*G.GAME.starting_params.ante_scaling
+            if G.GAME.inversed_scaling then
+                new_chips = Sagatro.get_inverse_blind_amount(G.GAME.round_resets.ante, final_mult)
+            end
+            if G.GAME.inverting_scaling then
+                if G.GAME.blind.old_chips then
+                    G.GAME.blind.old_chips, G.GAME.blind.chips = G.GAME.blind.chips, G.GAME.blind.old_chips
+                else
+                    G.GAME.blind.old_chips = old_chips
+                    G.GAME.blind.chips = new_chips
+                end
+            else
+                G.GAME.blind.chips = old_chips ~= new_chips and old_chips or new_chips
+            end
+            G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+            G.GAME.blind:set_text()
         end
-        G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
     end
     if G.STATE == G.STATES.BLIND_SELECT and G.blind_select then
         G.blind_select:remove()
@@ -2855,7 +2877,7 @@ local set_blind_ref = Blind.set_blind
 function Blind:set_blind(blind, reset, silent)
     set_blind_ref(self, blind, reset, silent)
     local obj = self.config.blind
-    if obj and next(obj) then
+    if obj and next(obj) and not reset then
         local final_mult = obj.mult or 0
         for k, v in pairs(G.GAME.modifiers.sgt_blind_mult_mod or {}) do
             if G.GAME.round_resets.blind_choices[k]
@@ -2870,6 +2892,20 @@ function Blind:set_blind(blind, reset, silent)
         end
         self.chip_text = number_format(self.chips)
     end
+    if not blind then self.old_chips = nil end
+end
+
+local blind_save_ref = Blind.save
+function Blind:save()
+    local blindTable = blind_save_ref(self)
+    blindTable.old_chips = self.old_chips
+    return blindTable
+end
+
+local blind_load_ref = Blind.load
+function Blind:load(blindTable)
+    blind_load_ref(self, blindTable)
+    self.old_chips = blindTable.old_chips
 end
 
 function Sagatro.get_inverse_blind_amount(ante, blind_mult)
@@ -2877,6 +2913,7 @@ function Sagatro.get_inverse_blind_amount(ante, blind_mult)
 end
 
 function Sagatro.inverse()
+    G.GAME.inverting_scaling = true
     G.GAME.inversed_scaling = not G.GAME.inversed_scaling
     if G.STAGE == G.STAGES.RUN then
         if G.GAME.inversed_scaling then
@@ -2888,6 +2925,7 @@ function Sagatro.inverse()
         end
         Sagatro.update_blind_amounts(true)
     end
+    G.GAME.inverting_scaling = nil
 end
 
 SMODS.Scoring_Calculation {
