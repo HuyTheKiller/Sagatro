@@ -121,7 +121,7 @@ local chp = G.UIDEF.card_h_popup
 function G.UIDEF.card_h_popup(card)
     local ret_val = chp(card)
     local AUT = card.ability_UIBox_table
-    local obj = card.config.center or (card.config.tag and G.P_TAGS[card.config.tag.key])
+    local obj = card.config.center or (card.config.tag and (Sagatro.Curses[card.config.tag.key] or G.P_TAGS[card.config.tag.key]))
     if AUT.celestara then
         table.insert(ret_val.nodes[1].nodes[1].nodes[1].nodes,
         #ret_val.nodes[1].nodes[1].nodes[1].nodes+((card.config.center.discovered or card.bypass_discovery_ui) and 0 or 1),
@@ -129,7 +129,7 @@ function G.UIDEF.card_h_popup(card)
     end
     if (card.area and (card.area.config.collection and not (card.config.center.discovered or card.bypass_discovery_ui)))
     or (card.ability and card.ability.april_fools_hidden) then return ret_val end
-    if not Ortalab and obj and obj.artist_credits and obj.discovered then
+    if (not Ortalab or (card.config.tag and Sagatro.Curses[card.config.tag.key])) and obj and obj.artist_credits and obj.discovered then
         table.insert(ret_val.nodes[1].nodes[1].nodes[1].nodes, Sagatro.artist_node(obj.artist_credits, localize('sgt_art_credit')))
     end
     if obj and obj.set == "sgt_Die" then

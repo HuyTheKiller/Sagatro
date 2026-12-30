@@ -1,6 +1,7 @@
 Sagatro.Curse{
     key = "fates_toll",
     name = "Fate's Toll",
+    artist_credits = {"huycorn"},
     pos = { x = 0, y = 5 },
     config = {money_lost = 3},
     attributes = {"lose_economy"},
@@ -23,6 +24,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "overstimulation",
     name = "Overstimulation",
+    artist_credits = {"huycorn"},
     pos = { x = 1, y = 5 },
     config = {},
     attributes = {"sgt_die"},
@@ -49,6 +51,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "utter_exhaustion",
     name = "Utter Exhaustion",
+    artist_credits = {"huycorn"},
     pos = { x = 2, y = 5 },
     config = {odds = 6},
     attributes = {"sgt_die", "chance"},
@@ -83,6 +86,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "unending_mayhem",
     name = "Unending Mayhem",
+    artist_credits = {"huycorn"},
     pos = { x = 3, y = 5 },
     config = {},
     attributes = {"sgt_die"},
@@ -91,6 +95,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "phantom_shot",
     name = "Phantom Shot",
+    artist_credits = {"huycorn"},
     pos = { x = 4, y = 5 },
     config = {odds = 2},
     attributes = {"sgt_die"},
@@ -141,6 +146,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "achilles_heel",
     name = "Achilles' Heel",
+    artist_credits = {"huycorn"},
     pos = { x = 5, y = 5 },
     config = {odds = 2},
     attributes = {"sgt_die"},
@@ -204,6 +210,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "self_destruction",
     name = "Self-destruction",
+    artist_credits = {"huycorn"},
     pos = { x = 0, y = 6 },
     config = {times = 6},
     attributes = {"sgt_die"},
@@ -227,6 +234,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "greed_incarnate",
     name = "Greed Incarnate",
+    artist_credits = {"huycorn"},
     pos = { x = 1, y = 6 },
     config = {extra_money = 1},
     attributes = {"sgt_die"},
@@ -246,6 +254,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "dance_with_death",
     name = "Dance With Death",
+    artist_credits = {"huycorn"},
     pos = { x = 2, y = 6 },
     config = {},
     attributes = {},
@@ -277,6 +286,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "eternal_presence",
     name = "Eternal Presence",
+    artist_credits = {"huycorn"},
     pos = { x = 3, y = 6 },
     config = {},
     attributes = {"pips"},
@@ -319,6 +329,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "oppressive_hierarchy",
     name = "Oppressive Hierarchy",
+    artist_credits = {"huycorn"},
     pos = { x = 4, y = 6 },
     config = {},
     attributes = {"sgt_die"},
@@ -359,6 +370,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "gambling_addiction",
     name = "Gambling Addiction",
+    artist_credits = {"huycorn"},
     pos = { x = 5, y = 6 },
     config = {},
     attributes = {"sgt_die"},
@@ -367,6 +379,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "contagious_disease",
     name = "Contagious Disease",
+    artist_credits = {"huycorn"},
     pos = { x = 0, y = 7 },
     config = {},
     attributes = {"modify_card", "editions"},
@@ -406,6 +419,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "the_cowardice",
     name = "The Cowardice",
+    artist_credits = {"huycorn"},
     pos = { x = 1, y = 7 },
     config = {},
     attributes = {"debuff", "editions"},
@@ -458,6 +472,7 @@ Sagatro.Curse{
 Sagatro.Curse{
     key = "slums_trash",
     name = "Slum's Trash",
+    artist_credits = {"huycorn"},
     pos = { x = 2, y = 7 },
     config = {},
     attributes = {"sgt_die"},
