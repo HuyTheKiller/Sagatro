@@ -3838,6 +3838,7 @@ Sagatro.Pip{ -- Single Star (249)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -3900,6 +3901,7 @@ Sagatro.Pip{ -- Binary Star (250)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -3962,6 +3964,7 @@ Sagatro.Pip{ -- Trinary Star (251)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -4024,6 +4027,7 @@ Sagatro.Pip{ -- Quadruple Star (252)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -4086,6 +4090,7 @@ Sagatro.Pip{ -- Quintuple Star (253)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
