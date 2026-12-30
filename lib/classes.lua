@@ -334,6 +334,12 @@ Sagatro.Die = SMODS.Center:extend{
         end
     end,
     update = function(self, card, dt)
+        local pip = Sagatro.get_current_pip(card)
+        if G.P_CENTERS[pip] then
+            if G.P_CENTERS[pip].pip_update and type(G.P_CENTERS[pip].pip_update) == "function" then
+                G.P_CENTERS[pip]:pip_update(card, dt)
+            end
+        end
         if card.ability.init and card.area then
             card.ability.init = nil
             if card.area == G.shop_vouchers then

@@ -237,6 +237,7 @@ Sagatro.Dice = {}
 ---@field pip_calculate? fun(self: Sagatro.Pip|table, card: Card|table, context: CalcContext|table): table?, boolean?  Calculates effects based on parameters in `context`. See [SMODS calculation](https://docs.smods.dev/API%20Documentation/Calculate-Functions) docs for details. 
 ---@field pip_add_to_deck? fun(self: Sagatro.Pip|table, card: Card|table, from_debuff: boolean) Allows modifying the game state when a die rolls into this pip (undebuffing the die showing this pip also counts with `from_debuff` flag set to `true`). 
 ---@field pip_remove_from_deck? fun(self: Sagatro.Pip|table, card: Card|table, from_debuff: boolean) Allows modifying the game state when a die rolls from this pip (debuffing the die showing this pip also counts with `from_debuff` flag set to `true`). 
+---@field pip_update? fun(self: Sagatro.Pip|table, card: Card|table, dt: number) Allows logic for this pip to be run per-frame while on a die. 
 ---@field no_front? boolean Flag to check if this pip's center is drawn as `card.children.front` while on its own.
 ---@field no_die_front? boolean Flag to check if this pip's center is drawn as `card.children.front` while on a die.
 ---@field __call? fun(self: Sagatro.Pip|table, o: Sagatro.Pip|table): nil|table|Sagatro.Pip

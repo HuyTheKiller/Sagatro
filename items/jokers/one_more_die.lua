@@ -3838,7 +3838,6 @@ Sagatro.Pip{ -- Single Star (249)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
-            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -3846,10 +3845,15 @@ Sagatro.Pip{ -- Single Star (249)
             end
         end
     end,
+    pip_update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            local card_ability = card.ability[self.key]
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
-        card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         table.insert(ret.vars, math.max(card_ability.extra.xmult, 1))
         table.insert(ret.vars, localize(card_ability.type, "poker_hands"))
         ret.vars.colours = { G.C.BLACK }
@@ -3896,7 +3900,6 @@ Sagatro.Pip{ -- Binary Star (250)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
-            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -3904,10 +3907,15 @@ Sagatro.Pip{ -- Binary Star (250)
             end
         end
     end,
+    pip_update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            local card_ability = card.ability[self.key]
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
-        card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         table.insert(ret.vars, math.max(card_ability.extra.xmult, 1))
         table.insert(ret.vars, localize(card_ability.type, "poker_hands"))
         ret.vars.colours = { G.C.BLACK }
@@ -3954,7 +3962,6 @@ Sagatro.Pip{ -- Trinary Star (251)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
-            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -3962,10 +3969,15 @@ Sagatro.Pip{ -- Trinary Star (251)
             end
         end
     end,
+    pip_update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            local card_ability = card.ability[self.key]
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
-        card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         table.insert(ret.vars, math.max(card_ability.extra.xmult, 1))
         table.insert(ret.vars, localize(card_ability.type, "poker_hands"))
         ret.vars.colours = { G.C.BLACK }
@@ -4012,7 +4024,6 @@ Sagatro.Pip{ -- Quadruple Star (252)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
-            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -4020,10 +4031,15 @@ Sagatro.Pip{ -- Quadruple Star (252)
             end
         end
     end,
+    pip_update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            local card_ability = card.ability[self.key]
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
-        card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         table.insert(ret.vars, math.max(card_ability.extra.xmult, 1))
         table.insert(ret.vars, localize(card_ability.type, "poker_hands"))
         ret.vars.colours = { G.C.BLACK }
@@ -4070,7 +4086,6 @@ Sagatro.Pip{ -- Quintuple Star (253)
     pip_calculate = function(self, card, context)
         local card_ability = card.ability[self.key]
         if context.joker_main then
-            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
             if card_ability.extra.xmult > 1 then
                 return {
                     xmult = card_ability.extra.xmult,
@@ -4078,10 +4093,15 @@ Sagatro.Pip{ -- Quintuple Star (253)
             end
         end
     end,
+    pip_update = function(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            local card_ability = card.ability[self.key]
+            card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
-        card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         table.insert(ret.vars, math.max(card_ability.extra.xmult, 1))
         table.insert(ret.vars, localize(card_ability.type, "poker_hands"))
         ret.vars.colours = { G.C.BLACK }
