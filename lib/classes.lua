@@ -377,7 +377,7 @@ Sagatro.Die = SMODS.Center:extend{
     end,
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue+1] = {set = "Other", key = "sgt_automatic_roll"}
-        if card.ability.pip_list and card.ability.current_pip and card.area and not card.area.config.collection then
+        if card.ability.pip_list and card.ability.current_pip then
             local pip_key = Sagatro.get_current_pip(card)
             local pip_center = G.P_CENTERS[pip_key]
             local pip_loc_vars = pip_center and pip_center:loc_vars(info_queue, card) or {}
@@ -399,7 +399,7 @@ Sagatro.Die = SMODS.Center:extend{
     end,
     set_badges = function(self, card, badges)
         local pip_center = G.P_CENTERS[Sagatro.get_current_pip(card)]
-        if pip_center and card.area and not card.area.config.collection then
+        if pip_center then
             badges[#badges+1] = create_badge(SMODS.Rarity:get_rarity_badge(pip_center.rarity), get_type_colour(pip_center, card), G.C.WHITE, 1.2)
         end
         badges[#badges+1] = create_badge(localize('ph_omd'), G.C.SGT_SAGADITION, G.C.WHITE, 1)
