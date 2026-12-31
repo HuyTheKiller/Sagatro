@@ -432,6 +432,9 @@ Sagatro.Curse{
         if context.before and not context.retrigger_joker then
             if not G.GAME.cowardice_safe_this_hand then
                 for _, v in ipairs(context.full_hand) do
+                    if v.edition and v.edition.key == "e_sgt_detrimental" then
+                        G.GAME.cowardice_safe_next_hand = true
+                    end
                     SMODS.debuff_card(v, true, "curse_sgt_the_cowardice", true)
                     G.E_MANAGER:add_event(Event({func = function()
                         v:juice_up()
