@@ -1136,6 +1136,13 @@ return {
                     "để biết nó làm gì",
                 },
             },
+            sgt_april_fools_pip = {
+                name = "Nút Không Rõ",
+                text = {
+                    "Trang bị nút này",
+                    "để biết nó làm gì",
+                },
+            },
             sgt_storyline_exclusive = {
                 name = "n",
                 text = {

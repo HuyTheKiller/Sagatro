@@ -1137,6 +1137,13 @@ return {
                     "to learn what it does",
                 },
             },
+            sgt_april_fools_pip = {
+                name = "Unknown Pip",
+                text = {
+                    "Equip this pip",
+                    "to learn what it does",
+                },
+            },
             sgt_storyline_exclusive = {
                 name = "n",
                 text = {

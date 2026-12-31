@@ -1328,28 +1328,35 @@ function Card:set_sprites(_center, _front)
         self.children.floating_name_tag.states.click.can = false
     end
     if _center and self.ability and self.ability.april_fools_hidden then
-        if self.children.center then self.children.center:remove() end
-        local pos = nil
-        if self.config.center.saga_group == "alice_in_wonderland" then
+        local pos, _atlas_key = nil, "sgt_misc_jokers"
+        if self.config.center.saga_group == "alice_in_wonderland" and self.config.center_key ~= "j_sgt_white_rabbit" then
             pos = {x = 1, y = 7}
-        elseif self.config.center.saga_group == "alice_in_mirrorworld" then
+        elseif self.config.center.saga_group == "alice_in_mirrorworld" and self.config.center_key ~= "j_sgt_mirror" then
             pos = {x = 2, y = 7}
-        elseif self.config.center.saga_group == "20k_miles_under_the_sea" then
+        elseif self.config.center.saga_group == "20k_miles_under_the_sea" and self.config.center_key ~= "j_sgt_lincoln_ship" then
             if (self.ability.immutable and self.ability.immutable.weight_level) or self.config.center_key == "j_sgt_seawater" then
                 Sagatro.get_submarine_depth_colour()
                 pos = {x = Sagatro.get_submarine_depth_colour() - 1, y = 8}
             else
                 pos = {x = 0, y = 7}
             end
+        elseif self.config.center.saga_group == "one_more_die" and self.config.center_key ~= "j_sgt_die" then
+            if self.config.center_key ~= "j_sgt_dice_roller" then
+                _atlas_key = "sgt_die_bodies_n_pips"
+                pos = {x = 7, y = 0}
+            end
         elseif self.config.center.saga_group then
             pos = {x = 0, y = 7}
         end
-        self.children.center = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, 'sgt_misc_jokers', pos or {x = 0, y = 7})
-        self.children.center.states.hover = self.states.hover
-        self.children.center.states.click = self.states.click
-        self.children.center.states.drag = self.states.drag
-        self.children.center.states.collide.can = false
-        self.children.center:set_role({major = self, role_type = 'Glued', draw_major = self})
+        if pos then
+            if self.children.center then self.children.center:remove() end
+            self.children.center = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, SMODS.get_atlas(_atlas_key), pos, SMODS.Atlases[_atlas_key].sprite_args)
+            self.children.center.states.hover = self.states.hover
+            self.children.center.states.click = self.states.click
+            self.children.center.states.drag = self.states.drag
+            self.children.center.states.collide.can = false
+            self.children.center:set_role({major = self, role_type = 'Glued', draw_major = self})
+        end
     end
     if _front and self.ability.sgt_undefined then
         local _atlas_key = "cards_"..(G.SETTINGS.colourblind_option and 2 or 1).."_anim"
@@ -1394,6 +1401,11 @@ function Card:set_sprites(_center, _front)
         if not pip_center.no_front or (self.area and self.area.config.collection) then
             local _atlas_key = pip_center.atlas
             local _atlas, _pos, _sprite_args = SMODS.get_atlas(_atlas_key), pip_center.pos, SMODS.Atlases[_atlas_key].sprite_args
+            if self.ability.april_fools_hidden then
+                _atlas = SMODS.get_atlas("sgt_die_bodies_n_pips")
+                _pos = { x = 0, y = 2 }
+                _sprite_args = SMODS.Atlases["sgt_die_bodies_n_pips"].sprite_args
+            end
             if self.children.front then self.children.front:remove() end
             self.children.front = SMODS.create_sprite(self.T.x, self.T.y, self.T.w, self.T.h, _atlas, _pos, _sprite_args)
             self.children.front.states.hover = self.states.hover
@@ -3232,9 +3244,10 @@ function Sagatro:calculate(context)
         end
         if context.modify_booster_card then
             if context.card.ability.set == "Joker" and (os.date"%d%m" == "0104" or Sagatro.config.ForceAprilFools) then
-                if context.card.config.center.saga_group
+                if not context.booster.ability.story_starter and context.card.config.center.saga_group
                 and context.card.config.center.saga_group ~= "pocket_mirror"
-                and not context.card:is_rarity(4) and context.card.config.center_key ~= "j_sgt_submarine" then
+                and not context.card:is_rarity(4) and context.card.config.center_key ~= "j_sgt_submarine"
+                and context.card.config.center_key ~= "j_sgt_dice_roller" then
                     context.card.ability.april_fools_hidden = true
                     context.card:set_sprites(context.card.config.center)
                 end
