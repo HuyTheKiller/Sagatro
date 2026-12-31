@@ -13,7 +13,7 @@ Immerse yourself with **Story Mode** - a unique twist to gameplay that allows yo
 - ✨ 209 New Jokers from various stories (+14 more with Talisman installed!).
 - 📕 Story Mode: Enable the natural flow of a story - progress to get stronger, defeat the final boss to win regardless of win Ante. You can treat this mod as a simple content pack by turning it off.
 - 🔴 13 New Boss Blinds: these will pose as minor and major villains in Story Mode.
-- 🎲 80+ new consumable cards - level the playing field against cruel blinds. Also accommodated by 8 Vouchers and 5 Tags.
+- 🎲 80+ new consumable cards - level the playing field against cruel blinds. Also accommodated by 10 Vouchers and 5 Tags.
     * 🟩 Divinatio: upgraded version of Tarot cards, providing better enhancements and deck-fixing.
     * 🟦 Celestara: upgraded version of Planet cards, providing even more poker hand levels with interesting cross-poker-hand interactions.
     * ⬛ Eldritch: upgraded version of Spectral cards, providing chaotic flips to your deck, albeit with more controls and less downside.
