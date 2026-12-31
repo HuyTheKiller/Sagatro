@@ -3852,6 +3852,12 @@ Sagatro.Pip{ -- Single Star (249)
             card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         end
     end,
+    update = function(self, card, dt)
+        Sagatro.Pip.update(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            card.ability.extra.xmult = to_number(G.GAME.hands[card.ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
@@ -3913,6 +3919,12 @@ Sagatro.Pip{ -- Binary Star (250)
         if G.STAGE == G.STAGES.RUN and not card.displaying_save then
             local card_ability = card.ability[self.key]
             card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
+    update = function(self, card, dt)
+        Sagatro.Pip.update(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            card.ability.extra.xmult = to_number(G.GAME.hands[card.ability.type].level)
         end
     end,
     loc_vars = function(self, info_queue, card)
@@ -3978,6 +3990,12 @@ Sagatro.Pip{ -- Trinary Star (251)
             card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         end
     end,
+    update = function(self, card, dt)
+        Sagatro.Pip.update(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            card.ability.extra.xmult = to_number(G.GAME.hands[card.ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
@@ -4041,6 +4059,12 @@ Sagatro.Pip{ -- Quadruple Star (252)
             card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
         end
     end,
+    update = function(self, card, dt)
+        Sagatro.Pip.update(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            card.ability.extra.xmult = to_number(G.GAME.hands[card.ability.type].level)
+        end
+    end,
     loc_vars = function(self, info_queue, card)
         local ret = Sagatro.pip_loc_vars(info_queue, card)
         local card_ability = card.ability[self.key] or card.ability
@@ -4102,6 +4126,12 @@ Sagatro.Pip{ -- Quintuple Star (253)
         if G.STAGE == G.STAGES.RUN and not card.displaying_save then
             local card_ability = card.ability[self.key]
             card_ability.extra.xmult = to_number(G.GAME.hands[card_ability.type].level)
+        end
+    end,
+    update = function(self, card, dt)
+        Sagatro.Pip.update(self, card, dt)
+        if G.STAGE == G.STAGES.RUN and not card.displaying_save then
+            card.ability.extra.xmult = to_number(G.GAME.hands[card.ability.type].level)
         end
     end,
     loc_vars = function(self, info_queue, card)
