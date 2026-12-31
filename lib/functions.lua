@@ -514,7 +514,7 @@ end
 local add_to_highlighted_ref = CardArea.add_to_highlighted
 function CardArea:add_to_highlighted(card, silent)
     if G.OVERLAY_TUTORIAL and G.SETTINGS.tutorial_complete and not G.SETTINGS.saga_tutorial_complete then
-        if SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.story_starter then
+        if SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.ability.story_starter then
             return
         end
         if G.STATE == G.STATES.SHOP then
@@ -909,7 +909,7 @@ function Game:update(dt)
                             _card.cost = 0
                             _card.from_tag = true
                             if G.GAME.story_mode and Sagatro.storyline_check("none") then
-                                _card.story_starter = true
+                                _card.ability.story_starter = true
                             end
                             G.FUNCS.use_card({config = {ref_table = _card}})
                             _card:start_materialize()
@@ -3240,7 +3240,7 @@ function Sagatro:calculate(context)
                 end
             end
         end
-        if context.ending_booster and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.story_starter then
+        if context.ending_booster and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.ability.story_starter then
             G.E_MANAGER:add_event(Event({func = function()
                 if Sagatro.storyline_check("alice_in_wonderland") and G.SETTINGS.saga_tutorial_complete then
                     if G.shop_jokers then

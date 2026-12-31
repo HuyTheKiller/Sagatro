@@ -1393,7 +1393,7 @@ end
 local can_select_from_booster_ref = G.FUNCS.can_select_from_booster
 G.FUNCS.can_select_from_booster = function(e)
     can_select_from_booster_ref(e)
-    if G.OVERLAY_TUTORIAL and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.story_starter and G.SETTINGS.saga_tutorial_progress
+    if G.OVERLAY_TUTORIAL and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.ability.story_starter and G.SETTINGS.saga_tutorial_progress
     and G.SETTINGS.saga_tutorial_progress.section == "booster" then
         e.config.colour = G.C.UI.BACKGROUND_INACTIVE
         e.config.button = nil
@@ -1403,7 +1403,7 @@ end
 local can_select_card_ref = G.FUNCS.can_select_card
 G.FUNCS.can_select_card = function(e)
     can_select_card_ref(e)
-    if G.OVERLAY_TUTORIAL and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.story_starter and G.SETTINGS.saga_tutorial_progress
+    if G.OVERLAY_TUTORIAL and SMODS.OPENED_BOOSTER and SMODS.OPENED_BOOSTER.ability.story_starter and G.SETTINGS.saga_tutorial_progress
     and G.SETTINGS.saga_tutorial_progress.section == "booster" then
         e.config.colour = G.C.UI.BACKGROUND_INACTIVE
         e.config.button = nil
