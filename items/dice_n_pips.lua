@@ -43,6 +43,9 @@ local dice_rule = {
         end
     end,
     in_pool = function(self, args)
+        if Sagatro.storyline_check("one_more_die") then
+            return false
+        end
         for _, v in ipairs(G.playing_cards or {}) do
             if v.ability.sgt_undefined then
                 return not G.GAME.modifiers.sgt_disable_sagatro_items
