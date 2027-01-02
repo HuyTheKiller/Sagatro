@@ -433,9 +433,7 @@ SMODS.Enhancement:take_ownership("bonus",
                 localize { type = 'other', key = 'sgt_undefined', nodes = desc_nodes, vars = {} }
             end
             SMODS.Enhancement.super.generate_ui(self, info_queue, card, desc_nodes, specific_vars, full_UI_table)
-            if specific_vars and specific_vars.bonus_chips then
-                localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(specific_vars.bonus_chips) } }
-            end
+            localize { type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = { SMODS.signed(specific_vars and specific_vars.bonus_chips or self.config.bonus) } }
             SMODS.localize_perma_bonuses(specific_vars, desc_nodes)
         end,
     },
